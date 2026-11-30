@@ -363,8 +363,10 @@
   // options.viewport and nothing supplies it, and launch() sets no
   // defaultViewport. So the probe returned Chrome's default 600px instead of
   // ~998px, and the script pushed the block off a page that still had room.
-  var MT = parseFloat('{{#if UseHeaderFooter}}{{default datasettings.d74 "130"}}{{else}}10{{/if}}') || 0;
-  var MB = parseFloat('{{#if UseHeaderFooter}}{{default datasettings.d75 "55"}}{{else}}10{{/if}}') || 0;
+  // The same margins apply with and without the letterhead: a no-LH print only
+  // drops the artwork and leaves its space blank, so the layout is identical.
+  var MT = parseFloat('{{default datasettings.d74 "130"}}') || 0;
+  var MB = parseFloat('{{default datasettings.d75 "55"}}') || 0;
 
   function h(el) { return el ? el.getBoundingClientRect().height : 0; }
 
@@ -375,8 +377,7 @@
     // whatever Chrome defaults to (800px — nothing calls setViewport), so long
     // item descriptions wrap differently here than on paper and every row is
     // measured at the wrong height.
-   document.documentElement.style.width =
-    (794.5 - {{#if UseHeaderFooter}}0{{else}}20{{/if}}) + 'px';
+    document.documentElement.style.width = '794.5px';
 
 void document.body.offsetHeight;
 
