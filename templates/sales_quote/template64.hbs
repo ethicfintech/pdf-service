@@ -75,6 +75,7 @@
   .items-wrap .center { text-align: center; }
   .items-wrap .right  { text-align: right; }
   .items-wrap .left   { text-align: left; }
+  .items-wrap .code   { overflow-wrap: anywhere; word-break: break-word; }
 
   /* ── Totals ───────────────────────────────── */
   .totals-wrap {
@@ -230,11 +231,11 @@
   <table class="items-wrap">
     <colgroup>
       <col style="width:4%">
-      <col style="width:11%">
+      <col style="width:15%">
     {{#hasRemarks itemdetails}}
-      <col style="width:25%">
+      <col style="width:21%">
       {{else}}
-        <col style="width:33%">
+        <col style="width:29%">
       {{/hasRemarks}}
       <col style="width:8%">
       {{#hasRemarks itemdetails}}
@@ -296,7 +297,7 @@
       {{#each itemdetails}}
       <tr>
         <td class="center">{{addOne @index}}</td>
-        <td class="left">{{#if part_number}}{{part_number}}{{else}}{{item_code}}{{/if}}</td>
+        <td class="left code">{{#if part_number}}{{part_number}}{{else}}{{item_code}}{{/if}}</td>
         <td class="left">
           {{item_name}}
           {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
