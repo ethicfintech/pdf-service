@@ -248,12 +248,20 @@ class PdfController {
       if (Array.isArray(pdfRequest.itemdetails) && pdfRequest.itemdetails.length) {
         pdfRequest.itemdetails.forEach((item) => {
           if (item && item.image1 && !String(item.image1).startsWith("data:")) {
-            const itemImageUrl = String(item.image1).startsWith("http")
+            const isFullUrl = String(item.image1).startsWith("http");
+            const itemImageUrl = isFullUrl
               ? item.image1
               : `https://accounts.ethicfin.com/uploads/product_images/${item.image1}`;
             preprocessingTasks.push(
               pdfService
                 .getHighQualityImageBytes(itemImageUrl)
+                .catch((err) => {
+                  if (isFullUrl) throw err;
+                  // some uploads only exist on the login host
+                  return pdfService.getHighQualityImageBytes(
+                    `https://login.ethicfin.com/uploads/product_images/${item.image1}`,
+                  );
+                })
                 .then((imgBuffer) => {
                   if (imgBuffer) {
                     const ext = (String(item.image1).split(".").pop() || "png").toLowerCase();

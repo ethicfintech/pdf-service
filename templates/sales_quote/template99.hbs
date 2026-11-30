@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUOTATION - {{basicdetails.[0].inv_no}}</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff;
+    font-family: ibmplexsansarabic;
+    font-size: 10.5px;
+    color: #000;
+    line-height: 1.3;
+    margin: 0 8mm;
+  }
+
+  {{#if UseBGWatermark}}
+  {{#if WatermarkCss}}
+  /* Watermark — fixed, so it repeats on every printed page */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('{{{WatermarkCss}}}');
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 100% auto;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: -1;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  {{/if}}
+  {{/if}}
+
+  .main-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #34476b;
+    padding: 2px 0 4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  /* ── Header block ──────────────────────────── */
+  .head-table td {
+    border: 1px solid #000;
+    padding: 3px 4px;
+    height: 22px;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+  .head-table .tall { height: 40px; }
+
+  /* ── Items ─────────────────────────────────── */
+  .items-table thead { display: table-header-group; }
+  .items-table th,
+  .items-table td {
+    border: 1px solid #000;
+    padding: 3px 4px;
+    overflow-wrap: anywhere;
+  }
+  .items-table th {
+    font-weight: normal;
+    text-align: center;
+    height: 22px;
+    vertical-align: middle;
+  }
+  /* the header table already draws the line above the column headings */
+  .items-table thead th { border-top-width: 1px; }
+  .items-table td { vertical-align: middle; }
+  .items-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
+  .items-table .desc div { white-space: pre-line; }
+  .items-table .img-cell { text-align: center; vertical-align: middle; }
+  .items-table .img-cell { vertical-align: middle; padding: 2px; }
+  .items-table .img-cell img { max-width: 100%; max-height: 80px; }
+
+  .center { text-align: center; }
+  .right  { text-align: right; }
+  .bold   { font-weight: bold; }
+
+  /* ── Totals + terms ────────────────────────── */
+  .summary-block { page-break-inside: avoid; break-inside: avoid; }
+
+  .totals-table { border: 1px solid #000; border-top: none; }
+  .totals-table td {
+    height: 21px;
+    padding: 2px 4px;
+    vertical-align: middle;
+  }
+  .totals-table .words { border: none; }
+  .totals-table .words-ar { direction: rtl; text-align: right; unicode-bidi: isolate; }
+  .totals-table .lbl {
+    text-align: right;
+    padding-right: 8px;
+    border-bottom: 1px solid #000;
+  }
+  .totals-table .val {
+    text-align: right;
+    padding-right: 8px;
+    border: 1px solid #000;
+  }
+  .totals-table tr:last-child .lbl { border-bottom: none; }
+
+  .terms-box {
+    border: 1px solid #000;
+    padding: 4px 4px 24px;
+    min-height: 80px;
+  }
+  .terms-title { font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+  .terms-body { white-space: pre-line; }
+</style>
+</head>
+<body>
+
+  <div class="main-title">QUOTATION</div>
+
+  <!-- Header: customer / quotation no / date -->
+  <table class="head-table" style="margin-bottom:-1px;">
+    <colgroup>
+      <col style="width:60%">
+      <col style="width:20%">
+      <col style="width:20%">
+    </colgroup>
+    <tr>
+      <td class="tall">
+        <div class="bold">Customer Details:</div>
+        <div style="margin-top:3px;">{{billing_address.[0].name}}</div>
+      </td>
+      <td class="tall center">
+        <div>Quotation No</div>
+        <div class="bold" style="margin-top:3px;">{{basicdetails.[0].inv_no}}</div>
+      </td>
+      <td class="tall center">
+        <div>Date</div>
+        <div class="bold" style="margin-top:3px;">{{basicdetails.[0].inv_date}}</div>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td colspan="2" class="center">Validity : <span class="bold">{{#if basicdetails.[0].validity}}{{basicdetails.[0].validity}}{{else}}{{basicdetails.[0].due_date}}{{/if}}</span></td>
+    </tr>
+    <tr>
+      <td>Project Name : {{basicdetails.[0].projectname}}</td>
+      <td colspan="2" class="center">Location :</td>
+    </tr>
+  </table>
+
+  <!-- Items -->
+  <table class="items-table">
+    <colgroup>
+      <col style="width:5%">
+      <col style="width:11%">
+      <col style="width:9%">
+      <col style="width:35%">
+      <col style="width:10%">
+      <col style="width:10%">
+      <col style="width:10%">
+      <col style="width:10%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Sl No</th>
+        <th>Part Number</th>
+        <th>Image</th>
+        <th>Description</th>
+        <th>Quantity</th>
+        <th>Unit Price</th>
+        <th>Vat</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td class="center">{{addOne @index}}</td>
+        <td style="padding-left:8px;">{{#if part_number}}{{part_number}}{{else}}{{item_code}}{{/if}}</td>
+        <td class="img-cell">{{#if image1DataUri}}<img src="{{image1DataUri}}" alt="">{{/if}}</td>
+        <td class="desc">
+          {{!-- description follows the name on the same line, as in the reference --}}
+          <div>{{item_name}}{{description}}</div>
+          {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
+        </td>
+        <td class="center">{{quantity}}</td>
+        <td class="right">{{formatAmount price @root.bcdp}}</td>
+        <td class="right">{{formatAmount vat_amt @root.bcdp}}</td>
+        <td class="right">{{formatAmount amount @root.bcdp}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <div class="summary-block">
+    <!-- Amount in words (left) | Totals (right) -->
+    <table class="totals-table">
+      <colgroup>
+        <col style="width:60%">
+        <col style="width:25%">
+        <col style="width:15%">
+      </colgroup>
+      <tr>
+        <td class="words">Amount chargeable in words :</td>
+        <td class="lbl">Total Amount</td>
+        <td class="val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
+      </tr>
+      <tr>
+        <td class="words bold">{{bcamountinwords}}</td>
+        <td class="lbl">Discount</td>
+        <td class="val">{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
+      </tr>
+      <tr>
+        <td class="words">Amount chargeable in words :</td>
+        <td class="lbl">Total Amount After Discount</td>
+        <td class="val bold">{{formatAmount (divide (subtract basicdetails.[0].subtotal basicdetails.[0].discount) ccrate) bcdp}}</td>
+      </tr>
+      <tr>
+        <td class="words bold"><span class="words-ar">{{bcamountinwordsar}}</span></td>
+        <td class="lbl">Total Vat</td>
+        <td class="val bold">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
+      </tr>
+      <tr>
+        <td class="words"></td>
+        <td class="lbl">Grand Total</td>
+        <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+      </tr>
+    </table>
+
+    <!-- Terms & Condition -->
+    <div class="terms-box" style="border-top:none;">
+      <div class="terms-title">Terms &amp; Condition</div>
+      <div class="terms-body">{{basicdetails.[0].terms_and_condition}}</div>
+    </div>
+  </div>
+
+</body>
+</html>
