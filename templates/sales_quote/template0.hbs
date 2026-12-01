@@ -178,7 +178,7 @@
       {{#each itemdetails}}
       <tr>
         <td class="num">{{addOne @index}}</td>
-        <td class="idesc">{{item_name}}{{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}{{#if description}}<div>{{description}}</div>{{/if}}</td>
+        <td class="idesc">{{#if item_code}}{{item_code}} - {{/if}}{{item_name}}{{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}{{#if description}}<div>{{description}}</div>{{/if}}</td>
         {{#hasUnit ../itemdetails}}<td class="num">{{unit}}</td>{{/hasUnit}}
         <td class="rt"><span style="font-size:12px">{{{currencySymbol ../basicdetails.[0].isocode}}}</span> {{formatAmount price ../bcdp}}</td>
         {{#if (gt (add (sumProperty @root.itemdetails "length") (sumProperty @root.itemdetails "width")) 0)}}
