@@ -213,7 +213,7 @@
         vertical-align: middle;
       }
       .items-table .desc-cell {
-        text-align: right;
+        text-align: left;
         direction: rtl;
         padding: 4px 6px;
         font-size: 9px;
@@ -226,13 +226,6 @@
         font-size: 8.5px;
         color: #555;
         text-align: left;
-      }
-
-      /* each line sets its own direction from its text (Arabic -> RTL, English -> LTR),
-         so mixed text and punctuation are no longer shown back to front */
-      .items-table .desc-cell .ln {
-        unicode-bidi: plaintext;
-        text-align: start;
       }
 
       /* ─── TOTALS ─── */
