@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Invoice - {{basicdetails.[0].inv_no}}</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0 18px;
+    padding-top: 10px;
+    font-family: ibmplexsansarabic;
+    font-size: 10.8px;
+    line-height: 1.32;
+    color: #000;
+    background: #fff;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 10.8px; vertical-align: top; }
+  td, th { vertical-align: top; }
+
+  .ar          { font-size: 10px; }
+  .text-end    { text-align: right; }
+  .text-center { text-align: center; }
+  .bold        { font-weight: bold; }
+
+  /* ── Invoice no / date / description ──────── */
+  .meta td { padding: 0.4px 0; font-size: 11.8px; line-height: 1.3; }
+
+  /* ── Customer line ────────────────────────── */
+  .cust { margin-top: 25px; border-top: 1px solid #000; }
+  .cust th { padding: 5px 0 0; font-weight: bold; }
+  .cust th.l { text-align: left; }
+  .cust th.c { text-align: center; }
+  .cust td.note { padding-top: 5px; color: #777; text-align: right; }
+
+  /* ── Items ────────────────────────────────── */
+  .items { margin-top: 12px; border: 1px solid #646464; }
+  .items th {
+    padding: 0 2px;
+    font-weight: normal;
+    text-align: center;
+    background-color: #cdcdcd;
+    border: 1px solid #646464;
+  }
+  .items td {
+    padding: 3.5px 6px;
+    border: 1px solid #646464;
+    text-align: right;
+  }
+  .items tbody tr { page-break-inside: avoid; break-inside: avoid; }
+
+  /* ── Totals + amount in words (one box) ───── */
+  .summary { border: 1px solid #646464; border-top: none; }
+  .summary td { padding: 3px 6px; border: none; }
+  .summary .lbl { text-align: right; padding-right: 8px; }
+  .summary .val { text-align: right; padding-right: 2px; }
+  .summary .words td { text-align: center; }
+  .summary .words-first td { border-top: 1px solid #646464; }
+  .summary-block { page-break-inside: avoid; break-inside: avoid; }
+
+  /* ── QR + terms ───────────────────────────── */
+  .qr-row { margin-top: 16px; width: 100%; }
+  .qr-box { width: 17.5%; border: 1px solid #646464; padding: 0; text-align: center; line-height: 12px; }
+  .qr-box img { max-height: 120px; max-width: 120%; }
+  .terms  { margin-top: 10px; padding-left: 8px; }
+
+  /* ── Bank details ─────────────────────────── */
+  .bank { margin-top: 14px; width: 48%; }
+  .bank td { padding: 2px 0; }
+  .bank td:first-child { padding-left: 8px; }
+  .bank .b-lbl { width: 114.6px; white-space: nowrap; }
+  .bank .b-sep { width: 15.4px; }
+</style>
+</head>
+<body>
+
+  <!-- Invoice no / date / description -->
+  <table class="meta">
+    <colgroup>
+      <col style="width:14%"><col style="width:40%"><col style="width:33%"><col style="width:13%">
+    </colgroup>
+    <tr>
+      <td>INV NO</td>
+      <td>: {{basicdetails.[0].inv_no}}</td>
+      <td class="text-end">{{#if basicdetails.[0].inv_no_arabic}}{{basicdetails.[0].inv_no_arabic}}{{else}}{{basicdetails.[0].inv_no}}{{/if}} :</td>
+      <td class="text-end">رقم الفاتورة</td>
+    </tr>
+    <tr>
+      <td>INV DATE</td>
+      <td>: {{basicdetails.[0].inv_date}}</td>
+      <td class="text-end">{{basicdetails.[0].inv_date}} :</td>
+      <td class="text-end">تاريخ الفاتورة</td>
+    </tr>
+    <tr class="bold">
+      <td>DESCRIPTION</td>
+      <td>: {{#if basicdetails.[0].subject}}{{basicdetails.[0].subject}}{{/if}}</td>
+      <td class="text-end">:</td>
+      <td class="text-end">الوصف</td>
+    </tr>
+  </table>
+
+  <!-- Customer -->
+  <table class="cust">
+    <colgroup>
+      <col style="width:40%"><col style="width:30%"><col style="width:30%">
+    </colgroup>
+    <tr>
+      <th class="l">{{billing_address.[0].name}} / {{billing_address_lang2.[0].name}}</th>
+      <th class="c">رقم ضريبة العميل : {{billing_address.[0].vat}}</th>
+      <td class="note">ALL PRICES ARE IN {{basicdetails.[0].currency_isocode}} /<span class="ar">جميع الأسعار موجودة</span></td>
+    </tr>
+  </table>
+
+  <!-- Items -->
+  <table class="items">
+    <colgroup>
+      <col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%">
+      <col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>TKT NO<br>رقم التذكرة</th>
+        <th>PAX<br>اسم الراكب</th>
+        <th>SECTOR<br>قسم</th>
+        <th>AIRLINE<br>شركة طيران</th>
+        <th>TRAVEL DATES<br>مواعيد السفر</th>
+        <th>FARE<br>أجرة</th>
+        <th style="white-space:nowrap;">VAT<br><span class="ar">ضريبة القيمة المضافة</span></th>
+        <th>TOTAL<br>المجموع</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td></td>
+        <td>{{passenger_name}}</td>
+        <td>{{sector}}</td>
+        <td>{{transportation}}</td>
+        <td></td>
+        <td>{{formatAmount price ../bcdp}}</td>
+        <td>{{formatAmount tax ../bcdp}}</td>
+        <td>{{formatAmount amount ../bcdp}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <div class="summary-block">
+    <table class="summary">
+      <colgroup><col style="width:88%"><col style="width:12%"></colgroup>
+      <tr>
+        <td class="lbl">TOTAL EXCLUSIVE OF VAT / <span class="ar">الإجمالي باستثناء ضريبة القيمة المضافة</span> :</td>
+        <td class="val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
+      </tr>
+      <tr>
+        <td class="lbl">VAT / &nbsp; <span class="ar">ضريبة القيمة المضافة</span> :</td>
+        <td class="val">{{formatAmount basicdetails.[0].vatamt bcdp}}</td>
+      </tr>
+      <tr>
+        <td class="lbl">TOTAL INCLUSIVE OF VAT / <span class="ar">الإجمالي شامل ضريبة القيمة المضافة</span> :</td>
+        <td class="val">{{formatAmount basicdetails.[0].grand_total bcdp}}</td>
+      </tr>
+      <tr class="words words-first">
+        <td colspan="2">{{bcamountinwords}}</td>
+      </tr>
+      <tr class="words">
+        <td colspan="2">{{bcamountinwordsar}}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- QR (empty box when there is no QR) + terms -->
+  <table class="qr-row">
+    <tr>
+      <td class="qr-box">{{#if qrCodeBase64}}{{{qrDataUri qrCodeBase64}}}{{else}}&nbsp;{{/if}}</td>
+      <td></td>
+    </tr>
+  </table>
+
+  <!-- Terms & conditions — only when present, below the QR -->
+  {{#if invterms}}
+  <div class="terms">{{{nl2br invterms}}}</div>
+  {{/if}}
+
+  <!-- Bank -->
+  {{#if bankdetails}}
+  <table class="bank">
+    <tr><td colspan="3" class="bold">OUR BANK ACCOUNT DETAILS:</td></tr>
+    {{#if bankdetails.name}}<tr><td class="b-lbl">BANK NAME</td><td class="b-sep">:</td><td>{{bankdetails.name}}</td></tr>{{/if}}
+    {{#if bankdetails.branch_name}}<tr><td class="b-lbl">BRANCH NAME</td><td class="b-sep">:</td><td>{{bankdetails.branch_name}}</td></tr>{{/if}}
+    {{#if bankdetails.acc_name}}<tr><td class="b-lbl">BENEFICIARY NAME</td><td class="b-sep">:</td><td>{{bankdetails.acc_name}}</td></tr>{{/if}}
+    {{#if bankdetails.acc_no}}<tr><td class="b-lbl">ACCOUNT NUMBER</td><td class="b-sep">:</td><td>{{bankdetails.acc_no}}</td></tr>{{/if}}
+    {{#if bankdetails.iban_no}}<tr><td class="b-lbl">IBAN NUMBER</td><td class="b-sep">:</td><td>{{bankdetails.iban_no}}</td></tr>{{/if}}
+  </table>
+  {{/if}}
+
+</body>
+</html>
