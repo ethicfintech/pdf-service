@@ -156,11 +156,11 @@
       </tr>
       <tr>
         <td class="lbl">VAT / &nbsp; <span class="ar">ضريبة القيمة المضافة</span> :</td>
-        <td class="val">{{formatAmount basicdetails.[0].vatamt bcdp}}</td>
+        <td class="val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
       </tr>
       <tr>
         <td class="lbl">TOTAL INCLUSIVE OF VAT / <span class="ar">الإجمالي شامل ضريبة القيمة المضافة</span> :</td>
-        <td class="val">{{formatAmount basicdetails.[0].grand_total bcdp}}</td>
+        <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
       </tr>
       <tr class="words words-first">
         <td colspan="2">{{bcamountinwords}}</td>
