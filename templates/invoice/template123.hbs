@@ -310,6 +310,37 @@
         max-height: 55px;
         max-width: 120px;
       }
+
+      {{#if UseBGWatermark}}
+      {{#if WatermarkCss}}
+      /* WATERMARK — fixed, repeats on every printed page */
+      body::after {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-image: url('{{{WatermarkCss}}}');
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 100% 100%;
+        pointer-events: none;
+        z-index: -1;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      /* drop the grey fills so the watermark shows through the tables */
+      .top-table td.lbl,
+      .top-table td.val,
+      .bank-band td.lbl,
+      .party .phead,
+      .party td.lbl,
+      .items-table thead th,
+      .totals-table td.lbl,
+      .totals-table td.arl {
+        background: transparent;
+      }
+      {{/if}}
+      {{/if}}
     </style>
   </head>
   <body>
@@ -492,8 +523,8 @@
                 <tr>
                     <td class="lbl">Name</td>
                     <td class="val">
-                        {{billing_address.[0].name}}
-                        <span class="ar">{{billing_address_lang2.[0].name}}</span>
+                        <b>{{billing_address.[0].name}}
+                        <span class="ar">{{billing_address_lang2.[0].name}}</span></b>
                     </td>
                     <td class="arl">الاسم</td>
                 </tr>
@@ -594,7 +625,7 @@
       <tr>
         <td class="terms-cell" rowspan="6">
           <div class="terms-head">Terms&amp;Condition</div>
-          <div>{{basicdetails.[0].terms_and_condition}}</div>
+          <div>{{{nl2br basicdetails.[0].terms_and_condition}}}</div>
         </td>
         <td class="lbl">Total Without VAT</td>
         <td class="arl">الإجمالي بدون ضريبة</td>
