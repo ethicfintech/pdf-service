@@ -10,19 +10,24 @@
 
   body {
     background: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
+    font-family: ibmplexsansarabic;
+    font-size: 10px;
     color: #222;
     line-height: 1.45;
     margin: 0 8mm;
   }
 
-  .page { width: 100%; margin: 0 auto; padding-top: 6px; }
+  /* Flex column: the item-spacer row soaks up leftover page height, so the
+     totals/bank block sits at the bottom of a short quote — no fixed-height gap. */
+  .page {
+    width: 100%; margin: 0 auto; padding-top: 6px;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
 
   /* ── Title ─────────────────────────────────── */
   .main-title {
     text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: ibmplexsansarabic;
     font-size: 18px;
     font-weight: bold;
     color: #c81e1e;
@@ -48,12 +53,12 @@
   }
   .info-table td {
     border: 1px solid #bfbfbf;
-    padding: 6px 8px;
-    font-size: 11px;
+    padding: 3px 8px;
+    font-size: 10px;
     vertical-align: top;
   }
   .info-table .info-lbl {
-    width: 35%;
+    width: 28%;
     background: #d9d9d9;
   }
   .info-table .info-val {
@@ -65,14 +70,16 @@
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    margin-top: 18px;
+    margin-top: 9px;
     border: 1px solid #000;
+    border-bottom: none;
+    flex: 1 0 auto;
   }
   .items-wrap th,
   .items-wrap td {
-    font-size: 11px;
+    font-size: 10px;
     vertical-align: top;
-    padding: 6px 6px;
+    padding: 3px 3px;
   }
   .items-wrap td {
     border: 1px solid #bfbfbf;
@@ -88,7 +95,7 @@
   }
   .items-wrap .head-ar {
     direction: rtl;
-    font-size: 11px;
+    font-size: 10px;
     display: block;
   }
   .items-wrap .head-en {
@@ -99,11 +106,19 @@
   .items-wrap .right  { text-align: right; }
   .items-wrap .left   { text-align: left; }
 
+  /* No fixed height: the row stretches only to fill what is left on the page
+     (height:100% + flex-grow on the table). If the footer does not fit, the
+     footer-block moves whole to the next page. */
+  .item-spacer { height: 100%; }
   .item-spacer td {
-    height: 240px;
+    height: 100%;
+    padding: 0;
     border-top: none;
     border-bottom: none;
   }
+  .footer-block { flex: 0 0 auto; page-break-inside: avoid; break-inside: avoid; }
+  .items-wrap tbody tr:not(.item-spacer) { page-break-inside: avoid; break-inside: avoid; }
+  .items-wrap thead { display: table-header-group; }
 
   /* ── Totals rows ───────────────────────────── */
   .totals-wrap {
@@ -115,8 +130,8 @@
   }
   .totals-wrap td {
     border: 1px solid #bfbfbf;
-    padding: 6px 10px;
-    font-size: 11px;
+    padding: 3px 6px;
+    font-size: 10px;
   }
   .totals-wrap .t-lbl {
     text-align: right;
@@ -150,9 +165,9 @@
   .bottom-wrap > tbody > tr > td {
     border: 1px solid #bfbfbf;
     border-top: none;
-    padding: 8px 10px;
+    padding: 4px 5px;
     vertical-align: top;
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .terms-title { text-decoration: underline; }
@@ -161,27 +176,28 @@
   .seal-cell { text-align: center; vertical-align: middle; }
   .seal-img { max-height: 90px; max-width: 110px; display: inline-block; }
 
-  .bank-block { padding: 0; }
+  .bottom-wrap > tbody > tr > td.bank-block { padding: 0; }
   .bank-head {
     background: #d9d9d9;
-    padding: 6px 8px;
+    padding: 5px 8px;
     font-weight: bold;
     border-bottom: 1px solid #bfbfbf;
-    margin: -8px -10px 6px;
+    margin: 0 0 6px;
   }
   .bank-line { line-height: 1.6; }
   .bank-detail-table {
-    width: 100%;
+    width: calc(100% - 16px);
+    margin: 0 8px 4px;
     border-collapse: collapse;
   }
   .bank-detail-table td {
     border: none;
     padding: 2px 0;
-    font-size: 11px;
+    font-size: 10px;
     vertical-align: top;
     line-height: 1.6;
   }
-  .bank-detail-table .bd-lbl { width: 30%; white-space: nowrap; }
+  .bank-detail-table .bd-lbl { width: 22%; white-space: nowrap; }
   .bank-detail-table .bd-sep { width: 2%; padding: 2px 6px; }
   .bank-detail-table .bd-val { width: auto; }
 </style>
@@ -206,17 +222,15 @@
             <td class="info-lbl">To</td>
             <td class="info-val">
               <div>{{billing_address.[0].name}}</div>
-              {{#if billing_address.[0].address_line1}}<div>{{billing_address.[0].address_line1}}</div>{{/if}}
-              {{#if billing_address.[0].address_line2}}<div>{{billing_address.[0].address_line2}}</div>{{/if}}
-              {{#if billing_address.[0].address_line3}}<div>{{billing_address.[0].address_line3}}</div>{{/if}}
-              {{#if billing_address.[0].address_line4}}<div>{{billing_address.[0].address_line4}}</div>{{/if}}
-              {{#if billing_address.[0].address_line5}}<div>{{billing_address.[0].address_line5}}</div>{{/if}}
+              <div>{{joinAddress billing_address.[0] "<br>"}}</div>
             </td>
           </tr>
+          {{#if billing_address.[0].vat}}
           <tr>
             <td class="info-lbl">VAT</td>
             <td class="info-val">{{billing_address.[0].vat}}</td>
           </tr>
+          {{/if}}
           <tr>
             <td class="info-lbl">Quotation No</td>
             <td class="info-val">{{basicdetails.[0].inv_no}}</td>
@@ -234,12 +248,13 @@
   <!-- Items Table -->
   <table class="items-wrap">
     <colgroup>
-      <col style="width:7%">
-      <col style="width:38%">
-      <col style="width:11%">
+      <col style="width:5%">
+      {{#hasDiscount @root.itemdetails}}<col style="width:35%">{{else}}<col style="width:45%">{{/hasDiscount}}
       <col style="width:10%">
-      <col style="width:17%">
-      <col style="width:17%">
+      <col style="width:10%">
+      <col style="width:13%">
+      {{#hasDiscount @root.itemdetails}}<col style="width:12%">{{/hasDiscount}}
+      <col style="width:15%">
     </colgroup>
     <thead>
       <tr>
@@ -263,6 +278,12 @@
           <span class="head-ar">سعر الوحدة</span>
           <span class="head-en">U.Rate</span>
         </th>
+        {{#hasDiscount @root.itemdetails}}
+        <th>
+          <span class="head-ar">الخصم</span>
+          <span class="head-en">Discount</span>
+        </th>
+        {{/hasDiscount}}
         <th>
           <span class="head-ar">القيمة الإجمالي</span>
           <span class="head-en">Total Price</span>
@@ -281,25 +302,27 @@
         <td class="center">{{unit}}</td>
         <td class="center">{{formatAmount quantity 0}}</td>
         <td class="right">{{formatAmount price ../bcdp}}</td>
+        {{#hasDiscount @root.itemdetails}}<td class="right">{{formatAmount disc_amt @root.bcdp}}</td>{{/hasDiscount}}
         <td class="right">{{formatAmount amount ../bcdp}}</td>
       </tr>
       {{/each}}
       <tr class="item-spacer">
-        <td></td><td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td><td></td>{{#hasDiscount itemdetails}}<td></td>{{/hasDiscount}}<td></td>
       </tr>
     </tbody>
   </table>
 
+  <div class="footer-block">
   <!-- Totals -->
   <table class="totals-wrap">
     <colgroup>
-      <col style="width:83%">
-      <col style="width:17%">
+      <col style="width:90%">
+      <col style="width:10%">
     </colgroup>
     <tr>
 
       <td class="t-lbl">Sub Total</td>
-      <td class="t-val">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+      <td class="t-val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
     </tr>
     <tr>
 
@@ -311,13 +334,14 @@
       <td class="t-lbl">Net Amount</td>
       <td class="t-val">{{formatAmount (subtract (divide basicdetails.[0].subtotal ccrate) (divide basicdetails.[0].discount ccrate)) bcdp}}</td>
     </tr>
+    {{#if basicdetails.[0].vatamt}}{{#unless (eq basicdetails.[0].vatamt "0")}}{{#unless (eq basicdetails.[0].vatamt "0.00")}}
     <tr>
-
       <td class="t-lbl">VAT</td>
       <td class="t-val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
     </tr>
+    {{/unless}}{{/unless}}{{/if}}
     <tr class="grand-row">
-      <td class="grand-lbl">TOTAL AMOUNT IN {{basicdetails.[0].base_country_isocode}}</td>
+      <td class="grand-lbl">TOTAL AMOUNT IN {{basicdetails.[0].isocode}}</td>
       <td class="t-val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
     </tr>
   </table>
@@ -349,6 +373,7 @@
       </td>
     </tr>
   </table>
+  </div>
 
 </div>
 
