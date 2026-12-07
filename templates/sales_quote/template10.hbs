@@ -302,7 +302,7 @@
         <td class="center">{{unit}}</td>
         <td class="center">{{formatAmount quantity 0}}</td>
         <td class="right">{{formatAmount price ../bcdp}}</td>
-        {{#hasDiscount @root.itemdetails}}<td class="right">{{formatAmount disc_amt @root.bcdp}}</td>{{/hasDiscount}}
+        {{#hasDiscount @root.itemdetails}}<td class="right">{{formatAmount disc_amt @root.bcdp}}{{#if disc_perc}}{{#unless (eq disc_perc "0")}}{{#unless (eq disc_perc "0.00")}}<div>({{disc_perc}}%)</div>{{/unless}}{{/unless}}{{/if}}</td>{{/hasDiscount}}
         <td class="right">{{formatAmount amount ../bcdp}}</td>
       </tr>
       {{/each}}
