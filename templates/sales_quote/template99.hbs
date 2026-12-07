@@ -225,7 +225,7 @@
       <tr>
         <td class="words">Amount chargeable in words :</td>
         <td class="lbl">Total Amount After Discount</td>
-        <td class="val bold">{{formatAmount (divide (subtract basicdetails.[0].subtotal (add basicdetails.[0].discount basicdetails.[0].dld)) ccrate) bcdp}}</td>
+        <td class="val">{{formatAmount (divide (subtract basicdetails.[0].subtotal (add basicdetails.[0].discount basicdetails.[0].dld)) ccrate) bcdp}}</td>
       </tr>
       <tr>
         <td class="words bold"><span class="words-ar">{{bcamountinwordsar}}</span></td>
@@ -233,9 +233,9 @@
         <td class="val bold">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
       </tr>
       <tr>
-        <td class="words"></td>
+        <td class="words bold"></td>
         <td class="lbl">Grand Total</td>
-        <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+        <td class="val bold">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
       </tr>
     </table>
 
