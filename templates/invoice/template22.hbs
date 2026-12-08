@@ -314,12 +314,14 @@
         <div class="addr-en">
           {{#if billing_address.[0].name}}{{billing_address.[0].name}}{{/if}}<br>
            {{joinAddress billing_address.[0] '<br>'}}
+            {{#if customer_details.[0].additional_no}}<br> ADDITIONAL NO: {{customer_details.[0].additional_no}}{{/if}}
             {{#if billing_address.[0].vat}}<br> VAT NO:{{billing_address.[0].vat}}{{/if}}
             {{#if customer_details.[0].cr_no}}<br> CR NO:{{customer_details.[0].cr_no}}{{/if}}
         </div>
         <div class="addr-ar">
           {{#if billing_address_lang2.[0].name}}{{billing_address_lang2.[0].name}}{{/if}}<br>
           {{joinAddress billing_address_lang2.[0] '<br>'}}
+          {{#if customer_details.[0].additional_no_lang2}}<br>الرقم الإضافي : {{customer_details.[0].additional_no_lang2}}{{/if}}
           {{#if billing_address_lang2.[0].vat}}<br>رقم ضريبة : {{billing_address_lang2.[0].vat}}{{/if}}
           {{#if customer_details.[0].cr_no_lang2}}<br>رقم السجل : {{customer_details.[0].cr_no_lang2}} {{/if}} 
         </div>
