@@ -151,7 +151,7 @@
       </td>
     </tr>
     <tr>
-      <td></td>
+      <td>{{joinAddress billing_address.[0] ","}}{{#if (or billing_address.[0].cr_no billing_address.[0].vat)}}<br>{{#if billing_address.[0].cr_no}}CR No : {{billing_address.[0].cr_no}}{{/if}}{{#if (or billing_address.[0].cr_no)}}{{#if billing_address.[0].vat}} | {{/if}}{{/if}}{{#if billing_address.[0].vat}}VAT : {{billing_address.[0].vat}}{{/if}}{{/if}}</td>
       <td colspan="2" class="center">Validity : <span class="bold">{{#if basicdetails.[0].validity}}{{basicdetails.[0].validity}}{{else}}{{basicdetails.[0].due_date}}{{/if}}</span></td>
     </tr>
     <tr>
