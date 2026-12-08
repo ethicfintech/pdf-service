@@ -151,13 +151,18 @@
       </td>
     </tr>
     <tr>
-      <td>{{joinAddress billing_address.[0] ","}}{{#if (or billing_address.[0].cr_no billing_address.[0].vat)}}<br>{{#if billing_address.[0].cr_no}}CR No : {{billing_address.[0].cr_no}}{{/if}}{{#if (or billing_address.[0].cr_no)}}{{#if billing_address.[0].vat}} | {{/if}}{{/if}}{{#if billing_address.[0].vat}}VAT : {{billing_address.[0].vat}}{{/if}}{{/if}}</td>
+      <td>{{joinAddress billing_address.[0] ","}}{{#if (or billing_address.[0].cr_no billing_address.[0].vat)}}<br>{{#if billing_address.[0].cr_no}}CR No : {{billing_address.[0].cr_no}}{{/if}}{{#if (or billing_address.[0].cr_no)}} | {{/if}}{{#if billing_address.[0].vat}}VAT : {{billing_address.[0].vat}}{{/if}}{{/if}}</td>
       <td colspan="2" class="center">Validity : <span class="bold">{{#if basicdetails.[0].validity}}{{basicdetails.[0].validity}}{{else}}{{basicdetails.[0].due_date}}{{/if}}</span></td>
     </tr>
     <tr>
       <td>Project Name : {{basicdetails.[0].projectname}}</td>
       <td colspan="2" class="center">Location : {{basicdetails.[0].project_location}}</td>
     </tr>
+    {{#if basicdetails.[0].attention}}
+    <tr>
+      <td colspan="3">Attention : {{basicdetails.[0].attention}}</td>
+    </tr>
+    {{#if}}
   </table>
 
   <!-- Items -->
