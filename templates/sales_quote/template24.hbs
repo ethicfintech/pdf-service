@@ -19,6 +19,30 @@
 
   .page { width: 100%; margin: 0 auto; padding-top: 4px; }
 
+  {{#if UseBGWatermark}}
+  {{#if WatermarkCss}}
+  /* Watermark — fixed, so it repeats on every printed page */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('{{{WatermarkCss}}}');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: -1;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* let the watermark show through the heading row */
+  .items-table th { background: transparent; }
+  {{/if}}
+  {{/if}}
+
   /* ── Title ─────────────────────────────────── */
   .main-title {
     text-align: center;
@@ -190,7 +214,7 @@
           <tr>
             <td class="r-lbl">VESSEL NAME</td>
             <td class="r-sep">:</td>
-            <td class="r-val"></td>
+            <td class="r-val">{{basicdetails.[0].vessel_name}}</td>
           </tr>
           <tr>
             <td class="r-lbl">DATE</td>
@@ -205,12 +229,12 @@
           <tr>
             <td class="r-lbl">CONTACT</td>
             <td class="r-sep">:</td>
-            <td class="r-val">{{basicdetails.[0].employeecontactno}}</td>
+            <td class="r-val">{{basicdetails.[0].contactname}}-{{basicdetails.[0].contactno}} </td>
           </tr>
           <tr>
             <td class="r-lbl">EMAIL</td>
             <td class="r-sep">:</td>
-            <td class="r-val">{{compprof.[0].email}}</td>
+            <td class="r-val">{{compprof.email}}</td>
           </tr>
           <tr>
             <td class="r-lbl">DELIVERY PORT</td>
@@ -225,12 +249,12 @@
   <!-- Items Table -->
   <table class="items-table">
     <colgroup>
-      <col style="width:7%">
-      <col style="width:35%">
+      <col style="width:6%">
+      <col style="width:39%">
+      <col style="width:8%">
       <col style="width:9%">
-      <col style="width:9%">
-      <col style="width:13%">
-      <col style="width:13%">
+      <col style="width:12%">
+      <col style="width:12%">
       <col style="width:14%">
     </colgroup>
     <thead>
@@ -250,13 +274,13 @@
         <td class="center">{{addOne @index}}</td>
         <td class="left">
           {{item_name}}
-          {{#if name_lang2}}<div style="direction:rtl;">{{name_lang2}}</div>{{/if}}
+          {{#if name_lang2}}<div style="direction:rtl;text-align:left;">{{name_lang2}}</div>{{/if}}
           {{#if description}}<div>{{description}}</div>{{/if}}
         </td>
         <td class="center">{{unit}}</td>
         <td class="center">{{formatAmount quantity 0}}</td>
         <td class="right">{{formatAmount price ../bcdp}}</td>
-        <td class="right">{{formatAmount disc_amt ../bcdp}}</td>
+        <td class="right">{{formatAmount disc_perc ../bcdp}}</td>
         <td class="right">{{formatAmount amount ../bcdp}}</td>
       </tr>
       {{/each}}
@@ -265,7 +289,7 @@
         <td class="totals-val">{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
       </tr>
       <tr>
-        <td colspan="6" class="totals-lbl">TOTAL PRICE IN {{basicdetails.[0].base_country_isocode}}</td>
+        <td colspan="6" class="totals-lbl">TOTAL PRICE IN {{@root.basicdetails.[0].isocode}}</td>
         <td class="totals-val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
       </tr>
     </tbody>
@@ -277,16 +301,16 @@
   {{/if}}
 
   <!-- Payment Terms -->
-  {{#if basicdetails.[0].payment_terms}}
+  {{#if customer_details.[0].credit_period}}
   <div class="terms-block">
     <span class="terms-label">PAYMENT TERMS:</span>
-    <span class="terms-value">{{basicdetails.[0].payment_terms}}</span>
+    <span class="terms-value">{{customer_details.[0].credit_period}} DAYS CREDIT</span>
   </div>
   {{/if}}
 
   <!-- Remark / Notes -->
-  {{#if basicdetails.[0].remark}}
-  <div class="remark-block">{{nl2br basicdetails.[0].remark}}</div>
+  {{#if basicdetails.[0].terms_and_condition}}
+  <div class="remark-block">{{nl2br basicdetails.[0].terms_and_condition}}</div>
   {{/if}}
 
   <!-- Bank Account Details -->
