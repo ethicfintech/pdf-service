@@ -1,290 +1,387 @@
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="format-detection" content="telephone=yes" />
-<title>138</title>
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<title>Invoice - {{basicdetails.[0].inv_no}}</title>
 <style>
-    .invoice_head{
-    font-weight: 500;
-    font-size: 16px;
-    margin-bottom: 5px;
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0 20px;
+    padding-top: 6px;
+    font-family: ibmplexsansarabic;
+    font-size: 10px;
     color: #000;
+    background: #fff;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 10px; vertical-align: top; }
+
+  .text-center { text-align: center; }
+  .text-end    { text-align: right; }
+  .text-start  { text-align: left; }
+
+  /* ── Title ── */
+  .invoice_head {
+    margin: 0 0 14px;
+    font-family: ibmplexsansarabic;
+    font-size: 16px;
+    font-weight: normal;
     text-align: center;
-    }
-    table{
-        width: 100%;
-        font-family: Tahoma, sans-serif;
-        font-size: 12px;
-        vertical-align: top;
-    }
-    .tablee{
-        border: 1px solid #6b6b6b;
-        font-size: 12px;
-    }
-    .tablee th{
-        padding: 5px 8px;
-        color: #000;
-        font-weight: normal;
-        background-color: #eaeeea;
-    }
-    .tablee td{
-        padding: 5px 8px;
-        color: #000;
-        border: 1px solid #6b6b6b;
-        vertical-align: top;
-        background-color: #f4f7f4;
-        line-height: 16px;
-    }
-     .tablee1{
-        border: 1px solid #6b6b6b;
-        font-size: 12px;
-    }
-    .tablee1 th{
-        padding: 5px 8px;
-        color: #000;
-        font-weight: normal;
-        background-color: #eaeeea;
-        border: 1px solid #6b6b6b;
-    }
-    .tablee1 th p{
-        margin-bottom: 0;
-        display: flex;
+    color: #000;
+  }
 
-    }
-    .tablee1 th p span{
-        flex: auto;
-        border-right: #fff solid 1px;
-        padding: 8px 0px;
-    }
-    .tablee1 th p span:last-child{
-        border-right: 0px;
-    }
-    .tablee1 td{
-        padding: 5px 8px;
-        color: #000;
-        border: 1px solid #6b6b6b;
-        vertical-align: top;
-        background-color: #fff;
-        line-height: 16px;
-    }
+  /* ── Bill To | Cust box | Ship To ── */
+  .top { table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+  .top > tbody > tr > td { padding: 0; vertical-align: top; height: 1px; }
+  /* all three boxes stretch to the tallest one */
+  .top > tbody > tr > td > table.tablee { height: 100%; }
+  .tablee tr.fill { height: 100%; }
 
+  .tablee { border: 1px solid #6b6b6b; font-size: 10px; table-layout: fixed; }
+  .tablee th {
+    padding: 4px 6px;
+    color: #000;
+    font-weight: normal;
+    background-color: #eaeeea;
+  }
+  .tablee td { word-wrap: break-word;
+    padding: 4px 6px;
+    color: #000;
+    border: 1px solid #6b6b6b;
+    vertical-align: top;
+    background-color: #f4f7f4;
+    line-height: 1.25;
+  }
+
+  /* ── Salesman / PO / ship date strip + items + footer ── */
+  .tablee1 { border: 1px solid #6b6b6b; font-size: 10px; }
+  .tablee1 th {
+    padding: 4px 2px;
+    color: #000;
+    font-weight: normal;
+    background-color: #eaeeea;
+    border: 1px solid #6b6b6b;
+  }
+  .tablee1 td {
+    padding: 4px 3px;
+    color: #000;
+    border: 1px solid #6b6b6b;
+    vertical-align: top;
+    background-color: #fff;
+  }
+
+  .strip th { padding: 0; }
+  .strip .pair { display: flex; }
+  .strip .pair span { flex: auto; padding: 8px 2px; border-right: 1px solid #fff; }
+  .strip .pair span { text-align: center; }
+  .strip .pair span:last-child { border-right: 0; }
+  .strip td { height: 28px; text-align: center; vertical-align: middle; }
+  .strip td.nr { border-right: none; }
+  .strip td.nl { border-left: none; }
+
+  .items { margin-top: 5px; table-layout: fixed; }
+  /* the pin script at the bottom grows this row so the footer sits at the foot of the last page */
+  .items tr.spacer td { height: 0; padding: 0; }
+  .footer-block { page-break-inside: avoid; break-inside: avoid; }
+  .items th { vertical-align: middle; line-height: 1.2; padding: 4px 1px; white-space: nowrap; font-size: 10px; }
+  .items td { font-size: 9.5px; padding: 2px 2px; line-height: 1.2; word-wrap: break-word; }
+  .items tbody td { border-top: none; border-bottom: none; }
+  .items tbody tr:not(.spacer) td { border-bottom: 1px solid #6b6b6b; }
+  .items tbody tr:last-child td { border-bottom: 1px solid #6b6b6b; }
+  .items thead { display: table-header-group; }
+  /* rows may split across pages: a long description no longer jumps to the next page whole */
+  .items tbody tr { page-break-inside: auto; break-inside: auto; }
+
+  .foot { page-break-inside: avoid; break-inside: avoid; }
+  /* the items table already draws the line above the footer */
+  .foot { border-top: none; }
+  .foot tr:first-child > td, .foot tr:first-child > th { border-top: none; }
+  .foot td p { margin: 0 0 3px; font-size: 9px; }
 </style>
 </head>
 <body>
-    <div class="section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 mt-3">
-                    <h5 class="invoice_head">TAX INVOICE /  ضريبية فاتورة</h5>
-                </div>
-                <div class="col-lg-5 col-md-5 col-sm-5 mt-3">
-                    <table class="tablee">
-                        <tr>
-                            <th>Bill To :</th>
-                            <th class="text-end">فاتورة إلى</th>
-                        </tr>
-                        <tr>
-                            <td>{{billing_address.[0].name}}<br>
-{{#if billing_address.[0].address_line1}}{{billing_address.[0].address_line1}}<br>{{/if}}
-{{#if billing_address.[0].address_line2}}{{billing_address.[0].address_line2}}<br>{{/if}}
-{{#if billing_address.[0].address_line3}}{{billing_address.[0].address_line3}}<br>{{/if}}
-{{#if billing_address.[0].address_line4}}{{billing_address.[0].address_line4}}<br>{{/if}}
-{{#if billing_address.[0].address_line5}}{{billing_address.[0].address_line5}}<br>{{/if}}
-{{#if billing_address.[0].address_code}}{{billing_address.[0].address_code}}<br>{{/if}}
-{{#if billing_address.[0].vat}}VAT : {{billing_address.[0].vat}}<br>{{/if}}
-{{#if customer_details.[0].contact_no1}}Ph : {{customer_details.[0].contact_no1}}{{/if}}</td>
-                            <td class="text-end">
-                                {{#if billing_address_lang2.[0].name}}{{billing_address_lang2.[0].name}}<br>{{/if}}
-                                {{#if billing_address_lang2.[0].address_line1}}{{billing_address_lang2.[0].address_line1}}<br>{{/if}}
-                                {{#if billing_address_lang2.[0].address_line2}}{{billing_address_lang2.[0].address_line2}}<br>{{/if}}
-                                {{#if billing_address_lang2.[0].address_line3}}{{billing_address_lang2.[0].address_line3}}<br>{{/if}}
-                                {{#if billing_address_lang2.[0].address_line4}}{{billing_address_lang2.[0].address_line4}}<br>{{/if}}
-                                {{#if billing_address_lang2.[0].address_line5}}{{billing_address_lang2.[0].address_line5}}<br>{{/if}}
-                                {{#if billing_address_lang2.[0].address_code}}{{billing_address_lang2.[0].address_code}}{{/if}}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="col-lg-2 col-md-2 col-sm-2 mt-3 pe-0 ps-0">
-                    <table class="tablee">
-                        <tr>
-                            <td>Cust No</td>
-                            <td>{{customer_details.[0].profile_code}}</td>
-                        </tr>
-                        <tr>
-                            <td>Inv No. </td>
-                            <td>{{basicdetails.[0].inv_no}}</td>
-                        </tr>
-                        <tr>
-                            <td>Inv Date. </td>
-                            <td>{{basicdetails.[0].inv_date}}</td>
-                        </tr>
-                        <tr>
-                            <td>Due Date</td>
-                            <td>{{basicdetails.[0].due_date}}</td>
-                        </tr>
-                        <tr>
-                            <td>Page No.</td>
-                            <td>{{basicdetails.[0].page_no}}</td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="col-lg-5 col-md-5 col-sm-5 mt-3">
-                    <table class="tablee">
-                        <tr>
-                            <th>Ship To :</th>
-                            <th class="text-end">مرسل إلى</th>
-                        </tr>
-                        <tr>
-                            <td>{{shipping_address.[0].name}}<br>
-{{#if shipping_address.[0].address_line1}}{{shipping_address.[0].address_line1}}<br>{{/if}}
-{{#if shipping_address.[0].address_line2}}{{shipping_address.[0].address_line2}}<br>{{/if}}
-{{#if shipping_address.[0].address_line3}}{{shipping_address.[0].address_line3}}<br>{{/if}}
-{{#if shipping_address.[0].address_line4}}{{shipping_address.[0].address_line4}}<br>{{/if}}
-{{#if shipping_address.[0].address_line5}}{{shipping_address.[0].address_line5}}<br>{{/if}}
-{{#if shipping_address.[0].address_code}}{{shipping_address.[0].address_code}}{{/if}}</td>
-                            <td class="text-end">
-                                {{#if shipping_address_lang2.[0].name}}{{shipping_address_lang2.[0].name}}<br>{{/if}}
-                                {{#if shipping_address_lang2.[0].address_line1}}{{shipping_address_lang2.[0].address_line1}}<br>{{/if}}
-                                {{#if shipping_address_lang2.[0].address_line2}}{{shipping_address_lang2.[0].address_line2}}<br>{{/if}}
-                                {{#if shipping_address_lang2.[0].address_line3}}{{shipping_address_lang2.[0].address_line3}}<br>{{/if}}
-                                {{#if shipping_address_lang2.[0].address_line4}}{{shipping_address_lang2.[0].address_line4}}<br>{{/if}}
-                                {{#if shipping_address_lang2.[0].address_line5}}{{shipping_address_lang2.[0].address_line5}}{{/if}}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
 
+  <h5 class="invoice_head">TAX INVOICE /  فاتورة ضريبية</h5>
 
-                <div class="col-lg-12">
-                    <table class="tablee1 mt-1">
-                        <tr>
-                            <th>
-                                <p>
-                                    <span>Salesman No</span>
-                                    <span class="text-end">رقم البائع</span>
-                                </p>
-                            </th>
-                            <th>
-                                <p>
-                                    <span>P.O.No</span>
-                                    <span class="text-end">أمر الشراء</span>
-                                </p>
-                            </th>
-                            <th>
-                                <p>
-                                    <span>Shipping Date</span>
-                                    <span class="text-end">تاريخ الشحن</span>
-                                </p>
-                            </th>
-                            <th>
-                                <p>
-                                    <span>Payment Terms</span>
-                                    <span class="text-end">شروط السداد</span>
-                                </p>
-                            </th>
-                            <th>
-                                <p>
-                                    <span>VAT %</span>
-                                    <span class="text-end">الضريبة</span>
-                                </p>
-                            </th>
-                        </tr>
-                        <tr>
-                            <td class="text-center">{{basicdetails.[0].salesman_code}}</td>
-                            <td class="text-center">{{basicdetails.[0].reference_no}}</td>
-                            <td class="text-center">{{basicdetails.[0].sup_date}}</td>
-                            <td class="text-center">{{basicdetails.[0].payment_terms}}</td>
-                            <td class="text-center">{{#if datasettingstextvalue.d828}}{{datasettingstextvalue.d828}}{{else}}15 %{{/if}}</td>
-                        </tr>
-                    </table>
-                </div>
+  <!-- Bill To | Cust box | Ship To -->
+  <table class="top">
+    <colgroup>
+      <col style="width:36.6%"><col style="width:0.8%"><col style="width:25.2%"><col style="width:0.8%"><col style="width:36.6%">
+    </colgroup>
+    <tr>
+      <td>
+        <table class="tablee">
+          <tr>
+            <th class="text-start">Bill To :</th>
+            <th class="text-end">فاتورة إلى</th>
+          </tr>
+          <tr class="fill">
+            <td>{{billing_address.[0].name}}<br>
+            {{joinAddress billing_address.[0] "<br>"}}
+              {{#if billing_address.[0].vat}}<br>VAT : {{billing_address.[0].vat}}<br>{{/if}}
+              {{#if customer_details.[0].contact_no1}}Ph : {{customer_details.[0].contact_no1}}{{/if}}</td>
+            <td class="text-end">
+              {{#if billing_address_lang2.[0].name}}{{billing_address_lang2.[0].name}}<br>{{/if}}
+              {{joinAddress billing_address_lang2.[0] "<br>"}}
+              {{#if billing_address_lang2.[0].vat}} ضريبة  : {{billing_address_lang2.[0].vat}}{{/if}}
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td></td>
+      <td>
+        <table class="tablee">
+          <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
+          <tr><td>Cust No.</td><td>{{customer_details.[0].profile_code}}</td></tr>
+          <tr><td>Inv No.</td><td>{{basicdetails.[0].inv_no}}</td></tr>
+          <tr><td>Inv Date.</td><td>{{basicdetails.[0].inv_date}}</td></tr>
+          <tr><td>Due Date</td><td>{{basicdetails.[0].due_date}}</td></tr>
+          <tr><td>Page No.</td><td>1/1</td></tr>
+        </table>
+      </td>
+      <td></td>
+      <td>
+        <table class="tablee">
+          <tr>
+            <th class="text-start">Ship To :</th>
+            <th class="text-end">مرسل إلى</th>
+          </tr>
+          <tr class="fill">
+            <td>{{shipping_address.[0].name}}
+              {{joinAddress shipping_address.[0] "<br>"}}
+              {{#if shipping_address.[0].vat}}<br>VAT : {{shipping_address.[0].vat}}<br>{{/if}}
+            </td>
+            <td class="text-end">
+               {{#if shipping_address_lang2.[0].name}}{{shipping_address_lang2.[0].name}}<br>{{/if}}
+              {{joinAddress shipping_address_lang2.[0] "<br>"}}
+              {{#if shipping_address_lang2.[0].vat}} ضريبة  : {{shipping_address_lang2.[0].vat}}{{/if}}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 
+  <!-- Salesman / P.O / Shipping date / Payment terms / VAT % -->
+  <table class="tablee1 strip" style="margin-top:5px; table-layout:fixed;">
+    <colgroup>
+      <col style="width:20.1%"><col style="width:20.2%"><col style="width:20.2%"><col style="width:25.4%"><col style="width:14.1%">
+    </colgroup>
+    <tr>
+      <th><div class="pair"><span>Salesman No</span><span>رقم البائع</span></div></th>
+      <th><div class="pair"><span>P.O.No</span><span>أمر الشراء</span></div></th>
+      <th><div class="pair"><span>Shipping Date</span><span>تاريخ الشحن</span></div></th>
+      <th><div class="pair"><span>Payment Terms</span><span>شروط السداد</span></div></th>
+      <th><div class="pair"><span>VAT %</span><span>الضريبة</span></div></th>
+    </tr>
+    <tr>
+      <td>{{basicdetails.[0].salesman_no}}</td>
+      <td>{{basicdetails.[0].reference_no}}</td>
+      <td>{{basicdetails.[0].sup_date}}</td>
+      <td>{{basicdetails.[0].payment_terms}}</td>
+      <td>{{#if datasettingstextvalue.d828}}{{datasettingstextvalue.d828}}{{/if}}</td>
+    </tr>
+  </table>
 
-                <div class="col-lg-12 mt-0">
-                    <table class="tablee1">
-                        <thead>
-                            <tr>
-                                <th class="text-center">التسلس<br>Sl.No</th>
-                                <th class="text-center">شفرة<br>Code</th>
-                                <th class="text-center">البيانات<br>Description</th>
-                                <th class="text-center">الوحدة<br>UOS</th>
-                                <th class="text-center">الكمية<br>Qty</th>
-                                <th class="text-center">السعر الوحدة<br>UOS Price</th>
-                                <th class="text-center">الخصم<br>Disc</th>
-                                <th class="text-center">السعر الصافي<br>Net Price</th>
-                                <th class="text-center">المجموع الفرعي<br> (بدون ضريبة) <br>Subtotal<br>(w/o vat)</th>
-                                <th class="text-center">الضريبة<br>VAT</th>
-                                <th class="text-center">الإجمالي<br>Net Total</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {{#each itemdetails}}
-                            <tr>
-                                <td class="text-center">{{addOne @index}}</td>
-                                <td class="text-center">{{item_code}}</td>
-                                <td class="text-start">{{item_name}}{{#if name_lang2}}<br>{{name_lang2}}{{/if}}{{#if description}}<br>{{description}}{{/if}}</td>
-                                <td class="text-center">{{unit}}</td>
-                                <td class="text-center">{{formatAmount quantity ../bcdp}}</td>
-                                <td class="text-end">{{formatAmount price ../bcdp}}</td>
-                                <td class="text-end">{{formatAmount disc_amt ../bcdp}}</td>
-                                <td class="text-end">{{formatAmount (subtract price disc_amt) ../bcdp}}</td>
-                                <td class="text-end">{{formatAmount taxable ../bcdp}}</td>
-                                <td class="text-end">{{formatAmount tax ../bcdp}}</td>
-                                <td class="text-end">{{formatAmount amount ../bcdp}}</td>
-                            </tr>
-                            {{/each}}
-                        </tbody>
-                    </table>
-                </div>
+  <!-- Items -->
+  <table class="tablee1 items">
+    <colgroup>
+      <col style="width:5.2%"><col style="width:8%"><col style="width:24.7%"><col style="width:5.2%"><col style="width:4.8%">
+      <col style="width:9%"><col style="width:7.2%"><col style="width:7.9%"><col style="width:10.3%"><col style="width:7.9%"><col style="width:9.8%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="text-center">التسلس<br>Sl No</th>
+        <th class="text-center">شفرة<br>Code</th>
+        <th class="text-center">البيانات<br>Description</th>
+        <th class="text-center">الوحدة<br>UOS</th>
+        <th class="text-center">الكمية<br>Qty</th>
+        <th class="text-center">السعر الوحدة<br>UOS Price</th>
+        <th class="text-center">الخصم<br>Disc</th>
+        <th class="text-center">السعر الصافي<br>Net Price</th>
+        <th class="text-center">المجموع الفرعي <br>Subtotal</th>
+        <th class="text-center">الضريبة<br>VAT</th>
+        <th class="text-center">الإجمالي<br>Net Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td class="text-center">{{addOne @index}}</td>
+        <td class="text-start">{{item_code}}</td>
+        <td class="text-start">{{item_name}}{{#if name_lang2}}<br>{{name_lang2}}{{/if}}{{#if description}} {{{nl2br description}}}{{/if}}</td>
+        <td class="text-center">{{unit}}</td>
+        <td class="text-center">{{formatAmount quantity 0}}</td>
+        <td class="text-end">{{formatAmount price ../bcdp}}</td>
+        <td class="text-end">{{formatAmount disc_amt ../bcdp}}</td>
+        <td class="text-end">{{formatAmount (subtract price disc_amt) ../bcdp}}</td>
+        <td class="text-end">{{formatAmount taxable ../bcdp}}</td>
+        <td class="text-end">{{formatAmount tax ../bcdp}}</td>
+        <td class="text-end">{{formatAmount amount ../bcdp}}</td>
+      </tr>
+      {{/each}}
+      <tr class="spacer"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
 
-                <div class="col-lg-12 mt-0">
-                    <table class="tablee1">
-                        <tr>
-                            <td class="text-center" rowspan="5">
-                                {{#if qrCodeBase64}}
-                                {{{qrDataUri qrCodeBase64}}}
-                                {{/if}}
-                            </td>
-                            <td rowspan="3">
-                                <p>Amount in Words :</p>
-                                <p>{{bcamountinwords}}</p>
-                                <p class="text-end">: بالكلمات ا</p>
-                            </td>
-                            <th class="text-center">(بدون ضريبة) <br>Subtotal</th>
-                            <th class="text-center">المجموع الفرعي<br> w/o VAT</th>
-                            <td class="text-end">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
-                        </tr>
-                        <tr>
-                            <th class="text-center">VAT Total</th>
-                            <th class="text-center">الضريبة إجمالي </th>
-                            <td class="text-end">{{formatAmount basicdetails.[0].vatamt bcdp}}</td>
-                        </tr>
-                        <tr>
-                            <th class="text-center" colspan="2"><b>الصافي الإجمالي  <br>Grand Total</b></th>
-                            <td class="text-end"><b>{{formatAmount basicdetails.[0].grand_total bcdp}}</b></td>
-                        </tr>
-                        <tr>
-                            <th class="text-center"> البـــــائـــع: الاسم، التوقيع، رقم الجوال<br><b>Salesman:</b> Name, Signature, Mobile</th>
-                            <th class="text-center" colspan="3">العميل: الاسم، التوقيع، الختم، رقم الجوال<br><b>Customer :</b> Name, Signature, Stamp, Mobile No</th>
-                        </tr>
-                        <tr>
-                            <td>
-                                {{#if Signature}}<img src="{{Signature}}" alt="Signature" style="max-height:40px; max-width:80px;"/>{{/if}}
-                            </td>
-                            <td colspan="3">
-                                {{#if Seal}}<img src="{{Seal}}" alt="Seal" style="max-height:60px; max-width:60px;"/>{{/if}}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
+  <!-- QR / words / totals / signatures -->
+  <div class="footer-block">
+  <table class="tablee1 foot" style="margin-top:0;">
+    <colgroup>
+      <col style="width:18%"><col style="width:44.2%"><col style="width:10.8%"><col style="width:12.2%"><col style="width:14.8%">
+    </colgroup>
+    <tr>
+      <td class="text-center" rowspan="5" style="vertical-align:middle;">{{#if qrCodeBase64}}{{{qrDataUri qrCodeBase64}}}{{/if}}</td>
+      <td rowspan="3">
+        {{#if bcamountinwords}}<p>Amount in Words :</p><p>{{bcamountinwords}}</p>{{/if}}
+        {{#if bcamountinwordsar}}<p class="text-end">المبلغ بالكلمات :</p><p class="text-end">{{bcamountinwordsar}}</p>{{/if}}
+      </td>
+      <th class="text-center" colspan="2">المجموع الفرعي (بدون ضريبة)<br>Subtotal w/o VAT</th>
+      <td class="text-end">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
+    </tr>
+    <tr>
+      <th class="text-center" colspan="2">الضريبة إجمالي<br>VAT Total</th>
+      <td class="text-end">{{formatAmount basicdetails.[0].vatamt bcdp}}</td>
+    </tr>
+    <tr>
+      <th class="text-center" colspan="2"><b>الصافي الإجمالي  <br>Grand Total</b></th>
+      <td class="text-end"><b>{{formatAmount basicdetails.[0].grand_total bcdp}}</b></td>
+    </tr>
+    <tr>
+      <th class="text-center" style="font-size:9px;"> البـــــائـــع: الاسم، التوقيع، رقم الجوال<br><b>Salesman:</b> Name, Signature, Mobile</th>
+      <th class="text-center" colspan="3" style="font-size:9px;">العميل: الاسم، التوقيع، الختم، رقم الجوال<br><b>Customer :</b> Name, Signature, Stamp, Mobile No</th>
+    </tr>
+    <tr>
+      <td style="height:44px;">
+        {{!-- {{basicdetails.[0].salesman_name}}
+        {{#if Signature}}<br><img src="{{Signature}}" alt="Signature" style="max-height:40px; max-width:80px;"/>{{/if}} --}}
+      </td>
+      <td colspan="3">
+        {{!-- {{#if Seal}}<img src="{{Seal}}" alt="Seal" style="max-height:60px; max-width:60px;"/>{{/if}} --}}
+      </td>
+    </tr>
+  </table>
+  </div>
 
-            </div>
-        </div>
-    </div>
+<script>
+(function () {
+  var fb = document.querySelector('.footer-block');
+  var sp = document.querySelector('.items .spacer td');
+  if (!fb || !sp) return;
+
+  // Clearance kept between the block's foot and the page edge. It covers print
+  // rounding AND the footer artwork overrunning its reserved band: the footer
+  // image is drawn width:100%/height:auto, so if it is taller than the bottom
+  // margin (d882) it paints upward over the content — which was cutting the
+  // "Signature with stamp" caption. Setting d882 >= the footer's rendered
+  // height is the proper fix; this keeps the block clear meanwhile.
+  var SAFE = 20;
+
+  // Printable page height = A4 at 96dpi, less the margins page.pdf() applies
+  // for proforma (controllers/pdfController.js -> datasettings.d881 / d882).
+  //
+  // This used to read #page-probe (height:100%), but a percentage height
+  // resolves against the VIEWPORT, and no viewport is ever set — the only
+  // setViewport call (puppeteer-service/index.js:151) is conditional on
+  // options.viewport and nothing supplies it, and launch() sets no
+  // defaultViewport. So the probe returned Chrome's default 600px instead of
+  // ~998px, and the script pushed the block off a page that still had room.
+  // The same margins apply with and without the letterhead: a no-LH print only
+  // drops the artwork and leaves its space blank, so the layout is identical.
+  var MT = parseFloat('{{default datasettings.d74 "130"}}') || 0;
+  var MB = parseFloat('{{default datasettings.d75 "55"}}') || 0;
+
+  function h(el) { return el ? el.getBoundingClientRect().height : 0; }
+
+  function pin() {
+    sp.style.height = '0px';                            // reset before measuring
+
+    // Measure at the width page.pdf() will lay out at. The browser viewport is
+    // whatever Chrome defaults to (800px — nothing calls setViewport), so long
+    // item descriptions wrap differently here than on paper and every row is
+    // measured at the wrong height.
+    document.documentElement.style.width = '794.5px';
+
+void document.body.offsetHeight;
+
+var table = document.querySelector('.items');
+
+    var PAGE_H = 1095 - MT - MB;
+    if (!(PAGE_H > 0)) return;
+
+    // The items <thead> is a header group, so Chrome reprints it at the top of
+    // every page the table spans. That reprint costs page space but does NOT
+    // exist in this continuous DOM, so a continuation page only holds
+    // (PAGE_H - head) of document flow. Ignoring that is what made the earlier
+    // flat top/PAGE_H arithmetic overshoot by one header height per break.
+    var table = document.querySelector('.items');
+    var head   = table ? h(table.querySelector('thead')) : 0;
+    var stride = PAGE_H - head;                         // doc flow per continuation page
+    if (!(stride > 0)) return;
+
+    var rect   = fb.getBoundingClientRect();
+    var top    = rect.top + window.pageYOffset;         // block top from doc start
+    var bottom = rect.bottom + window.pageYOffset;      // block bottom, as laid out
+    if (rect.height + SAFE >= stride) return;           // block ~ a whole page: leave it
+
+    // document-space bottom edge of page k
+    function pageBottom(k) { return PAGE_H + k * stride; }
+
+    var k = (top < PAGE_H) ? 0 : 1 + Math.floor((top - PAGE_H) / stride);
+
+    // Test the block's REAL bottom against the page edge. Adding SAFE to this
+    // test (rather than only to the pin target) made it over-conservative: on a
+    // document clearing the page by ~20px it decided the block did not fit and
+    // pushed it to a second page, turning a one-page invoice into two.
+    if (bottom > pageBottom(k)) k++;                    // genuinely overflows: next page
+
+    // grow spacer to push footer down
+    // Current page start position in document coordinates
+var pageStart = (k === 0)
+    ? 0
+    : PAGE_H + ((k - 1) * stride);
+
+// Bottom of current page
+var currentPageBottom = pageBottom(k);
+
+// Footer position relative to current page
+var footerBottom = bottom - pageStart;
+
+// Remaining printable space
+var remaining = PAGE_H - footerBottom;
+
+// Grow spacer only when footer fits
+if (remaining > SAFE) {
+    sp.style.height = (remaining - SAFE) + 'px';
+} else {
+    sp.style.height = '0px';
+}
+  }
+
+  // Measure only once the webfont is actually applied. ibmplexsansarabic is
+  // injected as a base64 @font-face (services/templateService.js), and font
+  // loading is asynchronous even from a data URI — neither parse time nor
+  // window 'load' guarantees it. Measuring early takes row heights in the
+  // fallback font, so the spacer is computed for a layout that never gets
+  // printed and the block lands in the wrong place.
+function runPin() {
+    requestAnimationFrame(function () {
+        requestAnimationFrame(pin);
+    });
+}
+
+runPin();
+
+if (document.readyState !== 'complete') {
+    window.addEventListener('load', runPin);
+}
+
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(runPin);
+}
+})();
+</script>
 </body>
 </html>
