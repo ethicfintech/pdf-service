@@ -95,11 +95,11 @@
           <tr class="fill">
             <td>
               {{#if billing_address.[0].name}}<div>{{billing_address.[0].name}}</div>{{/if}}
-              {{#if billing_address.[0].address_line1}}<div>{{billing_address.[0].address_line1}}</div>{{/if}}
-              {{#if billing_address.[0].address_line2}}<div>{{billing_address.[0].address_line2}}</div>{{/if}}
+              {{#if basicdetails.[0].subject}}<div>{{nl2br basicdetails.[0].subject}}</div>{{/if}}
+              {{!-- {{#if billing_address.[0].address_line2}}<div>{{billing_address.[0].address_line2}}</div>{{/if}}
               {{#if billing_address.[0].address_line4}}<div>{{billing_address.[0].address_line4}}</div>{{/if}}
               {{#if billing_address.[0].address_line3}}<div>{{billing_address.[0].address_line3}}</div>{{/if}}
-              {{#if billing_address.[0].address_line5}}<div>{{billing_address.[0].address_line5}}</div>{{/if}}
+              {{#if billing_address.[0].address_line5}}<div>{{billing_address.[0].address_line5}}</div>{{/if}} --}}
               {{#if (or customer_details.[0].contact_no1 customer_details.[0].contact_no2)}}<div>Phone Number : {{customer_details.[0].contact_no1}}{{#if customer_details.[0].contact_no1}}{{#if customer_details.[0].contact_no2}} | {{/if}}{{/if}}{{customer_details.[0].contact_no2}}</div>{{/if}}
               {{#if customer_details.[0].VAT_number}}<div>VAT Number : {{customer_details.[0].VAT_number}}</div>{{/if}}
               {{#if customer_details.[0].cr_no}}<div>CR Number : {{customer_details.[0].cr_no}}</div>{{/if}}
@@ -177,7 +177,7 @@
         <td class="text-start">{{item_code}}</td>
         <td class="text-start">
           <div>{{item_name}}</div>
-          {{#if name_lang2}}<div>{{name_lang2}}{{description}}</div>{{else}}{{#if description}}<div>{{nl2br description}}</div>{{/if}}{{/if}}
+          {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}{{#if description}}<div>{{nl2br description}}</div>{{/if}}{{/if}}
         </td>
         <td class="text-center">{{unit}}</td>
         <td class="text-center">{{formatAmount quantity 0}}</td>
