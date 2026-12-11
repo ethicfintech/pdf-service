@@ -95,7 +95,7 @@
           <tr class="fill">
             <td>
               {{#if billing_address.[0].name}}<div>{{billing_address.[0].name}}</div>{{/if}}
-              {{#if basicdetails.[0].subject}}<div>{{nl2br basicdetails.[0].subject}}</div>{{/if}}
+              {{#if basicdetails.[0].subject}}<div>{{{nl2br basicdetails.[0].subject}}}</div>{{/if}}
               {{!-- {{#if billing_address.[0].address_line2}}<div>{{billing_address.[0].address_line2}}</div>{{/if}}
               {{#if billing_address.[0].address_line4}}<div>{{billing_address.[0].address_line4}}</div>{{/if}}
               {{#if billing_address.[0].address_line3}}<div>{{billing_address.[0].address_line3}}</div>{{/if}}
@@ -177,7 +177,7 @@
         <td class="text-start">{{item_code}}</td>
         <td class="text-start">
           <div>{{item_name}}</div>
-          {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}{{#if description}}<div>{{nl2br description}}</div>{{/if}}{{/if}}
+          {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}{{#if description}}<div>{{{nl2br description}}}</div>{{/if}}
         </td>
         <td class="text-center">{{unit}}</td>
         <td class="text-center">{{formatAmount quantity 0}}</td>
