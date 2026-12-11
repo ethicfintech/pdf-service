@@ -226,11 +226,11 @@
             <td class="r-sep">:</td>
             <td class="r-val">{{basicdetails.[0].employeename}}</td>
           </tr>
-          {{!-- <tr>
+          <tr>
             <td class="r-lbl">CONTACT</td>
             <td class="r-sep">:</td>
-            <td class="r-val">{{basicdetails.[0].contactname}}-{{basicdetails.[0].contactno}} </td>
-          </tr> --}}
+            <td class="r-val">{{compprof.phone}} </td>
+          </tr>
           <tr>
             <td class="r-lbl">EMAIL</td>
             <td class="r-sep">:</td>
@@ -275,7 +275,7 @@
         <td class="left">
           {{item_name}}
           {{#if name_lang2}}<div style="direction:rtl;text-align:left;">{{name_lang2}}</div>{{/if}}
-          {{#if description}}<div>{{description}}</div>{{/if}}
+          {{#if description}}<div>{{nl2br description}}</div>{{/if}}
         </td>
         <td class="center">{{unit}}</td>
         <td class="center">{{formatAmount quantity 0}}</td>
