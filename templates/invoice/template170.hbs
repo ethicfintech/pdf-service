@@ -1,354 +1,277 @@
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<!-- Forcing initial-scale shouldn't be necessary -->
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="format-detection" content="telephone=yes" />
-<title>170</title>
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVOICE - {{basicdetails.[0].inv_no}}</title>
+
 <style>
-    body{
-    font-family: "Open Sans",sans-serif !important;
-}
-.container {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-}
-table{
-    width: 100%;
-}
+  * { box-sizing: border-box; }
 
-.center { text-align: center; }
-.bold { font-weight: bold; }
-.small { font-size: 12px; }
-
-.b{
-    font-weight: 600;
-}
-
-.border-dark td{
-    border: 0.5px solid #272727 !important;
-}
-.lih-20{
-    line-height: 15px !important;
-}
-.lih-25{
-    line-height: 20px !important;
-}
-
-.pl-0{
-    padding-left: 0px !important;
-}
-.pr-0{
-    padding-right: 0px !important;
-}
-
-.br{
-    border-right: 0px !important;
-}
-.bl{
-    border-left: 0px !important;
-}
-.bt{
-    border-top: 0px !important;
-}
-.myy_table{
-    border: 0.5px solid #ccc;
-}
-.myy_table td{
-    padding: 2px 4px;
-    {{!-- color: #282727; --}}
-    font-weight: 600;
+  body {
+    margin: 0;
+    padding-top: 6px;
+    font-family: ibmplexsansarabic;
     font-size: 10px;
-}
-.myy_table th{
-    background-color: #f2f2f2;
-    padding: 2px 4px;
-    {{!-- color: #282727; --}}
-    font-weight: 600;
-    font-size: 11px;
-}
-.myy_table1 td{
-    border: 0.5px solid #ccc;
-}
-.myy_table1 th{
-    border: 0.5px solid #ccc;
-    line-height: 36px;
-}
-.myy_table2 td{
-    border: 0.5px solid #ccc;
-}
-.myy_table2 th{
-    border: 0.5px solid #ccc;
-    font-weight: bold;
-    background-color: #fff;
     color: #000;
-}
-.myy_table3 th{
-    background-color: #19aec6;
-    color: #fff;
-    font-weight: 600;
-    font-size: 11px;
-    line-height: 15px;
-    border: 0.5px solid #fff;
-    padding: 2px 4px;
-}
-.myy_table3 td{
-    padding: 2px 4px;
-    {{!-- color: #282727; --}}
-    font-weight: 600;
-    font-size: 10px;
-    border-bottom: 0.5px solid #ccc;
-    line-height: 15px;
-}
-.myy_table4{
-    border: 0.5px solid #444343;
-}
-.myy_table4 td{
-    padding: 2px 4px;
-    {{!-- color: #282727; --}}
-    font-weight: 600;
-    font-size: 10px;
-}
-.myy_table4 th{
-    padding: 2px 4px;
-    color: #000;
+    background: #fff;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  td, th { vertical-align: middle; }
+
+  .text-center { text-align: center; }
+  .text-end    { text-align: right; }
+  .text-start  { text-align: left; }
+  .bold        { font-weight: bold; }
+
+  /* ── Title ── */
+  .doc-title {
+    margin: 0 0 14px;
+    font-size: 18px;
     font-weight: bold;
-    font-size: 11px;
-    border-bottom: 0.5px solid #444343;
-}
+    text-align: center;
+    line-height: 1.3;
+  }
 
-.bl-1px{
-    border-left: 0.5px solid #444343;
-}
+  /* ── Bill To (left) | invoice info (right) ── */
+  .top { margin-left: 30px; width: calc(100% - 54px); table-layout: fixed; }
+  .top > tbody > tr > td { padding: 0; vertical-align: top; }
 
-.fs-11{
-    font-size: 10px;
-}
+  .bill { border: 1.5px solid #000; font-size: 11px; line-height: 1.25; }
+  .bill th {
+    padding: 3px 12px;
+    text-align: left;
+    border-bottom: 1px solid #000;
+  }
+  .bill td { padding: 1px 3px; }
+  .bill .fill { height: 100%; }
 
+  .info { font-size: 10.5px; line-height: 1.3; }
+  .info td { padding: 3px 4px; }
 
+  /* ── Items ── */
+  .items { margin-left: 30px; width: calc(100% - 54px); margin-top: 3px; table-layout: fixed; }
+  .items th, .items td { border: 1px solid #000; padding: 2px 4px; }
+  .items th { text-align: center; font-weight: bold; line-height: 1.2; }
+  .items td { font-size: 10px; line-height: 1.2; }
+  .items thead { display: table-header-group; }
+  .items tbody tr { page-break-inside: avoid; break-inside: avoid; }
 
+  /* ── Mode of payment | totals ── */
+  .mid { margin-left: 30px; width: calc(100% - 54px); margin-top: 8px; table-layout: fixed; }
+  .mid > tbody > tr > td { padding: 0; vertical-align: top; }
+  .pay-title { margin: 4px 0 8px 4px; width: 78%; font-size: 10px; font-weight: bold; text-align: center; text-decoration: underline; }
+  .pay { width: 78%; margin-left: 4px; table-layout: fixed; }
+  .pay td { padding: 2px 3px; font-size: 10px; word-break: break-all; vertical-align: top; }
+
+  .totals td { border: 1px solid #000; padding: 3px 4px; font-size: 10px; }
+  .totals td.val { text-align: right; }
+
+  /* ── Amount in words ── */
+  .words { margin-left: 22px; width: calc(100% - 46px); margin-top: 8px; border: 1px solid #000; }
+  .words td { padding: 3px 4px; font-size: 10px; }
+  .words .head td { font-weight: bold; border-bottom: 1px solid #000; padding: 3px 4px; }
+
+  /* ── Signatures ── */
+  .sign { margin-left: 26px; width: calc(100% - 50px); margin-top: 4px; table-layout: fixed; page-break-inside: avoid; break-inside: avoid; }
+  .sign td { font-size: 11px; padding: 0 2px; }
+  .sign .small { font-size: 10px; font-weight: normal; margin-top: 8px; }
 </style>
+</head>
 <body>
-    <div class="section">
-        <div class="container p-0">
-            <div class="row g-0">
-               
-                <div class="col-lg-12">
-                    <h4 class="text-center" style="font-size:18px;"><b> فاتورة نقدية / بالحساب<br>CASH / CREDIT INVOICE</b></h4>
-                </div>
-                
-                <div class="col-lg-6 col-md-6 col-sm-6 pe-0 ps-0">
-                    <table class="fs-11 mt-1 myy_table4">
-                        <tr>
-                            <th>Bill To</th>
-                        </tr>
 
-                        <tr>
-                            <td>{{billing_address.[0].name}}</td>
-                        </tr>
+  <div class="doc-title">
+    فاتورة نقدية / بالحساب<br>CASH / CREDIT INVOICE
+  </div>
 
-                        {{#if billing_address.[0].address_line1}}
-                        <tr>
-                            <td>{{billing_address.[0].address_line1}}</td>
-                        </tr>
-                        {{/if}}
+  <!-- Bill To | invoice info -->
+  <table class="top">
+    <colgroup><col style="width:49%"><col style="width:51%"></colgroup>
+    <tr>
+      <td>
+        <table class="bill">
+          <tr><th>Bill To</th></tr>
+          <tr class="fill">
+            <td>
+              {{#if billing_address.[0].name}}<div>{{billing_address.[0].name}}</div>{{/if}}
+              {{#if billing_address.[0].address_line1}}<div>{{billing_address.[0].address_line1}}</div>{{/if}}
+              {{#if billing_address.[0].address_line2}}<div>{{billing_address.[0].address_line2}}</div>{{/if}}
+              {{#if billing_address.[0].address_line4}}<div>{{billing_address.[0].address_line4}}</div>{{/if}}
+              {{#if billing_address.[0].address_line3}}<div>{{billing_address.[0].address_line3}}</div>{{/if}}
+              {{#if billing_address.[0].address_line5}}<div>{{billing_address.[0].address_line5}}</div>{{/if}}
+              {{#if (or customer_details.[0].contact_no1 customer_details.[0].contact_no2)}}<div>Phone Number : {{customer_details.[0].contact_no1}}{{#if customer_details.[0].contact_no1}}{{#if customer_details.[0].contact_no2}} | {{/if}}{{/if}}{{customer_details.[0].contact_no2}}</div>{{/if}}
+              {{#if customer_details.[0].VAT_number}}<div>VAT Number : {{customer_details.[0].VAT_number}}</div>{{/if}}
+              {{#if customer_details.[0].cr_no}}<div>CR Number : {{customer_details.[0].cr_no}}</div>{{/if}}
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td>
+        <table class="info">
+          <colgroup><col style="width:30%"><col style="width:36%"><col style="width:34%"></colgroup>
+          <tr>
+            <td class="text-end">Invoice Date: </td>
+            <td class="text-end">{{basicdetails.[0].inv_date}}</td>
+            <td class="text-end">: تاريخ الفاتورة</td>
+          </tr>
+          <tr>
+            <td class="text-end">Invoice Number : </td>
+            <td class="text-end">{{basicdetails.[0].inv_no}}</td>
+            <td class="text-end">: رقم الفاتورة</td>
+          </tr>
+          {{#ifFlag datasettings "d512"}}
+          <tr>
+            <td class="text-end">P O Number : </td>
+            <td class="text-end">{{basicdetails.[0].order_no}}</td>
+            <td class="text-end">: رقم طلب الشراء</td>
+          </tr>
+          {{/ifFlag}}
+          {{#ifFlag datasettings "d511"}}
+          <tr>
+            <td class="text-end">P O Date: </td>
+            <td class="text-end">{{basicdetails.[0].po_date}}</td>
+            <td class="text-end">: تاريخ أمر الشراء</td>
+          </tr>
+          {{/ifFlag}}
+          {{#ifFlag datasettings "d510"}}
+          <tr>
+            <td class="text-end">Supply Date: </td>
+            <td class="text-end">{{basicdetails.[0].sup_date}}</td>
+            <td class="text-end">: تاريخ التوريد</td>
+          </tr>
+          {{/ifFlag}}
+          {{#ifFlag datasettings "d515"}}
+          <tr>
+            <td class="text-end">Reference No: </td>
+            <td class="text-end">{{basicdetails.[0].reference_no}}</td>
+            <td class="text-end">: رقم المرجع</td>
+          </tr>
+          {{/ifFlag}}
+        </table>
+      </td>
+    </tr>
+  </table>
 
-                        {{#if billing_address.[0].address_line2}}
-                        <tr>
-                            <td>{{billing_address.[0].address_line2}}</td>
-                        </tr>
-                        {{/if}}
+  <!-- Items -->
+  <table class="items" style="margin-top:3px;">
+    <colgroup>
+      <col style="width:6%"><col style="width:10%"><col style="width:38%"><col style="width:9%">
+      <col style="width:9%"><col style="width:14%"><col style="width:14%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Sl<br>سري</th>
+        <th>Item Code<br>رمز الصنف</th>
+        <th>Item Description<br>وصف الصنف</th>
+        <th>Unit<br>الوحدة</th>
+        <th>Qty<br>الكمية</th>
+        <th>Unit Price<br>سعر الوحدة</th>
+        <th>Total<br>الإجمالي</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td class="text-center">{{addOne @index}}</td>
+        <td class="text-start">{{item_code}}</td>
+        <td class="text-start">
+          <div>{{item_name}}</div>
+          {{#if name_lang2}}<div>{{name_lang2}}{{description}}</div>{{else}}{{#if description}}<div>{{nl2br description}}</div>{{/if}}{{/if}}
+        </td>
+        <td class="text-center">{{unit}}</td>
+        <td class="text-center">{{formatAmount quantity 0}}</td>
+        <td class="text-end">{{formatAmount price @root.bcdp}}</td>
+        <td class="text-end">{{formatAmount taxable @root.bcdp}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
 
-                        {{#if billing_address.[0].address_line4}}
-                        <tr>
-                            <td>{{billing_address.[0].address_line4}}</td>
-                        </tr>
-                        {{/if}}
+  <!-- Mode of payment | totals -->
+  <table class="mid">
+    <colgroup><col style="width:48%"><col style="width:4%"><col style="width:48%"></colgroup>
+    <tr>
+      <td>
+        {{#if basicdetails.[0].paymentdistribution}}
+        <div class="pay-title">Mode of Payment</div>
+        <table class="pay">
+          {{#each basicdetails.[0].paymentdistribution}}
+          <tr>
+            <td style="width:28.5%;">{{acc_name}}</td>
+            <td style="width:40%;">{{formatAmount amount @root.bcdp}}</td>
+            <td>{{description}}</td>
+          </tr>
+          {{/each}}
+        </table>
+        {{/if}}
+      </td>
+      <td></td>
+      <td>
+        <table class="totals">
+          <colgroup><col style="width:39%"><col style="width:30.5%"><col style="width:30.5%"></colgroup>
+          <tr>
+            <td>Subtotal</td>
+            <td class="text-end">المجموع الفرعي</td>
+            <td class="val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
+          </tr>
+          <tr>
+            <td>Discount</td>
+            <td class="text-end">تخفيض</td>
+            <td class="val">{{formatAmount (add basicdetails.[0].discount basicdetails.[0].dld) bcdp}}</td>
+          </tr>
+          <tr>
+            <td>Net Value</td>
+            <td class="text-end">صافي القيمة</td>
+            <td class="val">{{formatAmount (subtract basicdetails.[0].subtotal (add basicdetails.[0].discount basicdetails.[0].dld)) bcdp}}</td>
+          </tr>
+          <tr>
+            <td>Delivery</td>
+            <td class="text-end">توصيل</td>
+            <td class="val">{{formatAmount basicdetails.[0].delivery_charge bcdp}}</td>
+          </tr>
+          <tr class="bold">
+            <td>Subtotal</td>
+            <td class="text-end">المجموع الفرعي</td>
+            <td class="val">{{formatAmount (add (subtract basicdetails.[0].subtotal (add basicdetails.[0].discount basicdetails.[0].dld)) basicdetails.[0].delivery_charge) bcdp}}</td>
+          </tr>
+          <tr>
+            <td>P.Received</td>
+            <td class="text-end">تم الاستلام جزئيًا</td>
+            <td class="val">{{formatAmount basicdetails.[0].received bcdp}}</td>
+          </tr>
+          <tr>
+            <td>Remaining</td>
+            <td class="text-end">متبقي</td>
+            <td class="val">{{formatAmount basicdetails.[0].balance bcdp}}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 
-                        {{#if billing_address.[0].address_line3}}
-                        <tr>
-                            <td>{{billing_address.[0].address_line3}}</td>
-                        </tr>
-                        {{/if}}
+  <!-- Amount in words -->
+  <table class="words">
+    <tr class="head">
+      <td class="text-start">Total Amount in Words</td>
+      <td class="text-end">المبلغ الإجمالي بالكلمات</td>
+    </tr>
+    <tr>
+      <td class="text-start">{{bcamountinwords}}</td>
+      <td class="text-end">{{bcamountinwordsar}}</td>
+    </tr>
+  </table>
 
-                        {{#if billing_address.[0].address_line5}}
-                        <tr>
-                            <td>{{billing_address.[0].address_line5}}</td>
-                        </tr>
-                        {{/if}}
+  <!-- Signatures -->
+  <table class="sign">
+    <tr>
+      <td>
+        <b><u>Salesman Sign</u></b>
+        <div class="small">{{basicdetails.[0].salesman_name}} &amp; {{basicdetails.[0].inv_time}}</div>
+      </td>
+      <td class="text-end"><b><u>Customer Sign</u></b></td>
+    </tr>
+  </table>
 
-                        {{#if customer_details.[0].contact_no1}}
-                        <tr>
-                            <td>Phone Number : {{customer_details.[0].contact_no1}}</td>
-                        </tr>
-                        {{/if}}
-
-                        {{#if customer_details.[0].VAT_number}}
-                        <tr>
-                            <td>VAT Number : {{customer_details.[0].VAT_number}}</td>
-                        </tr>
-                        {{/if}}
-
-                        {{#if customer_details.[0].cr_no}}
-                        <tr>
-                            <td>CR Number : {{customer_details.[0].cr_no}}</td>
-                        </tr>
-                        {{/if}}
-
-                    </table>
-                </div>
-
-                <div class="col-lg-6 col-md-6 col-sm-6 pl-0">
-                    <table class="fs-11 mt-1 lih-25 fw-600">
-                        <tr>
-                            <td class="text-end">Invoice Date: </td>
-                            <td class="text-end">{{basicdetails.[0].inv_date}}</td>
-                            <td class="text-end">:ﺗﺎﺭﻳﺦ ﺍﻟﻔﺎﺗﻮﺭﺓ</td>
-                        </tr>
-                        <tr>
-                            <td class="text-end">Invoice Number : </td>
-                            <td class="text-end">{{basicdetails.[0].inv_no}}</td>
-                            <td class="text-end">: ﺭﻗﻢ ﺍﻟﻔﺎﺗﻮﺭﺓ</td>
-                        </tr>
-                        <tr>
-                            <td class="text-end">P O Number : </td>
-                            <td class="text-end">{{#if basicdetails.[0].order_no}}{{basicdetails.[0].order_no}}{{/if}}</td>
-                            <td class="text-end">:ﺭﻗﻢ ﻃﻠﺐ ﺍﻟﺸﺮﺍﺀ</td>
-                        </tr>
-                        <tr>
-                            <td class="text-end">P O Date: </td>
-                            <td class="text-end">{{#if basicdetails.[0].po_date}}{{basicdetails.[0].po_date}}{{/if}}</td>
-                            <td class="text-end">:ﺗﺎﺭﻳﺦ ﺃﻣﺮ ﺍﻟﺸﺮﺍﺀ</td>
-                        </tr>
-                        <tr>
-                            <td class="text-end">Supply Date: </td>
-                            <td class="text-end">{{#if basicdetails.[0].sup_date}}{{basicdetails.[0].sup_date}}{{/if}}</td>
-                            <td class="text-end">:ﺗﺎﺭﻳﺦ ﺍﻟﺘﻮﺭﻳﺪ</td>
-                        </tr>
-                        <tr>
-                            <td class="text-end">Reference No: </td>
-                            <td class="text-end">{{#if basicdetails.[0].reference_no}}{{basicdetails.[0].reference_no}}{{/if}}</td>
-                            <td class="text-end">:ﺭﻗﻢ ﺍﻟﻤﺮﺟﻊ</td>
-                        </tr>
-                    </table>
-                </div>
-                
-                <div class="col-lg-12">
-                    <table class="mt-1 myy_table4 lih-20">
-                        <tr>
-                            <th class="text-center"><b>Sl<br>سري</b></th>
-                            <th class="text-center bl-1px"><b>Item Code<br>رمز الصنف</b></th>
-                            <th class="text-center bl-1px"><b>Item Description<br>وصف الصنف</b></th>
-                            <th class="text-center bl-1px"><b>Unit<br>الوحدة</b></th>
-                            <th class="text-center bl-1px"><b>Qty<br>الكمية</b></th>
-                            <th class="text-center bl-1px"><b>Unit Price<br>سعر الوحدة</b></th>
-                            <th class="text-center bl-1px"><b>Total<br>الإجمالي</b></th>
-                        </tr>
-                        {{#each itemdetails}}
-                        <tr>
-                            <td class="text-center">{{addOne @index}}</td>
-                            <td class="text-start bl-1px">{{item_code}}</td>
-                            <td class="text-start bl-1px">
-                                <div>{{item_name}}</div>
-                                    {{#if name_lang2}}<div style="direction:rtl; font-size:9.5px; color:#555;">{{name_lang2}}</div>{{/if}}
-                                    {{#if description}}<div style="font-size:9.5px; color:#777;">{{description}}</div>{{/if}}
-                            </td>
-                            <td class="text-center bl-1px">{{unit}}</td>
-                            <td class="text-center bl-1px">{{formatAmount quantity ../bcdp}}</td>
-                            <td class="text-end bl-1px">{{formatAmount price ../bcdp}}</td>
-                            <td class="text-end bl-1px">{{formatAmount taxable ../bcdp}}</td>
-                        </tr>
-                        {{/each}}
-                    </table>
-                </div>
-                <div class="col-lg-6 col-md-6 col-sm-6">
-                </div>
-                <div class="col-lg-6 col-md-6 col-sm-6 pl-0">
-                    <table class="mt-1 myy_table myy_table2 border-dark">
-                        <tr>
-                            <td>Subtotal</td>
-                            <td class="text-end"> المجموع ﺍﻟﻔﺮﻋﻲ</td>
-                            <td class="text-end">{{basicdetails.[0].isocode}} {{formatAmount basicdetails.[0].subtotal bcdp}}</td>
-                        </tr>
-                        {{#if zatcadiscount.[0].dld}}
-                            {{set "net" (subtract basicdetails.[0].subtotal zatcadiscount.[0].dld)}}
-                            <tr>
-                                <td>{{zatcadiscount.[0].reason_name}}</td>
-                                <td class="text-end">{{zatcadiscount.[0].reason_name_lang2}}</td>
-                                <td class="text-end">
-                                    {{basicdetails.[0].isocode}} {{formatAmount zatcadiscount.[0].dld bcdp}}
-                                </td>
-                            </tr>
-                        {{else}}
-                            {{set "net" (subtract basicdetails.[0].subtotal basicdetails.[0].discount)}}
-                            {{#if basicdetails.[0].discount}}
-                            <tr>
-                                <td>Discount</td>
-                                <td class="text-end">تخفيض</td>
-                                <td class="text-end">
-                                    {{basicdetails.[0].isocode}} 
-                                    {{formatAmount basicdetails.[0].discount bcdp}}
-                                </td>
-                            </tr>
-                            {{/if}}
-                        {{/if}}
-                        <tr>
-                            <td>Net Value</td>
-                            <td class="text-end">ﺻﺎﻓﻲ ﺍﻟﻘﻴﻤﺔ</td>
-                            <td class="text-end">{{basicdetails.[0].isocode}} {{formatAmount _vars.net bcdp}}</td>
-                        </tr>
-                        <tr>
-                            <td>Delivery</td>
-                            <td class="text-end">توصيل</td>
-                            <td class="text-end">{{basicdetails.[0].isocode}} {{formatAmount basicdetails.[0].delivery_charge bcdp}}</td>
-                        </tr>
-                        <tr>
-                            <td><b>Subtotal</b></td>
-                            <td class="text-end"><b>المجموع الفرعي</b></td>
-                            <td class="text-end"><b>{{basicdetails.[0].isocode}} {{formatAmount (add _vars.net basicdetails.[0].delivery_charge) bcdp}}</b></td>
-                        </tr>
-                        <tr>
-                            <td>P. Received</td>
-                            <td class="text-end">تم الاستلام جزئيًا</td>
-                            <td class="text-end">{{basicdetails.[0].isocode}} {{formatAmount basicdetails.[0].received bcdp}}</td>
-                        </tr>
-                        <tr>
-                            <td>Remaining</td>
-                            <td class="text-end">متبقي</td>
-                            <td class="text-end">{{basicdetails.[0].isocode}} {{formatAmount basicdetails.[0].balance bcdp}}</td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="col-lg-12">
-                    <table class="mt-1 myy_table4">
-                        <tr>
-                            <th>Total Amount in Words</th>
-                            <th class="text-end">ﺍﻟﻤﺒﻠﻎ ﺍﻹﺟﻤﺎﻟﻲ ﺑﺎﻟﻜﻠﻤﺎﺕ</th>
-                        </tr>
-                        <tr>
-                            <td>{{bcamountinwords}}</td>
-                            <td>{{bcamountinwordsar}}</td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="col-lg-12">
-                    
-                    <table class="myy_table4a">
-                        <tr>
-                            <td style="font-size:11px;"><b><u>Salesman Sign</u></b><br><span style="font-size: 10px;">{{basicdetails.[0].salesman_name}} & {{basicdetails.[0].inv_time}}</span><br><br><br><br><br><br></td>
-                            <td class="text-end" style="font-size:11px;"><b><u>Customer Sign</u></b><br><br><br><br><br><br><br></td>
-                        </tr>
-                        
-                    </table>
-                </div>
-
-                
-            </div> 
-        </div>
-    </div>
 </body>
 </html>
