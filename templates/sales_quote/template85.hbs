@@ -273,6 +273,7 @@
         {{#if customer_details.[0].gstin}}<div class="bill-to-vat">GSTIN: {{billing_address.[0].gstin}}</div>
         else<div class="bill-to-vat">{{tax_label}}: {{billing_address.[0].vat}}{{/if}}
         {{#if customer_details.[0].cr_no}}<div class="bill-to-cr">C R Number: {{customer_details.[0].cr_no}}</div>{{/if}}
+        {{#if basicdetails.[0].payment_terms}}<div class="bill-to-cr">Payment Terms: {{basicdetails.[0].payment_terms}}</div>{{/if}}
           </td>
           {{#with billing_address_lang2.[0]}}
           {{#if (or name vat address_line1)}}
