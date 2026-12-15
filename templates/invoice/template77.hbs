@@ -263,7 +263,7 @@
 
   <!-- Bank + signature + stamp -->
   <table class="foot">
-    <colgroup><col style="width:35%"><col style="width:65%"></colgroup>
+    <colgroup><col style="width:65%"><col style="width:35%"></colgroup>
     <tr>
       <td>
         <div class="bank-title">Bank Account Details</div>
@@ -277,9 +277,9 @@
       <td class="sig">
         {{#if Signature}}<img src="{{Signature}}" alt="Signature" style="max-height:{{default datasettings.d458 '120'}}px; max-width:{{default datasettings.d458 '180'}}px;" onerror="this.style.display='none'"/>{{/if}}
       </td>
-      <td class="stamp">
+      {{!-- <td class="stamp">
         {{#if Seal}}<img src="{{Seal}}" alt="Seal" style="max-height:{{default datasettings.d459 '100'}}px; max-width:{{default datasettings.d459 '180'}}px;" onerror="this.style.display='none'"/>{{/if}}
-      </td>
+      </td> --}}
     </tr>
   </table>
 
