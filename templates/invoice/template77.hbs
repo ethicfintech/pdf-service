@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVOICE - {{basicdetails.[0].inv_no}}</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ffffff;
+    font-family: ibmplexsansarabic;
+    font-size: 11px;
+    color: #000;
+    line-height: 1.4;
+    margin: 0 18px;
+  }
+
+  .page { width: 100%; margin: 0 auto; padding-top: 6px; }
+
+  .right { text-align: right; }
+  .center { text-align: center; }
+
+  /* ── Top: Bill To | QR + title + invoice info ── */
+  .top { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 24px; }
+  .top > tbody > tr > td { vertical-align: top; padding: 0; }
+
+  .bill td { padding: 0; font-size: 11px; line-height: 1.25; }
+  .bill .bt { font-weight: bold; padding-bottom: 22px; }
+
+  .pay-sec { margin-top: 14px; }
+  .pay-head { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .pay-head td { font-weight: bold; font-size: 11px; padding: 0 0 3px; }
+  .pay-head .pe { width: 72%; text-align: left; }
+  .pay-head .pa { width: 28%; text-align: right; direction: rtl; }
+  .pay-box { width: 72%; border: 1px solid #000; padding: 2px 3px; font-size: 11px; }
+
+  .qr { text-align: center; }
+  .qr img { display: block; margin: 0 auto; max-width: 130px; max-height: 130px; }
+
+  .doc-title { text-align: center; margin-top: 34px; font-size: 24px; line-height: 1.2; }
+  .doc-title span { font-size: 22px; margin-left: 18px; }
+
+  .info { width: 100%; margin-top: 12px; border-collapse: collapse; }
+  .info td { padding: 1px 0; font-size: 11px; }
+
+  /* ── Items ── */
+  .items { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 8px; border: 1px solid #555; }
+  .items th {
+    background: #344767;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    padding: 4px 4px;
+    border: 1px solid #fff;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .items th .ar { display: block; direction: rtl; font-size: 11px; }
+  .items td { padding: 10px 8px; font-size: 12px; border-bottom: 1px solid #555; vertical-align: middle; }
+  .items td.desc { padding-left: 8px; font-size: 11px; line-height: 1.25; }
+  .items tbody tr { page-break-inside: avoid; break-inside: avoid; }
+  .items thead { display: table-header-group; }
+
+  /* ── Totals box (right) ── */
+  .sum { width: 100%; table-layout: fixed; border-collapse: collapse; page-break-inside: avoid; break-inside: avoid; margin-top:5px; }
+  .sum > tbody > tr > td { padding: 0; vertical-align: top; }
+  .totals { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .totals td { border: 1px solid #000; padding: 6px 10px; font-size: 11.5px; }
+  .totals td.ar { text-align: right; direction: rtl; }
+  .totals td.val { text-align: right; }
+  .terms { padding: 6px 6px 0 0; font-size: 11px; line-height: 1.5; }
+
+  /* ── Amount in words ── */
+  .words { width: 100%; margin-top: 18px; border: 1px solid #000; page-break-inside: avoid; break-inside: avoid; }
+  .words .bar { background: #344767; color: #fff; font-weight: bold; padding: 6px 12px; }
+  .words .bar table, .words .txt table { width: 100%; border-collapse: collapse; }
+  .words .bar td { color: #fff; font-weight: bold; font-size: 11.5px; padding: 0; }
+  .words .txt { padding: 6px 12px; }
+  .words .txt td { font-size: 11.5px; padding: 0; }
+  .ar-r { direction: rtl; text-align: right; }
+
+  /* ── Terms & conditions ── */
+  .terms-sec { margin-top: 12px; page-break-inside: avoid; break-inside: avoid; }
+  .terms-head { font-size: 11.5px; padding-left: 2px; }
+  .terms-box { border: 1px solid #000; padding: 2px 3px; font-size: 11.5px; line-height: 1.3; }
+
+  /* ── Bank + signature + stamp ── */
+  .foot { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 28px; page-break-inside: avoid; break-inside: avoid; }
+  .foot > tbody > tr > td { vertical-align: top; padding: 6px 10px; font-size: 11px; }
+  .bank-title { font-weight: bold; margin-bottom: 6px; }
+  .ba-row { display: table; width: 100%; padding: 1px 0; font-size: 11px; }
+  .ba-row .lbl { display: table-cell; width: 40%; }
+  .ba-row .val { display: table-cell; width: 60%; }
+  .sig, .stamp { text-align: center; vertical-align: middle; }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- Bill To | QR + title + info -->
+  <table class="top">
+    <colgroup><col style="width:52%"><col style="width:48%"></colgroup>
+    <tr>
+      <td>
+        <table class="bill" style="width:100%;">
+          <tr>
+            <td class="bt" style="text-align:left;">Bill To</td>
+            <td class="bt" style="text-align:right;">تمت محاسبته على</td>
+          </tr>
+          <tr>
+            <td style="text-align:left; width:50%;">
+              {{billing_address.[0].name}}<br>
+              {{joinAddress billing_address.[0] "<br>"}}
+              <div>{{#if customer_details.[0].VAT_number}}VAT Number : {{customer_details.[0].VAT_number}}{{/if}}</div>
+              {{#if customer_details.[0].cr_no}}CR Number : {{customer_details.[0].cr_no}}{{/if}}
+            </td>
+            <td style="text-align:right; direction:rtl; width:50%;">
+              {{#if billing_address_lang2.[0].name}}{{billing_address_lang2.[0].name}}<br>{{/if}}
+              {{joinAddress billing_address_lang2.[0] "<br>"}}
+            </td>
+          </tr>
+        </table>
+
+        <!-- Payment terms (when present), under the customer details -->
+        {{#if basicdetails.[0].terms_and_condition}}
+        <div class="pay-sec">
+          <table class="pay-head"><tr><td class="pe">Payment Terms</td><td class="pa">شروط الدفع</td></tr></table>
+          <div class="pay-box">{{basicdetails.[0].terms_and_condition}}</div>
+        </div>
+        {{/if}}
+      </td>
+      <td>
+        <div class="qr">{{#if qrCodeBase64}}{{{qrDataUri qrCodeBase64}}}{{/if}}</div>
+        <div class="doc-title">TAX INVOICE <span>فاتورة ضريبية</span></div>
+        <table class="info">
+          <colgroup><col style="width:30%"><col style="width:40%"><col style="width:30%"></colgroup>
+          <tr>
+            <td>Invoice Number</td>
+            <td>{{basicdetails.[0].inv_no}}</td>
+            <td class="right">رقم الفاتورة</td>
+          </tr>
+          <tr>
+            <td>Invoice Date</td>
+            <td>{{basicdetails.[0].inv_date}}</td>
+            <td class="right">تاريخ الفاتورة</td>
+          </tr>
+          <tr>
+            <td>PO Number</td>
+            <td>{{basicdetails.[0].order_no}}</td>
+            <td class="right">رقم طلب الشراء</td>
+          </tr>
+          <tr>
+            <td>PO Date</td>
+            <td>{{basicdetails.[0].po_date}}</td>
+            <td class="right">تاريخ أمر الشراء</td>
+          </tr>
+          <tr>
+            <td>Reference No</td>
+            <td>{{basicdetails.[0].reference_no}}</td>
+            <td class="right">رقم المرجع</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Items -->
+  <table class="items">
+    <colgroup>
+      <col style="width:8.8%"><col style="width:35%"><col style="width:7.9%"><col style="width:11.3%">
+      <col style="width:8.7%"><col style="width:13.5%"><col style="width:14.8%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Sl No<span class="ar">سري</span></th>
+        <th>Item Description<span class="ar">وصف السلعة</span></th>
+        <th>Qty<span class="ar">الكمية</span></th>
+        <th>Unit Rate<span class="ar">معدل الوحدة</span></th>
+        <th>Total<span class="ar">المجموع</span></th>
+        <th>Tax(15%)<span class="ar">الضريبة</span></th>
+        <th>Grand Total<span class="ar">المجموع الإجمالي</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td class="center">{{addOne @index}}</td>
+        <td class="desc">{{item_name}}{{#if name_lang2}}<br>{{name_lang2}}{{/if}}{{#if description}}<br>{{description}}{{/if}}</td>
+        <td class="center">{{formatAmount quantity 0}}</td>
+        <td class="right">{{formatAmount price @root.bcdp}}</td>
+        <td class="right">{{formatAmount taxable @root.bcdp}}</td>
+        <td class="right">{{formatAmount vat_amt @root.bcdp}}</td>
+        <td class="right">{{formatAmount amount @root.bcdp}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <!-- Terms (when present) | totals -->
+  <table class="sum">
+    <colgroup><col style="width:50.5%"><col style="width:49.5%"></colgroup>
+    <tr>
+      <td>
+      </td>
+      <td>
+        <table class="totals">
+          <colgroup><col style="width:41%"><col style="width:35%"><col style="width:24%"></colgroup>
+          <tr>
+            <td>Subtotal</td>
+            <td class="ar">المجموع الفرعي</td>
+            <td class="val">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+          </tr>
+          {{#if zatcadiscount.[0]}}
+            {{#each zatcadiscount}}
+          <tr>
+            <td>{{reason_name}}</td>
+            <td class="ar">{{reason_name_lang2}}</td>
+            <td class="val">{{formatAmount (divide dld ../ccrate) ../bcdp}}</td>
+          </tr>
+            {{/each}}
+          {{else}}
+          <tr>
+            <td>Discount</td>
+            <td class="ar">خصومات</td>
+            <td class="val">{{formatAmount (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate) bcdp}}</td>
+          </tr>
+          {{/if}}
+          <tr>
+            <td>VAT (15%)</td>
+            <td class="ar">ضريبة القيمة المضافة</td>
+            <td class="val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
+          </tr>
+          <tr>
+            <td>Total Amount In {{basicdetails.[0].currency_isocode}}</td>
+            <td class="ar">المبلغ الإجمالي</td>
+            <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Amount in words -->
+  <div class="words">
+    <div class="bar">
+      <table><tr><td>Total Amount in Words</td><td class="ar-r">المبلغ الإجمالي بالكلمات</td></tr></table>
+    </div>
+    <div class="txt">
+      <table><tr><td>{{bcamountinwords}}</td><td class="ar-r">{{bcamountinwordsar}}</td></tr></table>
+    </div>
+  </div>
+
+  <!-- Terms & conditions (when present) -->
+  {{#if basicdetails.[0].terms_and_condition}}
+  <div class="terms-sec">
+    <div class="terms-head">Terms and Conditions / الأحكام والشروط</div>
+    <div class="terms-box">{{{nl2br basicdetails.[0].terms_and_condition}}}</div>
+  </div>
+  {{/if}}
+
+  <!-- Bank + signature + stamp -->
+  <table class="foot">
+    <colgroup><col style="width:35%"><col style="width:65%"></colgroup>
+    <tr>
+      <td>
+        <div class="bank-title">Bank Account Details</div>
+        <div class="ba-row"><span class="lbl">Bank Name</span><span class="val">: {{bankdetails.name}}</span></div>
+        <div class="ba-row"><span class="lbl">Account Name</span><span class="val">: {{bankdetails.acc_name}}</span></div>
+        <div class="ba-row"><span class="lbl">Account Number</span><span class="val">: {{bankdetails.acc_no}}</span></div>
+        <div class="ba-row"><span class="lbl">IBAN No</span><span class="val">: {{bankdetails.iban_no}}</span></div>
+        <div class="ba-row"><span class="lbl">SWIFT No</span><span class="val">: {{bankdetails.swift_no}}</span></div>
+        <div class="ba-row"><span class="lbl">Branch Name</span><span class="val">: {{bankdetails.branch_name}}</span></div>
+      </td>
+      <td class="sig">
+        {{#if Signature}}<img src="{{Signature}}" alt="Signature" style="max-height:{{default datasettings.d458 '120'}}px; max-width:{{default datasettings.d458 '180'}}px;" onerror="this.style.display='none'"/>{{/if}}
+      </td>
+      <td class="stamp">
+        {{#if Seal}}<img src="{{Seal}}" alt="Seal" style="max-height:{{default datasettings.d459 '100'}}px; max-width:{{default datasettings.d459 '180'}}px;" onerror="this.style.display='none'"/>{{/if}}
+      </td>
+    </tr>
+  </table>
+
+</div>
+</body>
+</html>

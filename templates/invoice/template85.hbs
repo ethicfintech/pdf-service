@@ -1,215 +1,214 @@
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<!-- Forcing initial-scale shouldn't be necessary -->
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="format-detection" content="telephone=yes" />
-<title>Invoice 85</title>
-    <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
-<style type="text/css">
-    body{
-        font-family: 'Cairo', sans-serif;
-    }
-    .box_table{
-        margin: 30px;
-        display: block;
-    }
-    table th{
-        font-weight: 600;
-    }
-    .table_sec td{
-        font-weight: 400;
-        line-height: 16px;
-        padding: 2px 0;
-        padding-left: 5px;
-        padding-right: 5px;
-        border-bottom: 0;
-        border-right: 0;
-        font-size: 11px;
-        vertical-align: top;
-    }
-    .table_sec th{
-        font-size: 12px;
-        color: #26323e;
-        padding: 2px 5px;
-        border-bottom: 0;
-        border-right: 0;
-    }
-    .text-start{text-align: left;}
-    .text-end{text-align: right;}
-    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVOICE - {{basicdetails.[0].inv_no}}</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0 44px 0 38px;
+    padding-top: 6px;
+    font-family: Calibri, Carlito, ibmplexsansarabic, sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #000;
+    background: #fff;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  td, th { vertical-align: top; }
+
+  .red   { color: red; }
+  .right { text-align: right; }
+  .center { text-align: center; }
+
+  /* ── Title ── */
+  .doc-title {
+    margin: 0 0 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: normal;
+    color: red;
+  }
+
+  /* ── Invoiced to | invoice info ── */
+  .head { table-layout: fixed; }
+  .head td { padding: 0; font-size: 11px; line-height: 18px; color:#464444;}
+  .head .to { padding-top: 0; }
+  .head .cust { padding: 22px 120px 0 0; line-height: 12px;  color:#464444;}
+  .head .lbl { width: 15%;  color:#464444;}
+  .head .sep { width: 1.5%; color:#464444; }
+
+  /* ── Items ── */
+  .items { margin-top: 24px; table-layout: fixed; border: 1px solid #000; }
+  .items th, .items td { border: 1px solid #000; padding: 1px 3px; font-size: 12px; line-height: 19px; }
+  .items th { font-weight: normal; text-align: center; vertical-align: middle; }
+  .items td { vertical-align: middle; }
+  .items thead { display: table-header-group; }
+  .items tbody tr { page-break-inside: avoid; break-inside: avoid; }
+  .items tr.sum td { border-left: 1px solid #000; }
+  .items tr.sum td.lab { text-align: right; color: red; }
+  .items tr.sum td.val { text-align: right; }
+
+  .words { margin: 22px 0 0 7px; color: red; font-size: 11px; }
+
+  /* ── Payment terms + bank ── */
+  .terms { margin-top: 22px; font-size: 11px; }
+  .terms u { text-decoration: underline; }
+  .bank { margin-top: 12px; width: 62%; }
+  .bank td { padding: 0; line-height: 18px; font-size: 11px; }
+  .bank .b-lbl { width: 29%; }
+  .bank .b-sep { width: 3%; }
+
+  .note { margin: 30px 0 0; font-size: 12.5px; line-height: 1.45; color: #2b6cd8; }
+  .sign { margin-top: 18px; font-size: 12.5px; line-height: 1.45; }
+  .sign .co { color: #44596b; }
 </style>
 </head>
-<body style="-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;;margin:0px;padding:0;background-color: #fff;">
-    
-    <div class="box_table">
-    
-        <h1 style="text-align: center;font-size: 20px;color:#ff0000;">TAX INVOICE</h1>
-        <table cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#fff" style="background-color: #fff;font-size: 12px;margin-bottom: 10px;" class="table_sec">
-        
-        <tr>
-            <td style="width: 50%">INVOICED TO : </td>
-            <td rowspan="10" style="border-top: 0;"></td>
-            <td style="width: 14%;">INVOICE NO</td>
-            <td style="width: 3%;">:</td>
-            <td style="width: 33%;"> {{basicdetails.[0].inv_no}}</td>
-        </tr>
-        <tr>
-            <td rowspan="9" style="border-bottom: 1px solid #9da5a7;">POS Default Customer<br><br>
-BUIDNO574B.StreetB.DistB.CitySaudi<br>
-ArabiaB.PostCd541
-</td>
-            
-            <td>TRN</td>
-            <td>:</td>
-            <td></td>
-        </tr>
-        {{#if basicdetails.[0].reference_no}}
-        <tr>
-            <td>PO REFERENCE </td>
-            <td>:</td>
-            <td>{{basicdetails.[0].reference_no}}</td>
-        </tr>
-         {{/if}}
-        <tr>
-            <td>VESSEL NAME</td>
-            <td>:</td>
-            <td></td>
-        </tr>
-        {{#if basicdetails.[0].inv_date}}
-        <tr>
-            <td>DATE</td>
-            <td>:</td>
-            <td>{{basicdetails.[0].inv_date}}</td>
-        </tr>
-        {{/if}}
-        {{#if basicdetails.[0].due_date}}
-        <tr>
-            <td>DUE DATE </td>
-            <td>:</td>
-            <td>{{basicdetails.[0].due_date}}</td>
-        </tr>
-        {{/if}}
-        <tr>
-            <td>PERSON</td>
-            <td>:</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>CONTACT</td>
-            <td>:</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>EMAIL</td>
-            <td>:</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>DELIVERY PORT </td>
-            <td>:</td>
-            <td></td>
-        </tr>
-    </table>
-    
-    
-   
-    
-    <table cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#efefef" style="background-color: #fff;margin-bottom: 10px;margin-top: 0px;" class="table_sec">
-        <thead class="table-dark">
-                <tr style="border-right: hidden !important;border-left:hidden !important; background-color:#26323e; color:#fff; ">
-                    <th class="text-center" style="border: 1px solid #56606a;padding-top:5px; padding-bottom:5px; padding-left:5px;color:#fff; font-size:12px;width: 5%;">S NO.</th>
-                    <th class="text-center" style="border: 1px solid #56606a;padding-top:5px; padding-bottom:5px;color:#fff; font-size:12px ;width:32%;">DESCRIPTION</th>
-                    <th style="border: 1px solid #56606a;padding-top:5px; padding-bottom:5px;color:#fff; font-size:12px;width: 10%;">QTY</th>
-                    <th style="border: 1px solid #56606a;padding-top:5px; padding-bottom:5px;color:#fff; font-size:12px;width: 9%;">UNIT</th>
-                    <th style="border: 1px solid #56606a;padding-top:5px; padding-bottom:5px;color:#fff; font-size:12px;width: 10%;">UNIT PRICE</th>
-                    <th style="border: 1px solid #56606a;padding-top:5px; padding-bottom:5px;color:#fff; font-size:12px;width: 10%;">GST (%)</th>
-                    <th style="border: 1px solid #56606a;padding-top:5px; padding-bottom:5px;color:#fff; font-size:12px;width: 9%;">DISCOUNT %</th>
-                    <th style="border: 1px solid #56606a;padding-top:5px; padding-bottom:5px;color:#fff; font-size:12px;width: 10%;">TOTAL PRICE</th>
-                    
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td style="font-size:12px;border-right: 0px;">1</td>
-                    <td style="font-size:12px;border-right: 0px;"></td>
-                    
-                    <td style="font-size:12px;border-right: 0px;">1</td>
-                    <td style="font-size:12px;border-right: 0px;"></td>
-                    <td style="font-size:12px;border-right: 0px;">9,370.55</td>
-                    <td style="font-size:12px;border-right: 0px;">0</td>
-                    <td style="font-size:12px;border-right: 0px;">0</td>
-                    <td style="font-size:12px;text-align: right;">9,370.55</td>
-                </tr>
-                <tr>
-                    <td style="font-size:12px;border-right: 0px;">2</td>
-                    
-                    <td style="font-size:12px;border-right: 0px;"></td>
-                    <td style="font-size:12px;border-right: 0px;">1</td>
-                    <td style="font-size:12px;border-right: 0px;"></td>
-                    <td style="font-size:12px;border-right: 0px;">18,000.00</td>
-                    <td style="font-size:12px;border-right: 0px;">0 </td>
-                    <td style="font-size:12px;border-right: 0px;">0</td>
-                    <td style="font-size:12px;text-align: right;">18,000.00</td>
-                </tr>
-                <tr>
-                    <td style="font-size:12px;border-right: 0px;"></td>
-                    <td style="font-size:12px;border-right: 0px;text-align: right;color: #ff0000;" colspan="6">TOTAL DISCOUNT</td>
-                    <td style="font-size:12px;text-align: right;">0.00</td>
-                </tr>
-                <tr>
-                    <td style="font-size:12px;border-right: 0px;"></td>
-                    <td style="font-size:12px;border-right: 0px;text-align: right;color: #ff0000;" colspan="6">TOTAL PRICE IN SAR</td>
-                    <td style="font-size:12px;text-align: right;">27,370.55</td>
-                </tr>
-                <tr>
-                    <td style="font-size:12px;border-right: 0px;text-align: left;color: #ff0000;border-left: 0;border-bottom: 0;" colspan="8">TOTAL PRICE IN WORDS: SAUDI RIYALS THREE HUNDRED TWENTY-FIVE </td>
-                </tr>
-            </tbody>
-    </table>
-    
-    <table cellpadding="0" cellspacing="0" border="0" width="40%" bgcolor="#efefef" style="background-color: #fff;margin-bottom: 0px;margin-top: 10px;" class="table_sec">
-        <tr>
-            <td colspan="2" style="text-align: left;background-color: #fff;"><b>PAYMENT TERMS: 10 DAYS CREDIT</b></td>
-            
-        </tr>
-        <tr>
-            <td colspan="2" style="text-align: left;background-color: #fff;"><b>Bank Account Details </b></td>
-            
-        </tr>
-        <tr>
-            <td>BENEFICIARY NAME</td>
-            <td>Ethicpro</td>
-            
-        </tr>
-        <tr>
-            <td>BANK NAME</td>
-            <td>Bank of india</td>
-        </tr>
-        <tr>
-            <td>BANK ADDRESS </td>
-            <td>calicut</td>
-        </tr>
-        <tr>
-            <td>A/C NO</td>
-            <td>3863964872492</td>
-        </tr>
-        <tr>
-            <td>IFSC</td>
-            <td>123456</td>
-        </tr>
-        <tr>
-            <td>BIC/SWIFT </td>
-            <td>0121010200</td>
-        </tr>
-        
-    </table>
-        <p style="font-size: 15px;font-style: italic;color: #2a66d3;">Should you require any additional information, please do not hesitate to contact our Invoicing team. Thank you for the valuable business and look forward to work with you again!</p>
-    </div>
-    
+<body>
+
+  <div class="doc-title">TAX INVOICE</div>
+
+  <!-- Invoiced to | invoice info -->
+  <table class="head">
+    <colgroup><col style="width:48%"><col style="width:15%"><col style="width:1.5%"><col style="width:35.5%"></colgroup>
+    <tr>
+      <td class="to">INVOICED TO :</td>
+      <td class="lbl">INVOICE NO</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].inv_no}}</td>
+    </tr>
+    <tr>
+      <td rowspan="9" class="cust">
+        <div>{{billing_address.[0].name}}</div>
+        <div>{{joinAddress billing_address.[0] ", "}}{{#if billing_address.[0].vat}} TRN: {{billing_address.[0].vat}}{{/if}}</div>
+      </td>
+      <td class="lbl">TRN</td>
+      <td class="sep">:</td>
+      <td>{{branch.[0].vat}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">PO REFERENCE</td>
+      <td class="sep">:</td>
+      <td>{{#if basicdetails.[0].reference_no}}{{basicdetails.[0].reference_no}}{{/if}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">VESSEL NAME</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].vessel_name}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">DATE</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].inv_date}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">DUE DATE</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].due_date}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">PERSON</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].invoice_contactname}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">CONTACT</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].invoice_contactno}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">EMAIL</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].invoice_contactemail}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">DELIVERY PORT</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].port_of_delivery}}</td>
+    </tr>
+  </table>
+
+  <!-- Items -->
+  <table class="items">
+    <colgroup>
+      <col style="width:5.2%"><col style="width:9.8%"><col style="width:30.2%"><col style="width:8.4%"><col style="width:9.4%">
+      <col style="width:9.3%"><col style="width:8%"><col style="width:9.5%"><col style="width:10.2%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>S NO.</th>
+        <th>HSN CODE</th>
+        <th>DESCRIPTION</th>
+        <th>QTY</th>
+        <th>UNIT</th>
+        <th>UNIT PRICE</th>
+        <th>VAT (%)</th>
+        <th>DISCOUNT (%)</th>
+        <th>TOTAL PRICE</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td class="center">{{addOne @index}}</td>
+        <td>{{#if hsn}}{{hsn}}{{else}}{{hscode}}{{/if}}</td>
+        <td>{{item_name}}{{#if name_lang2}} {{name_lang2}}{{/if}}{{#if description}} {{description}}{{/if}}</td>
+        <td class="center">{{formatAmount quantity 0}}</td>
+        <td class="center">{{unit}}</td>
+        <td class="right">{{formatAmount price @root.bcdp}}</td>
+        <td class="center">{{#if vat_perc}}{{vat_perc}}{{else}}0{{/if}}</td>
+        <td class="center">{{#if disc_perc}}{{disc_perc}}{{else}}0{{/if}}</td>
+        <td class="right">{{formatAmount amount @root.bcdp}}</td>
+      </tr>
+      {{/each}}
+      <tr class="sum">
+        <td colspan="8" class="lab">SUB TOTAL</td>
+        <td class="val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
+      </tr>
+      <tr class="sum">
+        <td colspan="8" class="lab">TOTAL DISCOUNT</td>
+        <td class="val">{{formatAmount (add basicdetails.[0].discount basicdetails.[0].dld) bcdp}}</td>
+      </tr>
+      <tr class="sum">
+        <td colspan="8" class="lab">TOTAL VAT</td>
+        <td class="val">{{formatAmount basicdetails.[0].vatamt bcdp}}</td>
+      </tr>
+      <tr class="sum">
+        <td colspan="8" class="lab">TOTAL PRICE IN {{basicdetails.[0].currency_isocode}}</td>
+        <td class="val">{{formatAmount basicdetails.[0].grand_total bcdp}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="words">TOTAL PRICE IN WORDS: {{bcamountinwords}}</div>
+
+  <div class="terms">
+    <u>PAYMENT TERMS:</u> {{#if basicdetails.[0].payment_terms}}{{basicdetails.[0].payment_terms}}{{else}}{{#if customer_details.[0].credit_period}}{{customer_details.[0].credit_period}} DAYS CREDIT{{/if}}{{/if}}
+  </div>
+
+  {{#if bankdetails}}
+  <table class="bank" style="margin-top:12px;">
+    <tr><td colspan="3"><u>Bank Account Details</u></td></tr>
+    <tr><td class="b-lbl">BENEFICIARY NAME</td><td class="b-sep">:</td><td>{{bankdetails.acc_name}}</td></tr>
+    <tr><td class="b-lbl">BANK NAME</td><td class="b-sep">:</td><td>{{bankdetails.name}}</td></tr>
+    <tr><td class="b-lbl">BANK ADDRESS</td><td class="b-sep">:</td><td>{{bankdetails.branch_name}}</td></tr>
+    <tr><td class="b-lbl">A/C NO</td><td class="b-sep">:</td><td>{{bankdetails.acc_no}}</td></tr>
+    <tr><td class="b-lbl">IBAN</td><td class="b-sep">:</td><td>{{bankdetails.iban_no}}</td></tr>
+    <tr><td class="b-lbl">BIC/SWIFT</td><td class="b-sep">:</td><td>{{bankdetails.swift_no}}</td></tr>
+    <tr><td class="b-lbl">CURRENCY</td><td class="b-sep">:</td><td>{{basicdetails.[0].currency_isocode}}</td></tr>
+  </table>
+  {{/if}}
+
+  <p class="note">Should you require any additional information, please do not hesitate to contact our Invoicing team. Thank you for the valuable business and look forward to work with you again!</p>
+
+  <div class="sign">
+    <div>Sincerely Yours,.</div>
+    <div class="co">{{#if branch.[0].name}}{{branch.[0].name}}{{else}}{{basicdetails.[0].branchname}}{{/if}}</div>
+  </div>
 
 </body>
 </html>
