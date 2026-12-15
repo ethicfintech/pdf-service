@@ -14,7 +14,7 @@
       }
 
       body {
-        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        font-family: ibmplexsansarabic;
         font-size: 10.5px;
         line-height: 1.4;
         margin: 0mm 4mm;
@@ -108,28 +108,28 @@
 
       /* Column widths — 8 cols */
       .details-table col.c1 {
-        width: 11%;
+        width: 9%;
       } /* EN label 1      */
       .details-table col.c2 {
-        width: 13%;
+        width: 15%;
       } /* EN value 1      */
       .details-table col.c3 {
-        width: 8%;
+        width: 6%;
       } /* EN label 2      */
       .details-table col.c4 {
-        width: 13%;
+        width: 15%;
       } /* EN value 2      */
       .details-table col.c5 {
-        width: 13%;
+        width: 14%;
       } /* AR value 2      */
       .details-table col.c6 {
         width: 8%;
       } /* AR label 2      */
       .details-table col.c7 {
-        width: 13%;
+        width: 15%;
       } /* AR value 1      */
       .details-table col.c8 {
-        width: 11%;
+        width: 8%;
       } /* AR label 1      */
 
       /* Label cells — bold */
@@ -263,7 +263,7 @@
       }
       .totals-table .val {
         width: 20%;
-        text-align: center;
+        text-align: right;
         font-weight: 600;
         background: #e8ecef;
       }
@@ -352,6 +352,12 @@
         padding: 6px 6px;
         vertical-align: top;
       }
+
+      /* the outer table and the signature cell already draw the edge lines, so the
+         inner table must not add a second one (that is what made the edges thick) */
+      .bank-inner-table tr:first-child td { border-top: none !important; }
+      .bank-inner-table tr:last-child td  { border-bottom: none !important; }
+      .bank-inner-table td.bk-val         { border-right: none !important; }
 
       .bank-inner-table .bk-lbl {
         width: 40%;
@@ -541,12 +547,14 @@
       </div>
       <table class="details-table">
         <colgroup>
-          <col class="c1" /><col class="c2" /><col class="c3" /><col
-            class="c4"
-          />
-          <col class="c5" /><col class="c6" /><col class="c7" /><col
-            class="c8"
-          />
+          <col class="c1" />
+          <col class="c2" />
+          <col class="c3" />
+          <col class="c4" />
+          <col class="c5" />
+          <col class="c6" />
+          <col class="c7" />
+          <col class="c8" />
         </colgroup>
         <tbody>
           <!-- Name -->
@@ -640,11 +648,11 @@
           <tr>
             <th style="width:12%">
               <span class="ar">إالجمالى</span>
-              <span class="en">Total Incl.VAT ({{basicdetails.[0].base_country_isocode}})</span>
+              <span class="en">Total Incl.VAT ({{basicdetails.[0].currency_isocode}})</span>
             </th>
             <th style="width:11%">
               <span class="ar"> مبلغ ضريبة</span>
-              <span class="en">VAT Amount ({{basicdetails.[0].base_country_isocode}})</span>
+              <span class="en">VAT Amount ({{basicdetails.[0].currency_isocode}})</span>
             </th>
             <th style="width:5%">
               <span class="ar">ضريبة</span>
@@ -652,11 +660,11 @@
             </th>
             <th style="width:13%">
               <span class="ar">السعرالإجمالى غير ضريبة</span>
-              <span class="en">Total Excl. VAT ({{basicdetails.[0].base_country_isocode}})</span>
+              <span class="en">Total Excl. VAT ({{basicdetails.[0].currency_isocode}})</span>
             </th>
             <th style="width:10%">
               <span class="ar">سعر الوحدة</span>
-              <span class="en">Unit Rate ({{basicdetails.[0].base_country_isocode}})</span>
+              <span class="en">Unit Rate ({{basicdetails.[0].currency_isocode}})</span>
             </th>
             <th style="width:7%">
               <span class="ar">الكمية</span>
@@ -705,8 +713,8 @@
       <div class="totals-section">
         <table class="totals-table">
           <tr>
-            <td class="lbl-en">SubTotal ({{basicdetails.[0].base_country_isocode}})</td>
-            <td class="val">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+            <td class="lbl-en">SubTotal ({{basicdetails.[0].currency_isocode}})</td>
+            <td class="val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
             <td class="lbl-ar">المجموع الفرعي (ريال سعودى)</td>
 
             <!-- Amount in words with dynamic rowspan -->
@@ -734,38 +742,38 @@
                 </tr>
                 {{/each}}
             <tr>
-                <td class="lbl-en">Total After Discount ({{basicdetails.[0].base_country_isocode}})</td>
+                <td class="lbl-en">Total After Discount ({{basicdetails.[0].currency_isocode}})</td>
                 <td class="val">{{formatAmount (divide (subtract basicdetails.[0].subtotal zatcadiscount.[0].dld) ccrate) bcdp}}</td>
                 <td class="lbl-ar">المبلغ بعد الخصم (ريال سعودى)</td>
             </tr>
             {{else}}
             <tr>
-                <td class="lbl-en">Total Discount ({{basicdetails.[0].base_country_isocode}})</td>
+                <td class="lbl-en">Total Discount ({{basicdetails.[0].currency_isocode}})</td>
                 <td class="val">{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
                 <td class="lbl-ar">إجمالي الخصم (ريال سعودى)</td>
             </tr>
             <tr>
-                <td class="lbl-en">Total After Discount ({{basicdetails.[0].base_country_isocode}})</td>
+                <td class="lbl-en">Total After Discount ({{basicdetails.[0].currency_isocode}})</td>
                 <td class="val">{{formatAmount (divide (subtract basicdetails.[0].subtotal basicdetails.[0].discount) ccrate) bcdp}}</td>
                 <td class="lbl-ar">المبلغ بعد الخصم (ريال سعودى)</td>
             </tr>
             {{/if}}
 
           <tr>
-            <td class="lbl-en">VAT Amount ({{basicdetails.[0].base_country_isocode}})</td>
+            <td class="lbl-en">VAT Amount ({{basicdetails.[0].currency_isocode}})</td>
             <td class="val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
             <td class="lbl-ar">ضريبة القيمة المضافة (ريال سعودى)</td>
           </tr>
 
           <tr>
-            <td class="lbl-en">Amount Incl.VAT ({{basicdetails.[0].base_country_isocode}})</td>
+            <td class="lbl-en">Amount Incl.VAT ({{basicdetails.[0].currency_isocode}})</td>
             <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
             <td class="lbl-ar">المبلغ ضريبة القيمة المضافة (ريال سعودى)</td>
           </tr>
 
           {{#if (eq datasettings.d282 "1")}}
             <tr>
-              <td class="lbl-en">Balance Due ({{basicdetails.[0].base_country_isocode}})</td>
+              <td class="lbl-en">Balance Due ({{basicdetails.[0].currency_isocode}})</td>
               <td class="val"></td>
               <td class="lbl-ar">الإجمالي المبلغ المستحق (ريال سعودى)</td>
             </tr>
@@ -773,7 +781,7 @@
 
           {{#if (eq datasettings.d291 "1")}}
             <tr>
-              <td class="lbl-en">Balance Due ({{basicdetails.[0].base_country_isocode}})</td>
+              <td class="lbl-en">Balance Due ({{basicdetails.[0].currency_isocode}})</td>
               <td class="val"></td>
               <td class="lbl-ar">الإجمالي المبلغ المستحق (ريال سعودى)</td>
             </tr>
@@ -783,15 +791,22 @@
       <!-- BANK / SIGNATURE TABLE -->
       <!-- BANK / SIGNATURE TABLE -->
       <table class="bank-outer-table">
-        <thead>
+        <tbody>
           <tr>
             <th style="width: 40%;">Bank Details&nbsp;/&nbsp;التفاصيل المصرفية</th>
             <th style="width: 20%;">Prepared By&nbsp;/&nbsp;معد الفاتورة</th>
             <th style="width: 20%;">Received By&nbsp;/&nbsp;فاتورة مستلم</th>
-            <th style="width: 20%;">&nbsp;</th>
+            <td class="qr-cell" rowspan="2" style="border: 1px solid #bfbfbf; width: 20%;">
+              <div class="qr-placeholder">
+                <span>{{{qrDataUri qrCodeBase64}}}</span>
+              </div>
+              {{#if MyInvoisDocument.doc_details.uuid}}
+              <div style="text-align:center; font-size:7px; word-break:break-all; padding:2px 3px;">{{MyInvoisDocument.doc_details.uuid}}</div>
+              {{else}}{{#if basicdetails.[0].uuid}}
+              <div style="text-align:center; font-size:7px; word-break:break-all; padding:2px 3px;">{{basicdetails.[0].uuid}}</div>
+              {{/if}}{{/if}}
+            </td>
           </tr>
-        </thead>
-        <tbody>
           <tr>
             <!-- BANK DETAILS -->
             <td class="bank-cell">
@@ -824,7 +839,7 @@
             </td>
 
             <!-- PREPARED BY -->
-            <td class="sig-cell" style="border: 1px solid #bfbfbf;">
+            <td class="sig-cell" style="border: 1px solid #bfbfbf; vertical-align: bottom !important; padding-bottom: 14px !important;">
               <div class="sig-area">
                 <div class="stamp-circle">
                   <img class="seal-img" src="{{Seal}}" alt="Seal" style="max-height:{{default datasettings.d459 '120'}}px; max-width:{{default datasettings.d459 '180'}}px;" onerror="this.style.display='none'"/>
@@ -847,12 +862,6 @@
               </div>
             </td>
 
-            <!-- QR CODE -->
-            <td class="qr-cell" style="border: 1px solid #bfbfbf;">
-              <div class="qr-placeholder">
-                <span>{{{qrDataUri qrCodeBase64}}}</span>
-              </div>
-            </td>
           </tr>
         </tbody>
       </table>
