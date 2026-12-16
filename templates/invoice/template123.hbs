@@ -668,12 +668,12 @@
         <td class="val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
       </tr>
       <tr>
-        <td class="lbl">Total With VAT in {{basicdetails.[0].base_country_isocode}}</td>
-        <td class="arl">المجموع شامل الضريبة</td>
-        <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+        <td class="lbl"><b>Total With VAT in {{basicdetails.[0].base_country_isocode}}</b></td>
+        <td class="arl"><b>المجموع شامل الضريبة</b></td>
+        <td class="val"><b>{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</b></td>
       </tr>
       <tr>
-        <td class="words" colspan="3"> <span class="ar">المبلغ كتابه بريال السعودي : {{bcamountinwordsar}}</span>
+        <td class="words" colspan="3" style="font-weight: bold;"> <span class="ar">المبلغ كتابه بريال السعودي : {{bcamountinwordsar}}</span>
           {{bcamountinwords}}
         </td>
       </tr>
