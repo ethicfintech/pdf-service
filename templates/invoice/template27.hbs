@@ -10,239 +10,209 @@
 
   body {
     background: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 10px;
+    font-family: ibmplexsansarabic;
+    font-size: 11px;
     color: #000;
-    line-height: 1.4;
-    margin: 0 8mm;
+    line-height: 1.35;
+    margin: 0 24px;
   }
 
-  .page { width: 100%; margin: 0 auto; padding-top: 6px; }
+  .page { width: 100%; margin: 0 auto; padding-top: 2px; }
 
-  .label-ar { direction: rtl; text-align: right; }
-  .center   { text-align: center; }
-  .right    { text-align: right; }
-  .bold     { font-weight: bold; }
+  .center { text-align: center; }
+  .right  { text-align: right; }
+  .ar     { direction: rtl; text-align: right; }
 
-  /* ── Title ─────────────────────────────────── */
+  /* ── Title ── */
   .doc-title {
     text-align: center;
-    color: #c00000;
-    font-size: 22px;
-    font-weight: bold;
-    padding: 6px 0 10px 0;
-    letter-spacing: 0.5px;
+    font-size: 20px;
+    line-height: 1.2;
+    padding: 0 0 7px;
   }
 
-  /* ── Customer + Invoice info ────────────────── */
-  .info-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-  }
-  .info-table td,
-  .info-table th {
+  /* ── Customer + invoice info (one table, gap column in the middle) ── */
+  .info-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .info-table td {
     border: 1px solid #1f3a4f;
-    padding: 4px 6px;
+    padding: 2px 6px;
     vertical-align: middle;
-    font-size: 10px;
+    font-size: 11px;
   }
-  .info-table .info-label {
+  .info-table .lbl {
     background: #c6e1f2;
-    color:#504d73;
-    font-weight: bold;
+    color: #504d73;
     text-align: center;
   }
-  .info-table .info-label-ar {
+  .info-table .lbl-ar {
     background: #c6e1f2;
-    color:#504d73;
-    font-weight: bold;
+    color: #504d73;
     direction: rtl;
-    text-align: right;
-  }
-  .info-table .info-value {
     text-align: center;
+    padding-right: 10px;
   }
-  .info-table .info-address {
-    text-align: center;
-    line-height: 1.6;
-    padding: 6px 8px;
+  .info-table .val { text-align: center; }
+  .info-table .val div { line-height: 1.3; }
+  .info-table td.gap {
+    border-top: none;
+    border-bottom: none;
   }
-  .info-table .info-address .ar {
-    direction: rtl;
-    margin-top: 4px;
-  }
-  .info-table .info-address .extras {
-    margin-top: 6px;
-  }
+  .info-table tr.r1 td { height: 24px; }
+  .info-table tr.r2 td { height: 26px; }
+  .info-table tr.r3 td { height: 67px; }
+  .info-table tr.r4 td { height: 27px; }
+  .info-table tr.r5 td { height: 25px; }
+  .info-table tr.r6 td { height: 26px; }
 
-  /* ── Items table ───────────────────────────── */
-  .items-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    margin-top: 6px;
-  }
-  .items-table td,
+  /* ── Items ── */
+  .items-table { width: 100%; margin-top: 12px; border-collapse: collapse; table-layout: fixed; }
   .items-table th {
-    border: 1px solid #1f3a4f;
-    padding: 4px 6px;
+    background: #504d73;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid #000;
+    padding: 4px 3px;
+    font-size: 11px;
+    line-height: 1.25;
     vertical-align: middle;
-    font-size: 10px;
   }
-  .items-table .items-head-ar th {
-    background: #504d73;
-    color: #fff;
-    font-weight: bold;
-    direction: rtl;
+  .items-table .h-ar th { direction: rtl; font-size: 10.5px; }
+  .items-table td {
+    border: 1px solid #1f3a4f;
+    padding: 5px 4px;
     text-align: center;
+    vertical-align: middle;
+    font-size: 11px;
+    line-height: 1.25;
   }
-  .items-table .items-head-en th {
-    background: #504d73;
-    color: #fff;
-    font-weight: bold;
-    text-align: center;
-  }
-  .items-table .items-row td.center { text-align: center; }
-  .items-table .items-row td.right  { text-align: right; }
+  .items-table td.num { text-align: left; padding-left: 4px; }
+  .items-table thead { display: table-header-group; }
+  .items-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
 
-  /* ── Totals ────────────────────────────────── */
-  .totals-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    margin-top: 6px;
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-  .totals-table td {
+  /* ── Totals ── */
+  .totals-table { width: 100%; margin-top: 14px; border-collapse: collapse; table-layout: fixed; page-break-inside: avoid; break-inside: avoid; }
+  .totals-table td { border: 1px solid #1f3a4f; padding: 4px 6px; vertical-align: middle; font-size: 11.5px; height: 25px; }
+  .totals-table .box { background: #fff; }
+  .totals-table .t-en { background: #504d73; color: #fff; font-weight: bold; }
+  .totals-table .t-ar { background: #504d73; color: #fff; font-weight: bold; direction: rtl; text-align: right; }
+  .totals-table .t-val { text-align: right; font-weight: bold; padding-right: 10px; }
+  .totals-table .words { text-align: center; font-weight: bold; font-size: 10px; direction: rtl; }
+
+  /* ── Bank + QR ── */
+  .bank-wrap { width: 100%; margin-top: 14px; border-collapse: collapse; table-layout: fixed; page-break-inside: avoid; break-inside: avoid; }
+  .bank-wrap > tbody > tr > td { padding: 0; vertical-align: top; border: none; }
+  .bank-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .bank-table th {
+    background: #504d73;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    padding: 6px;
     border: 1px solid #1f3a4f;
-    padding: 4px 6px;
-    vertical-align: middle;
-    font-size: 10px;
+    font-size: 11.5px;
   }
-  .totals-table .spacer {
-    border: none;
-  }
-  .totals-table .totals-label-en {
-    background: #504d73;
-    color: #fff;
-    font-weight: bold;
-  }
-  .totals-table .totals-label-ar {
-    background: #504d73;
-    color: #fff;
-    font-weight: bold;
-    direction: rtl;
-    text-align: right;
-  }
-  .totals-table .totals-value {
-    text-align: right;
-  }
-  .totals-table .totals-grand .totals-value {
-    font-weight: bold;
-  }
-  .totals-table .amount-in-words {
-    direction: rtl;
-    text-align: right;
-    padding: 4px 6px;
-  }
+  .bank-table td { border: 1px solid #1f3a4f; padding: 4px 6px; height: 24px; vertical-align: middle; font-size: 11px; }
+  .bank-table .lbl { background: #c6e1f2; color: #504d73; text-align: center; }
+  .bank-table .lbl-ar { background: #c6e1f2; color: #504d73; direction: rtl; text-align: center; }
+  .bank-table .val { text-align: center; }
+  .bank-table td.qr-box { border: 1px solid #1f3a4f; background: #fff; text-align: center; vertical-align: middle; padding: 3px; }
+  .qr-box img { display: block; margin: 0 auto; width: 100%; height: auto; max-width: 112px; }
 </style>
-
 </head>
 <body>
 
 <div class="page">
 
-  <!-- Title -->
-  <div class="doc-title">فاتورة ضريبية / TAX INVOICE</div>
+  <div class="doc-title">{{basicdetails.[0].documentheader}}&nbsp;/&nbsp; <span class="ar"> {{basicdetails.[0].documentheader_lang2}}</span></div>
 
-
-  <!-- Customer + Invoice Info -->
+  <!-- Customer + invoice info -->
   <table class="info-table">
-    <tr>
-      <td class="info-label" style="width:14%;" rowspan="2">Customer Name</td>
-      <td class="info-value" style="width:28%;" rowspan="2">{{billing_address.[0].name}}
-        <div class="label-ar" rowspan="2">{{billing_address_lang2.[0].name}}</div>
+    <colgroup>
+      <col style="width:14%"><col style="width:30%"><col style="width:13%"><col style="width:3%">
+      <col style="width:11%"><col style="width:17.5%"><col style="width:11.5%">
+    </colgroup>
+    <tr class="r1">
+      <td class="lbl" rowspan="2">Customer Name</td>
+      <td class="val" rowspan="2">
+        <div>{{billing_address.[0].name}}</div>
+        {{#if billing_address_lang2.[0].name}}<div class="ar" style="text-align:center;">{{billing_address_lang2.[0].name}}</div>{{/if}}
       </td>
-      <td class="info-label-ar" style="width:14%;">اسم العميل</td>
-
-      <td class="info-label" style="width:14%;">Invoice No</td>
-      <td class="info-value" style="width:16%;">{{basicdetails.[0].inv_no}}</td>
-      <td class="info-label-ar" style="width:14%;">رقم الفاتورة</td>    
-      <td class="info-label">Invoice Date</td>
-      <td class="info-value">{{basicdetails.[0].inv_date}}</td>
-      <td class="info-label-ar">تاريخ الفاتورة</td>
+      <td class="lbl-ar" rowspan="2">اسم العميل</td>
+      <td class="gap"></td>
+      <td class="lbl">Invoice No</td>
+      <td class="val">{{basicdetails.[0].inv_no}}</td>
+      <td class="lbl-ar">رقم الفاتورة</td>
     </tr>
-
-    <tr>
-      <td class="info-label">Customer's Address</td>
-      <td class="info-address">
-        {{billing_address.[0].address_line1}}<br>
-        {{billing_address.[0].address_line2}} {{billing_address.[0].address_line3}}<br>
-        {{billing_address.[0].address_line4}} {{billing_address.[0].address_line5}}
-        <div class="ar">
-          {{billing_address_lang2.[0].address_line1}}<br>
-          {{billing_address_lang2.[0].address_line2}} {{billing_address_lang2.[0].address_line3}}<br>
-          {{billing_address_lang2.[0].address_line4}} {{billing_address_lang2.[0].address_line5}}
-        </div>
-        <div class="extras">
-          ZIP/Postal Code: {{billing_address.[0].address_code}}<br>
-          Phone: {{customer_details.[0].contact_no1}}
-        </div>
+    <tr class="r2">
+      <td class="gap"></td>
+      <td class="lbl">Invoice Date</td>
+      <td class="val">{{basicdetails.[0].inv_date}}</td>
+      <td class="lbl-ar">تاريخ الفاتورة</td>
+    </tr>
+    <tr class="r3">
+      <td class="lbl">Customer's Address</td>
+      <td class="val">
+        {{billing_address.[0].address_line1}}
+        {{billing_address.[0].address_line2}}
+        {{billing_address.[0].address_line3}}
+        {{billing_address.[0].address_line4}}
+        {{billing_address.[0].address_line5}}
+        {{#if billing_address.[0].address_code}}{{billing_address.[0].address_code}}{{/if}}
       </td>
-      <td class="info-label-ar">العنوان الوطني للعميل</td>
-      <td class="info-label">Due Date</td>
-      <td class="info-value">{{basicdetails.[0].due_date}}</td>
-      <td class="info-label-ar">تاريخ الاستحقاق</td>
+      <td class="lbl-ar">العنوان الوطني للعميل</td>
+      <td class="gap"></td>
+      <td class="lbl">Due Date</td>
+      <td class="val">{{basicdetails.[0].due_date}}</td>
+      <td class="lbl-ar">تاريخ الاستحقاق</td>
     </tr>
-    <tr>
-      <td class="info-label">Payment Terms</td>
-      <td class="info-value">{{basicdetails.[0].payment_terms}}</td>
-      <td class="info-label-ar">شروط الدفع</td>
-
-      <td class="info-label">Our Ref</td>
-      <td class="info-value">{{basicdetails.[0].reference_no}}</td>
-      <td class="info-label-ar">رقم المرجعي</td>
+    <tr class="r4">
+      <td class="lbl">Payment Terms</td>
+      <td class="val">{{basicdetails.[0].payment_terms}}</td>
+      <td class="lbl-ar">شروط الدفع</td>
+      <td class="gap"></td>
+      <td class="lbl">Our Ref</td>
+      <td class="val">{{basicdetails.[0].reference_no}}</td>
+      <td class="lbl-ar">رقم المرجعي</td>
     </tr>
-
-    <tr>
-      <td class="info-label">VAT NO</td>
-      <td class="info-value">{{customer_details.[0].VAT_number}}</td>
-      <td class="info-label-ar">الرقم الضريبي</td>
-
-      <td class="info-label">PO Number</td>
-      <td class="info-value">{{basicdetails.[0].order_no}}</td>
-      <td class="info-label-ar">طلب الشراء</td>
+    <tr class="r5">
+      <td class="lbl">VAT NO</td>
+      <td class="val">{{customer_details.[0].VAT_number}}</td>
+      <td class="lbl-ar">الرقم الضريبي</td>
+      <td class="gap"></td>
+      <td class="lbl">PO Number</td>
+      <td class="val">{{basicdetails.[0].order_no}}</td>
+      <td class="lbl-ar">طلب الشراء</td>
     </tr>
-
-    <tr>
-      <td class="info-label">CR NO</td>
-      <td class="info-value">{{customer_details.[0].cr_no}}</td>
-      <td class="info-label-ar">سجل تجاري</td>
-
-      <td class="info-label">SalesPerson</td>
-      <td class="info-value">{{basicdetails.[0].salesman_name}}</td>
-      <td class="info-label-ar">مندوب المبيعات</td>
+    <tr class="r6">
+      <td class="lbl">CR NO</td>
+      <td class="val">{{customer_details.[0].cr_no}}</td>
+      <td class="lbl-ar">سجل تجاري</td>
+      <td class="gap"></td>
+      <td class="lbl">PO Date</td>
+      <td class="val">{{basicdetails.[0].po_date}}</td>
+      <td class="lbl-ar">تاريخ أمر الشراء</td>
     </tr>
   </table>
 
-
-  <!-- Items Table -->
+  <!-- Items -->
   <table class="items-table">
+    <colgroup>
+      <col style="width:3%"><col style="width:33%"><col style="width:6%"><col style="width:7%">
+      <col style="width:11%"><col style="width:14%"><col style="width:11%"><col style="width:15%">
+    </colgroup>
     <thead>
-      <tr class="items-head-ar">
-        <th style="width:3%;">م</th>
-        <th style="width:28%;">الاسم والوصف</th>
-        <th style="width:6%;">الوحدة</th>
-        <th style="width:6%;">الكمية</th>
-        <th style="width:10%;">سعر الوحدة</th>
-        <th style="width:13%;">المبلغ بدون ضريبة</th>
-        <th style="width:11%;">قيمة الضريبة</th>
-        <th style="width:13%;">المجموع شامل الضريبة</th>
+      <tr class="h-ar">
+        <th rowspan="2" style="direction:ltr;">#</th>
+        <th>الاسم والوصف</th>
+        <th>الوحدة</th>
+        <th>الكمية</th>
+        <th>سعرالوحدة</th>
+        <th>المبلغ بدون ضريبة</th>
+        <th>قيمة الضريبة</th>
+        <th>المجموع شامل الضريبة</th>
       </tr>
-      <tr class="items-head-en">
-        <th>#</th>
+      <tr>
         <th>Item &amp; Description</th>
         <th>Unit</th>
         <th>Qty</th>
@@ -254,55 +224,57 @@
     </thead>
     <tbody>
       {{#each itemdetails}}
-      <tr class="items-row">
-        <td class="center">{{addOne @index}}</td>
-        <td>
-          {{item_name}}
-            {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
-            {{#if description}}<div>{{description}}</div>{{/if}}
-        </td>
-        <td class="center">{{unit}}</td>
-        <td class="center">{{quantity}}</td>
-        <td class="right">{{formatAmount price ../bcdp}}</td>
-        <td class="right">{{formatAmount taxable ../bcdp}}</td>
-        <td class="right">{{formatAmount tax ../bcdp}}</td>
-        <td class="right">{{formatAmount amount ../bcdp}}</td>
+      <tr>
+        <td>{{addOne @index}}</td>
+        <td>{{item_name}}{{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}{{#if description}}<div>{{description}}</div>{{/if}}</td>
+        <td>{{unit}}</td>
+        <td>{{formatAmount quantity 0}}</td>
+        <td>{{formatAmount price @root.bcdp}}</td>
+        <td>{{formatAmount taxable @root.bcdp}}</td>
+        <td>{{formatAmount tax @root.bcdp}}</td>
+        <td>{{formatAmount amount @root.bcdp}}</td>
       </tr>
       {{/each}}
     </tbody>
   </table>
 
-
   <!-- Totals -->
   <table class="totals-table">
+    <colgroup><col style="width:32.5%"><col style="width:30%"><col style="width:19%"><col style="width:18.5%"></colgroup>
     <tr>
-      <td class="spacer" style="width:32%;"></td>
-      <td class="totals-label-en" style="width:28%;">Total Without VAT</td>
-      <td class="totals-label-ar" style="width:22%;">الاجمالي بدون ضريبة</td>
-      <td class="totals-value" style="width:18%;">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
-    </tr>
-    <tr>
-      <td class="spacer"></td>
-      <td class="totals-label-en">Discount</td>
-      <td class="totals-label-ar">تخفيض</td>
-      <td class="totals-value">{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
+      <td class="box" rowspan="4"></td>
+      <td class="t-en">Total Without VAT</td>
+      <td class="t-ar">الاجمالي بدون ضريبة</td>
+      <td class="t-val">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
     </tr>
     <tr>
-      <td class="spacer"></td>
-      <td class="totals-label-en">VAT Total 15%</td>
-      <td class="totals-label-ar">ضريبة القيمة المضافة</td>
-      <td class="totals-value">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
-    </tr>
-    <tr class="totals-grand">
-      <td class="spacer"></td>
-      <td class="totals-label-en">Total With VAT in {{basicdetails.[0].base_country_isocode}}</td>
-      <td class="totals-label-ar">المجموع شامل الضريبة</td>
-      <td class="totals-value">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+      <td class="t-en">VAT Total 15%</td>
+      <td class="t-ar">ضريبة القيمة المضافة</td>
+      <td class="t-val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
     </tr>
     <tr>
-      <td class="spacer"></td>
-      <td colspan="3" class="amount-in-words"> المبلغ كتابة : {{bcamountinwordsar}}</td>
+      <td class="t-en">Total With VAT in {{basicdetails.[0].base_country_isocode}}</td>
+      <td class="t-ar">المجموع شامل الضريبه</td>
+      <td class="t-val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
     </tr>
+    <tr>
+      <td class="words" colspan="3">المبلغ كتابه بريال السعودي : {{bcamountinwordsar}}</td>
+    </tr>
+  </table>
+
+  <!-- Bank account + QR (QR cell spans the heading and the four rows) -->
+  <table class="bank-table" style="margin-top:14px; page-break-inside:avoid; break-inside:avoid;">
+    <colgroup><col style="width:20%"><col style="width:45%"><col style="width:17%"><col style="width:18%"></colgroup>
+    <tr>
+      <th colspan="3">Bank Account Details | تفاصيل الحساب البنكي</th>
+      <td class="qr-box" rowspan="5">{{#if qrCodeBase64}}{{{qrDataUri qrCodeBase64}}}{{/if}}</td>
+    </tr>
+    <tr><td class="lbl">Account Name</td><td class="val">{{bankdetails.acc_name}}</td><td class="lbl-ar">إسم الحساب</td></tr>
+    <tr><td class="lbl">Bank Name</td><td class="val">{{bankdetails.name}}</td><td class="lbl-ar">اسم البنك</td></tr>
+    <tr><td class="lbl">Account Number</td><td class="val">{{bankdetails.acc_no}}</td><td class="lbl-ar">رقم حساب</td></tr>
+    <tr><td class="lbl">IBAN No</td><td class="val">{{bankdetails.iban_no}}</td><td class="lbl-ar">رقم الايبان</td></tr>
+    {{#if bankdetails.swift_no}}<tr><td class="lbl">SWIFT No</td><td class="val">{{bankdetails.swift_no}}</td><td class="lbl-ar">سويفت</td><td></td></tr>{{/if}}
+    {{#if bankdetails.branch_name}}<tr><td class="lbl">Branch Name</td><td class="val">{{bankdetails.branch_name}}</td><td class="lbl-ar">الفرع</td><td></td></tr>{{/if}}
   </table>
 
 </div>
