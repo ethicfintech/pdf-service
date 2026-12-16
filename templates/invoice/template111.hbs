@@ -300,6 +300,11 @@
    BANK / SIGNATURE TABLE
    ───────────────────────────────────────────── */
 
+      /* keep the whole bank / signature / QR block together: if it does not fit,
+         it moves to the next page as one piece instead of splitting a row */
+      .bank-block { page-break-inside: avoid; break-inside: avoid; }
+      .bank-outer-table tr { page-break-inside: avoid; break-inside: avoid; }
+
       .bank-outer-table {
         width: 100%;
         border-collapse: collapse;
@@ -806,6 +811,7 @@
       </div>
       <!-- BANK / SIGNATURE TABLE -->
       <!-- BANK / SIGNATURE TABLE -->
+      <div class="bank-block">
       <table class="bank-outer-table">
           <tr>
             <th style="width: 42%;">Bank Details&nbsp;/&nbsp;التفاصيل المصرفية</th>
@@ -884,6 +890,7 @@
           </tr>
         </tbody>
       </table>
+      </div><!-- /bank-block -->
 
     </div>
 
