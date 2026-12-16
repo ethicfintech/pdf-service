@@ -12,114 +12,97 @@
     background: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
-    color: #222;
+    color: #000;
     line-height: 1.4;
-    margin: 0 6mm;
+    margin: 0 18px;
+    padding-top: 22px;
   }
 
   .page { width: 100%; margin: 0 auto; }
 
-  /* ── Title bar ─────────────────────────────── */
+  /* ── Title box ─────────────────────────────── */
   .title-bar {
     width: 100%;
-    border: 1px solid #1a3a6c;
-    padding: 6px;
+    height: 40px;
+    border: 1.5px solid #000;
     text-align: center;
-    font-size: 18px;
-    font-weight: bold;
-    color: #1a3a6c;
-    margin-bottom: 5px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 21px;
+    line-height: 44px;
+    color: #35359b;
   }
 
-  /* ── Header Info Table ─────────────────────── */
+  /* ── Header info table ─────────────────────── */
   .info-table {
     width: 100%;
+    margin-top: 5px;
     border-collapse: collapse;
     table-layout: fixed;
-    border: 1px solid #1a3a6c;
-    border-top: none;
+    border: 1.5px solid #000;
   }
   .info-table td {
-    border: 1px solid #1a3a6c;
-    padding: 6px 6px;
+    border: 1px solid #35359b;
+    height: 26px;
+    padding: 0 6px;
     vertical-align: middle;
     font-size: 11px;
+    color: #35359b;
   }
-  .info-table .lbl {
-    background: #eaeaea;
-    color: #1a3a6c;
-    font-weight: bold;
-    width: 14%;
-  }
-  .info-table .val {
-    width: 36%;
-  }
+  .info-table .lbl { font-weight: bold; }
+  .info-table tr td:first-child { border-left: 1.5px solid #000; border-right: 1.5px solid #000; }
+  .info-table tr td:last-child  { border-right: 1.5px solid #000; }
+  .info-table tr td:nth-child(2) { border-left: 1.5px solid #000; }
+  .info-table tr td:nth-child(3) { border-left: 1.5px solid #000; border-right: 1.5px solid #000; }
+  .info-table tr.last td { border: 1.5px solid #000; }
 
   /* ── Items table ───────────────────────────── */
   .items-table {
     width: 100%;
+    margin-top: 28px;
     border-collapse: collapse;
     table-layout: fixed;
-    border: 1px solid #1a3a6c;
-    margin-top: 14px;
+    border: 1px solid #000;
   }
   .items-table th, .items-table td {
-    border: 1px solid #1a3a6c;
-    padding: 4px 4px;
+    border: 1px solid #000;
+    padding: 0 4px;
     font-size: 11px;
+    line-height: 22px;
     vertical-align: middle;
   }
   .items-table th {
-    text-align: center;
+    background: #d3d3d3;
     font-weight: bold;
+    text-align: center;
     color: #000;
-    background: #ffffff;
-    padding: 4px 4px;
   }
+  .items-table thead { display: table-header-group; }
+  .items-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
   .items-table .center { text-align: center; }
   .items-table .right  { text-align: right; }
   .items-table .left   { text-align: left; }
 
   /* ── Totals rows ───────────────────────────── */
-  .tot-row td {
-    border: 1px solid #1a3a6c;
-    padding: 4px 4px;
-    font-size: 11px;
-    font-weight: bold;
-  }
-  .tot-row .t-lbl {
-    text-align: right;
-    color: #1a3a6c;
-  }
-  .tot-row .t-val {
-    text-align: right;
-    color: #000;
-  }
-  .tot-row .blank {
-    border-left: none;
-    border-bottom: none;
-    border-top: none;
-  }
+  .tot-row td { font-weight: bold; }
+  .tot-row .t-lbl { text-align: right; color: #35359b; }
+  .tot-row .t-val { text-align: right; color: #000; font-size: 10px; }
 
-  /* ── Terms / Footer ────────────────────────── */
+  /* ── Terms / footer ────────────────────────── */
   .terms-body {
-    margin-top: 14px;
-    font-size: 11px;
-    white-space: pre-wrap;
+    margin-top: 26px;
+    font-size: 10.5px;
+    line-height: 22.7px;
+    white-space: pre-line;
   }
   .thanks {
-    margin-top: 22px;
+    margin-top: 20px;
     color: #888;
-    font-size: 14px;
+    font-size: 16px;
+    line-height: 1.3;
   }
-  .signer {
-    margin-top: 10px;
-    font-size: 11px;
-  }
-  .mobile {
-    margin-top: 10px;
-    font-size: 11px;
-  }
+  .signer { margin-top: 14px; font-size: 11px; }
+  .designation { margin-top: 2px; font-size: 11px; }
+  .mobile { margin-top: 24px; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -129,71 +112,64 @@
   <!-- Title -->
   <div class="title-bar">QUOTATION</div>
 
-  <!-- Header Info Table -->
+  <!-- Header info -->
   <table class="info-table">
+    <colgroup>
+      <col style="width:19%"><col style="width:44%"><col style="width:8%"><col style="width:29%">
+    </colgroup>
     <tr>
       <td class="lbl">ATTENTION</td>
-      <td class="val">{{basicdetails.[0].attention}}</td>
+      <td>{{nl2br basicdetails.[0].attention}}</td>
       <td class="lbl">QTN</td>
-      <td class="val">{{basicdetails.[0].inv_no}}</td>
+      <td>{{basicdetails.[0].inv_no}}</td>
     </tr>
     <tr>
       <td class="lbl">COMPANY</td>
-      <td class="val">{{billing_address.[0].name}}</td>
+      <td>{{billing_address.[0].name}}</td>
       <td class="lbl">REV</td>
-      <td class="val">{{basicdetails.[0].revision}}</td>
+      <td>{{basicdetails.[0].revision}}</td>
     </tr>
     <tr>
       <td class="lbl">RFQ NO</td>
-      <td class="val">{{basicdetails.[0].rfq}}</td>
+      <td>{{basicdetails.[0].order_no}}</td>
       <td class="lbl">DATE</td>
-      <td class="val">{{basicdetails.[0].inv_date}}</td>
+      <td style="padding-left:16px;">{{basicdetails.[0].inv_date}}</td>
     </tr>
-    <tr>
+    <tr class="last">
       <td class="lbl">SUBJECT</td>
-      <td colspan="3">{{basicdetails.[0].subj}}</td>
+      <td colspan="3" style="border-right:1.5px solid #000;">{{basicdetails.[0].subj}}</td>
     </tr>
   </table>
 
-  <!-- Items Table -->
+  <!-- Items -->
   <table class="items-table">
     <colgroup>
-      <col style="width:5%">
-      <col style="width:11%">
-      <col style="width:25%">
-      <col style="width:10%">
-      <col style="width:7%">
-      <col style="width:8%">
-      <col style="width:16%">
-      <col style="width:18%">
+      <col style="width:5.1%"><col style="width:11.9%"><col style="width:33.9%"><col style="width:11.9%">
+      <col style="width:7.1%"><col style="width:7%"><col style="width:11.9%"><col style="width:11.2%">
     </colgroup>
     <thead>
       <tr>
-        <th>Sl</th>
+        <th>SI</th>
         <th>Part No</th>
         <th>Description</th>
         <th>Lead Time</th>
         <th>QTY</th>
         <th>UoM</th>
         <th>Unit Price</th>
-        <th>Amount({{basicdetails.[0].base_country_isocode}})</th>
+        <th>Amount<br>({{basicdetails.[0].base_country_isocode}})</th>
       </tr>
     </thead>
     <tbody>
       {{#each itemdetails}}
       <tr>
         <td class="center">{{addOne @index}}</td>
-        <td class="left">{{item_code}}</td>
-        <td class="left">
-          {{item_name}}
-          {{#if name_lang2}}<div style="direction:rtl;">{{name_lang2}}</div>{{/if}}
-          {{#if description}}<div style="">{{description}}</div>{{/if}}
-        </td>
+        <td class="left">{{#if part_number}}{{part_number}}{{else}}{{item_code}}{{/if}}</td>
+        <td class="left">{{item_name}}{{#if name_lang2}}<div style="direction:rtl;">{{name_lang2}}</div>{{/if}}{{#if description}} {{description}}{{/if}}</td>
         <td class="center">{{lead_time}}</td>
-        <td class="center">{{formatAmount quantity ../bcdp}}</td>
+        <td class="center">{{formatAmount quantity 0}}</td>
         <td class="center">{{unit}}</td>
-        <td class="right">{{formatAmount price ../bcdp}}</td>
-        <td class="right">{{formatAmount amount ../bcdp}}</td>
+        <td class="right">{{formatAmount price @root.bcdp}}</td>
+        <td class="right">{{formatAmount amount @root.bcdp}}</td>
       </tr>
       {{/each}}
       <tr class="tot-row">
@@ -202,7 +178,7 @@
       </tr>
       <tr class="tot-row">
         <td colspan="7" class="t-lbl">Discount</td>
-        <td class="t-val">{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
+        <td class="t-val">{{formatAmount (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate) bcdp}}</td>
       </tr>
       <tr class="tot-row">
         <td colspan="7" class="t-lbl">Vat 10%</td>
@@ -217,12 +193,13 @@
 
   <!-- Terms -->
   {{#if basicdetails.[0].terms_and_condition}}
-  <div class="terms-body">{{nl2br basicdetails.[0].terms_and_condition}}</div>
+  <div class="terms-body">{{{nl2br basicdetails.[0].terms_and_condition}}}</div>
   {{/if}}
 
   <!-- Closing -->
   <div class="thanks">Thanks &amp; Regads</div>
-  <div class="signer">{{basicdetails.[0].employeename}}</div>
+  <div class="signer">{{#if basicdetails.[0].employeename}}{{basicdetails.[0].employeename}}{{else}}{{basicdetails.[0].salesman_name}}{{/if}}</div>
+  {{#if basicdetails.[0].employeedesignation}}<div class="designation">{{basicdetails.[0].employeedesignation}}</div>{{/if}}
   <div class="mobile">Mobile : {{basicdetails.[0].employeecontactno}}</div>
 
 </div>
