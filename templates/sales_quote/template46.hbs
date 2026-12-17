@@ -94,6 +94,11 @@
     line-height: 22.7px;
     white-space: pre-line;
   }
+  .approved { margin-top: 20px; font-size: 11px; page-break-inside: avoid; break-inside: avoid; }
+  .approved-title { font-weight: bold; }
+  .approved-company { margin-top: 2px; }
+  .approved-sign { margin-top: 6px; }
+  .approved-sign img { display: block; }
   .thanks {
     margin-top: 20px;
     color: #888;
@@ -196,11 +201,18 @@
   <div class="terms-body">{{{nl2br basicdetails.[0].terms_and_condition}}}</div>
   {{/if}}
 
+  <!-- Approved by -->
+  <div class="approved">
+    <div class="approved-title">Approved by</div>
+    <div class="approved-company">{{compprof.name}}</div>
+    {{#ifFlag datasettings "d250"}}{{#if Signature}}<div class="approved-sign"><img src="{{Signature}}" alt="Signature" style="max-height:{{default datasettings.d458 '80'}}px; max-width:{{default datasettings.d458 '180'}}px;" onerror="this.style.display='none'"/></div>{{/if}}{{/ifFlag}}
+  </div>
+
   <!-- Closing -->
-  <div class="thanks">Thanks &amp; Regads</div>
+  {{!-- <div class="thanks">Thanks &amp; Regads</div>
   <div class="signer">{{#if basicdetails.[0].employeename}}{{basicdetails.[0].employeename}}{{else}}{{basicdetails.[0].salesman_name}}{{/if}}</div>
   {{#if basicdetails.[0].employeedesignation}}<div class="designation">{{basicdetails.[0].employeedesignation}}</div>{{/if}}
-  <div class="mobile">Mobile : {{basicdetails.[0].employeecontactno}}</div>
+  <div class="mobile">Mobile : {{basicdetails.[0].employeecontactno}}</div> --}}
 
 </div>
 
