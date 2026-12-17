@@ -171,15 +171,15 @@
       </tr>
       <tr class="sum">
         <td colspan="8" class="lab">TOTAL DISCOUNT</td>
-        <td class="val">{{formatAmount (add basicdetails.[0].discount basicdetails.[0].dld) bcdp}}</td>
+        <td class="val">{{formatAmount (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate)bcdp}}</td>
       </tr>
       <tr class="sum">
         <td colspan="8" class="lab">TOTAL VAT</td>
-        <td class="val">{{formatAmount basicdetails.[0].vatamt bcdp}}</td>
+        <td class="val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
       </tr>
       <tr class="sum">
         <td colspan="8" class="lab">TOTAL PRICE IN {{basicdetails.[0].currency_isocode}}</td>
-        <td class="val">{{formatAmount basicdetails.[0].grand_total bcdp}}</td>
+        <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
       </tr>
     </tbody>
   </table>

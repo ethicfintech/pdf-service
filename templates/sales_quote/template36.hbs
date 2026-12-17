@@ -75,15 +75,19 @@
   .items-table td {
     font-size: 11px;
     vertical-align: top;
-    padding: 6px 8px;
-    border: 1px solid #ccc;
+    padding: 7px 8px;
+    border: none;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
   }
   .items-table thead th {
     text-align: center;
     font-weight: bold;
     background: #ffffff;
-    border-top: none;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
   }
+  .items-table tbody tr:last-child td { border-bottom: 1px solid #000; }
   .items-table .desc-h { text-align: center; }
   .items-table .center { text-align: center; }
   .items-table .right  { text-align: right; }
@@ -224,7 +228,7 @@
                 {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
                 {{#if description}}<div>{{description}}</div>{{/if}}
               </td>
-              <td class="center">{{formatAmount quantity ../bcdp}} {{unit}}</td>
+              <td class="center">{{formatAmount quantity 0}}</td>
               <td class="right">{{formatAmount price ../bcdp}}</td>
               <td class="right">{{formatAmount taxable ../bcdp}}</td>
               <td class="right">{{formatAmount vat_amt ../bcdp}}</td>
