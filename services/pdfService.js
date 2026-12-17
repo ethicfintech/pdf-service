@@ -65,7 +65,7 @@ class PdfService {
   async getHighQualityImageBytes(imageUrl, opacity = 1.0, keepTransparency = false) {
     if (!imageUrl) return null;
 
-    const cacheKey = `hq_image_${this.getUrlHash(imageUrl)}_${opacity.toFixed(2)}`;
+    const cacheKey = `hq_image_${this.getUrlHash(imageUrl)}_${opacity.toFixed(2)}${keepTransparency ? '_kt' : ''}`;
 
     // Check cache first
     const cachedImage = this.cache.get(cacheKey);
@@ -119,8 +119,10 @@ class PdfService {
             // Flatten with white background
             image = image.flatten({ background: '#ffffff' });
           }
-        } else if (opacity < 1.0) {
-          // For JPEG, reduce brightness to simulate opacity
+        } else if (opacity < 1.0 && !keepTransparency) {
+          // For JPEG, reduce brightness to simulate opacity.
+          // Skipped for watermarks (keepTransparency): darkening turns the white
+          // background grey, and the template's CSS opacity already does the fading.
           image = image.modulate({ brightness: opacity });
         }
 
