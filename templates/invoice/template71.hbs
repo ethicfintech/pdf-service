@@ -842,7 +842,7 @@
             <td class="sig-cell" style="border: 1px solid #bfbfbf; vertical-align: bottom !important; padding-bottom: 14px !important;">
               <div class="sig-area">
                 <div class="stamp-circle">
-                  <img class="seal-img" src="{{Seal}}" alt="Seal" style="max-height:{{default datasettings.d459 '120'}}px; max-width:{{default datasettings.d459 '180'}}px;" onerror="this.style.display='none'"/>
+                  {{#ifFlag datasettings "d146"}}<img class="seal-img" src="{{Seal}}" alt="Seal" style="max-height:{{default datasettings.d459 '120'}}px; max-width:{{default datasettings.d459 '180'}}px;" onerror="this.style.display='none'"/>{{/ifFlag}}
                 </div>
                 <div class="sig-label">
                   Signature with Stamp<br />
