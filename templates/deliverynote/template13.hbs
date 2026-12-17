@@ -73,11 +73,11 @@
       </tr>
       <tr>
         <td class="in">{{salesman_name}}</td><td></td><td></td>
-        <td>ETA</td><td>:</td><td>{{eta_date}}</td>
+        <td>ETA</td><td>:</td><td>{{#if eta_date}}{{#if (neq eta_date "0000-00-00")}}{{eta_date}}{{/if}}{{/if}}</td>
       </tr>
       <tr>
         <td>-{{@root.compprof.name}}</td><td></td><td></td>
-        <td>ETD</td><td>:</td><td>{{etd_date}}</td>
+        <td>ETD</td><td>:</td><td>{{#if etd_date}}{{#if (neq etd_date "0000-00-00")}}{{etd_date}}{{/if}}{{/if}}</td>
       </tr>
       <tr>
         <td>Contact Ref: {{salesman_no}}</td><td></td><td></td>
