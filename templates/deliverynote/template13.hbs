@@ -26,8 +26,8 @@
       border-bottom: 1px solid #e3e3e3;
     }
 
-    /* content block: 42px from the left edge, 644px wide */
-    .wrap { margin-left: 42px; width: 644px; }
+    /* content block: same 42px gap on the left and right edges */
+    .wrap { margin-left: 42px; margin-right: 42px; width: auto; }
 
     /* ── Info: left block | right block ────────────────── */
     .info { width: 100%; margin-top: 9px; }
@@ -46,6 +46,7 @@
 
     /* ── Comments ──────────────────────────────────────── */
     .comments { margin-top: 41px; padding-left: 11px; text-decoration: underline; break-inside: avoid; page-break-inside: avoid; }
+    .terms-text { margin-top: 6px; padding-left: 11px; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -79,16 +80,16 @@
         <td>ETD</td><td>:</td><td></td>
       </tr>
       <tr>
-        <td>Contact Ref: {{contactname}}</td><td></td><td></td>
+        <td>Contact Ref: {{salesman_no}}</td><td></td><td></td>
         <td>Service Date</td><td>:</td><td>{{inv_date}}</td>
       </tr>
       <tr>
-        <td class="ul">Vessel Information</td><td>:</td><td></td>
+        <td class="ul">Vessel Information</td><td></td><td></td>
         <td>Our Arrival Time</td><td>:</td><td></td>
       </tr>
       <tr>
         <td>Vessel name</td><td>:</td><td></td>
-        <td>Port of Delivery</td><td>:</td><td>{{destination}}</td>
+        <td>Port of Delivery</td><td>:</td><td></td>
       </tr>
       <tr>
         <td>IMO</td><td>:</td><td></td>
@@ -100,8 +101,8 @@
     <!-- ITEMS -->
     <table class="items">
       <colgroup>
-        <col style="width:10%">
-        <col style="width:70%">
+        <col style="width:5%">
+        <col style="width:75%">
         <col style="width:10%">
         <col style="width:10%">
       </colgroup>
@@ -117,9 +118,9 @@
         {{#each itemdetails}}
         <tr>
           <td>{{addOne @index}}</td>
-          <td class="lt">{{item_name}}{{#if description}} {{description}}{{/if}}</td>
+          <td class="lt" style="padding-left: 4px;">{{item_name}}{{#if description}} {{description}}{{/if}}</td>
           <td>{{quantity}}</td>
-          <td class="b">{{unit}}</td>
+          <td>{{txtf1}}</td>
         </tr>
         {{/each}}
       </tbody>
@@ -127,6 +128,9 @@
 
     <!-- COMMENTS -->
     <div class="comments">Additional Service/ Comments:</div>
+    {{#if basicdetails.[0].terms_and_condition}}
+    <div class="terms-text">{{{nl2br basicdetails.[0].terms_and_condition}}}</div>
+    {{/if}}
 
   </div>
 
