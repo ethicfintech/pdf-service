@@ -177,9 +177,15 @@
         <td colspan="8" class="lab">TOTAL VAT</td>
         <td class="val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
       </tr>
+      {{#if (neq basicdetails.[0].doc_country_isocode basicdetails.[0].base_country_isocode)}}
       <tr class="sum">
         <td colspan="8" class="lab">TOTAL PRICE IN {{basicdetails.[0].currency_isocode}}</td>
         <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+      </tr>
+      {{/if}}
+      <tr class="sum">
+        <td colspan="8" class="lab">TOTAL PRICE IN {{basicdetails.[0].base_country_isocode}}</td>
+        <td class="val">{{formatAmount basicdetails.[0].grand_total bcdp}}</td>
       </tr>
     </tbody>
   </table>
