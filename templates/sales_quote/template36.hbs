@@ -10,7 +10,7 @@
 
   body {
     background: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: ibmplexsansarabic;
     font-size: 11px;
     color: #222;
     line-height: 1.45;
@@ -22,11 +22,11 @@
   /* ── Title ─────────────────────────────────── */
   .main-title {
     text-align: center;
-    font-family: 'Times New Roman', Times, serif;
+    font-family: ibmplexsansarabic;
     font-size: 24px;
     font-weight: bold;
     color: #1f3a6b;
-    padding: 4px 0 14px;
+    padding: 4px 0 10px;
   }
 
   /* ── Outer doc table ───────────────────────── */
@@ -75,7 +75,7 @@
   .items-table td {
     font-size: 11px;
     vertical-align: top;
-    padding: 7px 8px;
+    padding: 4px 4px;
     border: none;
     border-left: 1px solid #ccc;
     border-right: 1px solid #ccc;
@@ -84,17 +84,19 @@
     text-align: center;
     font-weight: bold;
     background: #ffffff;
-    border-top: 1px solid #000;
-    border-bottom: 1px solid #000;
+    border-top: none;
+    border-left: none;
+    border-right: none;
   }
-  .items-table tbody tr:last-child td { border-bottom: 1px solid #000; }
+  /* heading: only the line after "#" is drawn between columns */
+  /* top and bottom outer lines already come from the .doc-table cell border */
   .items-table .desc-h { text-align: center; }
   .items-table .center { text-align: center; }
   .items-table .right  { text-align: right; }
   .items-table .left   { text-align: left; }
 
   /* ── Remark row ────────────────────────────── */
-  .remark-cell { padding: 4px 10px; min-height: 24px; }
+  .remark-cell { padding: 4px 10px;}
 
   /* ── Totals (right aligned full-width rows) ── */
   .totals-table {
@@ -103,7 +105,7 @@
     table-layout: fixed;
   }
   .totals-table td {
-    padding: 6px 10px;
+    padding: 6px 4px;
     font-size: 11px;
     border-top: 1px solid #ccc;
     vertical-align: middle;
@@ -128,9 +130,10 @@
     table-layout: fixed;
   }
   .words-table td {
-    padding: 6px 10px;
+    padding: 6px 4px;
     font-size: 11px;
     vertical-align: top;
+    color: #6f7591;
   }
   .words-table .w-lbl {
     font-weight: bold;
@@ -151,7 +154,7 @@
   .signoff-cell .auth-sig { margin-top: 20px; }
 
   /* ── Terms and Conditions ──────────────────── */
-  .terms-block { padding: 8px 10px; }
+  .terms-block { padding: 4px 4px; }
   .terms-title { font-weight: bold; margin-bottom: 4px; }
   .terms-text { line-height: 1.55; }
 
@@ -174,9 +177,12 @@
   <table class="doc-table">
     <!-- Top header: Customer info | Reference / Doc No | Date -->
     <tr>
-      <td style="width:30%; padding:0;">
+      <td style="width:40%; padding:0;">
         <div class="cust-block">
           <div class="cust-name">{{billing_address.[0].name}}</div>
+          {{#if basicdetails.[0].attention}}<div class="cust-line">Attention: {{basicdetails.[0].attention}}</div>{{/if}}
+          {{#if basicdetails.[0].contactname}}<div class="cust-line">Contact Name: {{basicdetails.[0].contactname}}</div>{{/if}}
+          {{#if basicdetails.[0].contactno}}<div class="cust-line">Contact No: {{basicdetails.[0].contactno}}</div>{{/if}}
           {{#if billing_address.[0].address_line1}}<div class="cust-line">{{billing_address.[0].address_line1}}</div>{{/if}}
           {{#if billing_address.[0].address_line2}}<div class="cust-line">{{billing_address.[0].address_line2}}</div>{{/if}}
           {{#if billing_address.[0].address_line3}}<div class="cust-line">{{billing_address.[0].address_line3}}</div>{{/if}}
@@ -186,14 +192,21 @@
           {{#if billing_address.[0].vat}}<div class="cust-line">VAT : {{billing_address.[0].vat}}</div>{{/if}}
         </div>
       </td>
-      <td style="width:35%; padding:8px 10px; text-align:center; vertical-align:middle;">
+      <td style="width:30%; padding:8px 10px; text-align:center; vertical-align:middle;">
         Reference No :{{#if basicdetails.[0].reference_no}} {{basicdetails.[0].reference_no}}{{/if}}<br>
         Doc. No: <span style="font-weight:bold;">{{basicdetails.[0].inv_no}}</span>
       </td>
-      <td style="width:35%; padding:8px 10px; text-align:center; vertical-align:middle;">
+      <td style="width:30%; padding:8px 10px; text-align:center; vertical-align:middle;">
         Date : <span style="font-weight:bold;">{{basicdetails.[0].inv_date}}</span>
       </td>
     </tr>
+
+    <!-- Subject -->
+    {{#if basicdetails.[0].subj}}
+    <tr>
+      <td colspan="3" style="padding:6px 10px;"><span style="font-weight:bold;">Subject:</span> {{basicdetails.[0].subj}}</td>
+    </tr>
+    {{/if}}
 
     <!-- Items -->
     <tr>
@@ -201,38 +214,38 @@
         <table class="items-table">
           <colgroup>
             <col style="width:5%">
-            <col style="width:34%">
-            <col style="width:12%">
+            <col style="width:38%">
+            <col style="width:10%">
             <col style="width:11%">
             <col style="width:12%">
-            <col style="width:12%">
+            <col style="width:10%">
             <col style="width:14%">
           </colgroup>
           <thead>
             <tr>
-              <th style="border-left:1px solid #000;">#</th>
-              <th class="desc-h">Description</th>
-              <th>Quantity</th>
-              <th>Unit Price</th>
-              <th>Amount</th>
-              <th>VAT</th>
-              <th style="border-right:1px solid #000;">Total Price</th>
+              <th style="border-right:1px solid #ccc;border-left:1px solid #ccc;">#</th>
+              <th style="border-right:1px solid #ccc;" class="desc-h">Description</th>
+              <th style="border-right:1px solid #ccc;">Quantity</th>
+              <th style="border-right:1px solid #ccc;">Unit Price</th>
+              <th style="border-right:1px solid #ccc;">Amount</th>
+              <th style="border-right:1px solid #ccc;">VAT</th>
+              <th style="border-right:1px solid #ccc;">Total Price</th>
             </tr>
           </thead>
           <tbody>
             {{#each itemdetails}}
             <tr>
-              <td class="center" style="border-left:1px solid #000;">{{addOne @index}}</td>
+              <td class="center">{{addOne @index}}</td>
               <td class="left">
                 {{item_name}}
                 {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
-                {{#if description}}<div>{{description}}</div>{{/if}}
+                {{#if description}}{{description}}{{/if}}
               </td>
               <td class="center">{{formatAmount quantity 0}}</td>
               <td class="right">{{formatAmount price ../bcdp}}</td>
               <td class="right">{{formatAmount taxable ../bcdp}}</td>
               <td class="right">{{formatAmount vat_amt ../bcdp}}</td>
-              <td class="right" style="border-right:1px solid #000;">{{formatAmount amount ../bcdp}}</td>
+              <td class="right">{{formatAmount amount ../bcdp}}</td>
             </tr>
             {{/each}}
           </tbody>
@@ -246,7 +259,7 @@
         <table class="totals-table">
           <tr>
             <td class="t-lbl">Gross Total</td>
-            <td class="t-val">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+            <td class="t-val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
           </tr>
           <tr>
             <td class="t-lbl">Discount</td>
@@ -282,20 +295,30 @@
           <tr>
             <td class="w-lbl">VAT Amount in Words</td>
             <td class="w-sep">:</td>
-            <td class="w-val"></td>
+            <td class="w-val">{{vatamountinwords}}</td>
           </tr>
         </table>
       </td>
     </tr>
 
     <!-- Terms and Conditions -->
+    {{#if basicdetails.[0].terms_and_condition}}
     <tr>
       <td colspan="3">
         <div class="terms-block">
-          <div class="terms-text">{{#if basicdetails.[0].terms_and_condition}}{{{nl2br basicdetails.[0].terms_and_condition}}}{{else}}{{#if invterms}}{{{nl2br invterms}}}{{/if}}{{/if}}</div>
+          <div class="terms-text">{{{nl2br basicdetails.[0].terms_and_condition}}}</div>
         </div>
       </td>
     </tr>
+    {{else}}{{#if invterms}}
+    <tr>
+      <td colspan="3">
+        <div class="terms-block">
+          <div class="terms-text">{{{nl2br invterms}}}</div>
+        </div>
+      </td>
+    </tr>
+    {{/if}}{{/if}}
 
     <!-- Computer Generated Invoice -->
     <tr>
