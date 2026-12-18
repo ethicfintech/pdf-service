@@ -238,24 +238,19 @@
     <tr>
       <td colspan="2" style="padding:0; border-top:1px solid #000;">
         <table class="items-table">
-          {{!-- TOTAL HRS column when nf1 has a value; otherwise PART NO column when part_number has a value --}}
+          {{!-- PART NO column only when part_number has a value --}}
           <colgroup>
             <col style="width:5%">
-            {{#if (anyItemHas itemdetails "nf1")}}
-            <col style="width:21%"><col style="width:9%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:12%">
-            {{else}}
             {{#if (anyItemHas itemdetails "part_number")}}<col style="width:12%"><col style="width:19%">{{else}}<col style="width:31%">{{/if}}
             <col style="width:10%"><col style="width:10%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%">
-            {{/if}}
           </colgroup>
           <thead>
             <tr>
               <th>#</th>
-              {{#unless (anyItemHas itemdetails "nf1")}}{{#if (anyItemHas itemdetails "part_number")}}<th>PART NO</th>{{/if}}{{/unless}}
+              {{#if (anyItemHas itemdetails "part_number")}}<th>PART NO</th>{{/if}}
               <th>DESCRIPTION</th>
               <th>QTY</th>
               <th>UOM</th>
-              {{#if (anyItemHas itemdetails "nf1")}}<th>TOTAL HRS</th>{{/if}}
               <th>UNIT PRICE</th>
               <th>{{#if (eq basicdetails.[0].isocode "SAR")}}SUBTOTAL{{else}}TAXABLE{{/if}}</th>
               <th>{{#if (eq basicdetails.[0].isocode "SAR")}}VAT 15%{{else if (eq basicdetails.[0].isocode "AED")}}VAT 5%{{else if (eq basicdetails.[0].isocode "BHD")}}VAT 10%{{else}}TAX{{/if}}</th>
@@ -266,7 +261,7 @@
             {{#each itemdetails}}
             <tr>
               <td class="center">{{addOne @index}}</td>
-              {{#unless (anyItemHas @root.itemdetails "nf1")}}{{#if (anyItemHas @root.itemdetails "part_number")}}<td class="center">{{part_number}}</td>{{/if}}{{/unless}}
+              {{#if (anyItemHas @root.itemdetails "part_number")}}<td class="center">{{part_number}}</td>{{/if}}
               <td class="left">
                 {{item_name}}
                 {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
@@ -274,7 +269,6 @@
               </td>
               <td class="center">{{formatAmount quantity ../bcdp}}</td>
               <td class="center">{{unit}}</td>
-              {{#if (anyItemHas @root.itemdetails "nf1")}}<td class="center">{{nf1}}</td>{{/if}}
               <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].isocode}}</span>{{formatAmount price ../bcdp}}</td>
               <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].isocode}}</span>{{formatAmount taxable ../bcdp}}</td>
               <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].isocode}}</span>{{formatAmount vat_amt ../bcdp}}</td>
