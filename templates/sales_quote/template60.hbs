@@ -26,7 +26,7 @@
     font-size: 26px;
     font-weight: bold;
     color: #1f3a6b;
-    padding: 4px 0 16px;
+    padding: 4px 0 8px;
     letter-spacing: 1px;
   }
 
@@ -164,7 +164,7 @@
     border-collapse: collapse;
   }
   .totals-table td {
-    padding: 8px 10px;
+    padding: 4px 5px;
     font-size: 11px;
      border-bottom: 1px solid #ccc;
   }
@@ -191,22 +191,22 @@
   }
   .tc-title { font-size: 13px; }
   .tc-text {
-    margin-top: 4px;
-    padding-bottom: 6px;
+    margin-top: 2px;
+    padding-bottom: 4px;
     border-bottom: 1px solid #bfbfbf;
   }
+  /* company name sits left, signature right — both below the terms line */
   .tc-sign-area {
-    position: relative;
-    padding: 2px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 10px 10px 8px;
   }
   .tc-sign-imgs {
     text-align: right;
-    margin-top: 6px;
   }
   .tc-for {
-    position: absolute;
-    left: 10px;
-    bottom: 8px;
     font-size: 12px;
   }
 </style>
@@ -327,7 +327,7 @@
           </colgroup>
           <thead>
             <tr>
-              <th>#</th>
+              <th>NO</th>
               <th>DESCRIPTION</th>
               <th>QTY</th>
               <th>UNIT</th>
@@ -342,14 +342,14 @@
               <td class="center">{{addOne @index}}</td>
               <td class="left">
                 {{item_name}}
-                {{#if name_lang2}}{{name_lang2}}{{/if}}
-                {{#if description}}{{description}}{{/if}}
+                {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
+                {{#if description}}<div>{{description}}</div>{{/if}}
               </td>
               <td class="center">{{formatAmount quantity ../bcdp}}</td>
               <td class="center">{{unit}}</td>
-              <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].base_country_isocode}}</span>{{formatAmount price ../bcdp}}</td>
-              <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].base_country_isocode}}</span>{{formatAmount vat_amt ../bcdp}}</td>
-              <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].base_country_isocode}}</span>{{formatAmount amount ../bcdp}}</td>
+              <td class="right"><span{{#if (eq ../basicdetails.[0].isocode "SAR")}} style="font-size:14px;"{{/if}}>{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount price ../bcdp}}</td>
+              <td class="right"><span{{#if (eq ../basicdetails.[0].isocode "SAR")}} style="font-size:14px;"{{/if}}>{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount vat_amt ../bcdp}}</td>
+              <td class="right"><span{{#if (eq ../basicdetails.[0].isocode "SAR")}} style="font-size:14px;"{{/if}}>{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount amount ../bcdp}}</td>
             </tr>
             {{/each}}
           </tbody>
@@ -376,18 +376,18 @@
               <table class="totals-table">
                 <tr>
                   <td class="t-lbl">SubTotal (Excluding VAT)</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+                  <td class="t-val"><span{{#if (eq basicdetails.[0].isocode "SAR")}} style="font-size:14px;"{{/if}}>{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount basicdetails.[0].subtotal bcdp}}</td>
                 </tr>
                 <tr>
                   <td class="t-lbl">VAT {{#if itemdetails.[0].vat_perc}}{{itemdetails.[0].vat_perc}}%{{/if}}</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
+                  <td class="t-val"><span{{#if (eq basicdetails.[0].isocode "SAR")}} style="font-size:14px;"{{/if}}>{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
                 </tr>
                 <tr>
                   <td class="t-lbl">Discount</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
+                  <td class="t-val"><span{{#if (eq basicdetails.[0].isocode "SAR")}} style="font-size:14px;"{{/if}}>{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate) bcdp}}</td>
                 </tr>
                 <tr class="total-row" style="border-bottom: 1px dashed #ccc;">
-                  <td class="t-lbl">Total Amount in {{basicdetails.[0].base_country_isocode}}</td>
+                  <td class="t-lbl">Total Amount in {{basicdetails.[0].isocode}}</td>
                   <td class="t-val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
                 </tr>
               </table>
