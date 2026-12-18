@@ -629,6 +629,19 @@ class TemplateService {
         return hasItemCode ? options.fn(this) : options.inverse(this);
     });
 
+    // True when ANY item has a real value in the given field (empty, 0 and "0.00" count as no value).
+    // Use as a subexpression: {{#if (anyItemHas itemdetails "nf1")}}
+    Handlebars.registerHelper("anyItemHas", function (items, field) {
+      return (Array.isArray(items) ? items : []).some((i) => {
+        const v = i && i[field];
+        if (v === null || v === undefined) return false;
+        const t = String(v).trim();
+        if (t === "") return false;
+        const n = parseFloat(t.replace(/,/g, ""));
+        return !(Number.isFinite(n) && n === 0 && /^[0-9.,s-]+$/.test(t));
+      });
+    });
+
     Handlebars.registerHelper("hasUnit", function (items, options) {
       const has = (items || []).some((i) => i.unit && String(i.unit).trim() !== "");
       return has ? options.fn(this) : options.inverse(this);
