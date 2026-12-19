@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CREDIT NOTE - {{basicdetails.[0].inv_no}}</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0 44px 0 38px;
+    padding-top: 6px;
+    font-family: Calibri, Carlito, ibmplexsansarabic, sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #000;
+    background: #fff;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  td, th { vertical-align: top; }
+
+  .red    { color: red; }
+  .right  { text-align: right; }
+  .center { text-align: center; }
+
+  /* ── Title ── */
+  .doc-title {
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: normal;
+    color: red;
+    border-bottom: 1px solid #000;
+  }
+
+  /* ── Issued to | credit note info ── */
+  .head { table-layout: fixed; }
+  .head td { padding: 0; font-size: 11px; line-height: 22px; color: #222; }
+  .head .cust { padding: 4px 90px 0 6px; line-height: 20px; color: #000; }
+  .head .lbl { width: 17%; }
+  .head .sep { width: 1.5%; }
+  .head-rule { margin-top: 18px; border-bottom: 1px solid #000; }
+
+  /* ── Items ── */
+  .items { margin-top: 18px; table-layout: fixed; border: 1px solid #000; }
+  .items th, .items td { border: 1px solid #000; padding: 1px 3px; font-size: 11px; line-height: 19px; }
+  .items th { font-weight: normal; text-align: center; vertical-align: middle; }
+  .items td { vertical-align: top; }
+  .items thead { display: table-header-group; }
+  .items tbody tr { page-break-inside: avoid; break-inside: avoid; }
+  .items td.desc {  padding: 0 1px; }
+  .items td.num { padding-top: 0; }
+  .items th { height: 20px; padding: 0 3px; line-height: 18px; }
+  .items tr.sum td { vertical-align: bottom; padding-bottom: 0; line-height: 22px; }
+  .items tr.sum td.lab { text-align: right; color: red; }
+  .items tr.sum td.val { text-align: right; }
+
+  .words { margin: 10px 0 0 7px; color: red; font-size: 11px; }
+
+  .note { margin: 20px 0 0; font-size: 11.5px; }
+  .sign { margin-top: 8px; font-size: 11.5px; line-height: 1.9; }
+  .co   { margin-top: 24px; color: #2b6cd8; font-size: 11.5px; }
+</style>
+</head>
+<body>
+
+  <div class="doc-title">CREDIT NOTE</div>
+
+  <!-- Issued to | credit note info -->
+  <table class="head">
+    <colgroup><col style="width:50%"><col style="width:17%"><col style="width:1.5%"><col style="width:31.5%"></colgroup>
+    <tr>
+      <td rowspan="9" class="cust">
+        <div>ISSUED TO :</div>
+        <div style="margin-top:8px;">{{billing_address.[0].name}}</div>
+        <div>{{joinAddress billing_address.[0] ", "}}{{#if billing_address.[0].vat}} TRN: {{billing_address.[0].vat}}{{/if}}</div>
+      </td>
+      <td class="lbl">CREDIT NOTE NO</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].inv_no}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">TRN</td>
+      <td class="sep">:</td>
+      <td>{{branch.[0].vat}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">PO REFERENCE</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].reference_no}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">DATE</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].inv_date}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">VESSEL NAME</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].vessel_name}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">PERSON</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].contact_name}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">CONTACT</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].invoice_contactno}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">EMAIL</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].invoice_contactemail}}</td>
+    </tr>
+    <tr>
+      <td class="lbl">DELIVERY PORT</td>
+      <td class="sep">:</td>
+      <td>{{basicdetails.[0].port_of_delivery}}</td>
+    </tr>
+  </table>
+  <div class="head-rule"></div>
+
+  <!-- Items -->
+  <table class="items">
+    <colgroup>
+      <col style="width:6%">
+      <col style="width:49%">
+      <col style="width:9%">
+      <col style="width:13%">
+      <col style="width:8%">
+      <col style="width:15%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>S NO.</th>
+        <th>DESCRIPTION</th>
+        <th>QTY</th>
+        <th>UNIT PRICE</th>
+        <th>VAT (%)</th>
+        <th>TOTAL PRICE</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td class="center desc" style="padding:0 3px;">{{addOne @index}}</td>
+        <td class="desc">{{#if item_name}}{{item_name}}{{#if name_lang2}} {{name_lang2}}{{/if}}<br>{{/if}}{{{nl2br description}}}</td>
+        <td class="center num">{{formatAmount quantity 0}}</td>
+        <td class="right num">{{formatAmount price @root.bcdp}}</td>
+        <td class="center num">{{#if vat_perc}}{{vat_perc}}{{else}}0{{/if}}</td>
+        <td class="right num">{{formatAmount amount @root.bcdp}}</td>
+      </tr>
+      {{/each}}
+      <tr class="sum">
+        <td></td>
+        <td colspan="4" class="lab">SUB TOTAL</td>
+        <td class="val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
+      </tr>
+      <tr class="sum">
+        <td></td>
+        <td colspan="4" class="lab">TOTAL VAT</td>
+        <td class="val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
+      </tr>
+      {{#if (neq basicdetails.[0].doc_country_isocode basicdetails.[0].base_country_isocode)}}
+      <tr class="sum">
+        <td></td>
+        <td colspan="4" class="lab">TOTAL PRICE IN {{basicdetails.[0].currency_isocode}}</td>
+        <td class="val">{{formatAmount basicdetails.[0].grand_total bcdp}}</td>
+      </tr>
+      {{/if}}
+      <tr class="sum">
+        <td></td>
+        <td colspan="4" class="lab">TOTAL PRICE IN {{basicdetails.[0].currency_isocode}}</td>
+        <td class="val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="words">TOTAL PRICE IN WORDS: {{bcamountinwords}}</div>
+
+  <p class="note">Should you require any additional information, please do not hesitate to contact our Invoicing team. Thank you for the valuable business and look forward to work with you again!</p>
+
+  <div class="sign">Sincerely Yours,.</div>
+  <div class="co">{{#if branch.[0].name}}{{branch.[0].name}}{{else}}{{basicdetails.[0].branchname}}{{/if}}</div>
+
+</body>
+</html>
