@@ -348,8 +348,8 @@
               <td class="center">{{quantity}}</td>
               <td class="center">{{unit}}</td>
               <td class="right"> {{formatAmount price ../bcdp}}</td>
-              <td class="right"><span{{#if (eq ../basicdetails.[0].isocode "SAR")}} style="font-size:14px;"{{/if}}>{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount vat_amt ../bcdp}}</td>
-              <td class="right"><span{{#if (eq ../basicdetails.[0].isocode "SAR")}} style="font-size:14px;"{{/if}}>{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount amount ../bcdp}}</td>
+              <td class="right"> {{formatAmount vat_amt ../bcdp}}</td>
+              <td class="right"> {{formatAmount amount ../bcdp}}</td>
             </tr>
             {{/each}}
           </tbody>
