@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delivery Note - {{basicdetails.[0].inv_no}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: ibmplexsansarabic, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      color: #000;
+      background: #fff;
+      margin: 0 5mm;
+    }
+
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+
+    {{#if UseBGWatermark}}
+    {{#if WatermarkCss}}
+    /* WATERMARK - fixed, so it repeats on every printed page */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('{{{WatermarkCss}}}');
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-size: 100% auto;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: -1;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    {{/if}}
+    {{/if}}
+
+    /* ── Title ─────────────────────────────────────────── */
+    .title {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      padding: 0 0 6px;
+    }
+    .title .ar { direction: rtl; unicode-bidi: isolate; }
+
+    /* ── Outer box: fills the sheet ────────────────────── */
+    .box {
+      border: 1px solid #000;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 36px);
+    }
+
+    /* ── Customer + document block ─────────────────────── */
+    .top td { border: 1px solid #000; vertical-align: top; padding: 0; }
+    /* the outer .box already draws the top / left / right edges - don't draw them twice */
+    .top tr.r1 td { border-top: none; }
+    .top td.cust { border-left: none; }
+    /* the closing line under the block is drawn once, by the table itself (cells ending on it would paint it twice) */
+    .top { border-bottom: 1px solid #000; }
+    .top tr.r1 td { border-bottom: none; }
+    .top tr.r1 td.k:last-child, .top td.blank { border-right: none; }
+    .top .cust { padding: 4px 8px 4px}
+    .top .cust .name { font-weight: 700; }
+    .top .k { text-align: center; padding: 4px 6px; vertical-align: middle;}
+    .top .k .v { font-weight: 700; }
+    /* ── Items ─────────────────────────────────────────── */
+    .fill { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .fill > .items { flex: 1 1 auto; height: 100%; }
+    .items th {
+      font-weight: 400;
+      text-align: center;
+      padding: 2px 4px;
+      height: 20px;
+      border-right: 1px solid #ccc;
+      border-bottom: 1px solid #ccc;
+    }
+    .items td {
+      padding: 2px 4px;
+      height: 20px;
+      vertical-align: middle;
+      border-right: 1px solid #ccc;
+      border-bottom: 1px solid #ccc;
+    }
+    .items th:last-child, .items td:last-child { border-right: none; }
+    .items .c { text-align: center; }
+    .items .l { text-align: left; }
+    .items .r { text-align: right; padding-right: 10px; }
+    .items .desc-ar { direction: rtl; unicode-bidi: isolate; }
+    .items tr.filler { height: auto; }
+    .items tr.filler td { height: auto; border-bottom: 1px solid #000; }
+
+    /* ── Foot: seal + signatures ───────────────────────── */
+    .foot { break-inside: avoid; page-break-inside: avoid; }
+    .foot td { padding-top: 60px; border: none; vertical-align: bottom; text-align: center; padding-left: 6px; padding-right: 6px; font-weight: 700; }
+    .foot .rule { display: block; border-bottom: 1px dotted #000; margin: 0 auto; width: 130px; }
+    .foot.has-seal td { padding-top: 14px; }
+    .foot .seal-cell { text-align: center; }
+    .foot .seal-cell img { display: block; margin: 0 auto 6px; max-width: 100%; object-fit: contain; }
+    .foot .lbl { padding-top: 6px; padding-bottom: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- TITLE -->
+  <div class="title">Delivery Note - <span class="ar">مذكرة تسليم</span></div>
+
+  <div class="box">
+
+    <!-- CUSTOMER + DOCUMENT -->
+    <table class="top">
+      <colgroup>
+        <col style="width:36%">
+        <col style="width:22%">
+        <col style="width:20%">
+        <col style="width:22%">
+      </colgroup>
+      <tr class="r1">
+        <td class="cust">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+            <div>
+              <div class="name">{{billing_address.[0].name}}</div>
+              <div class="addr">{{joinAddress billing_address.[0] ", "}}</div>
+            </div>
+            <div class="vat">VAT : {{billing_address.[0].vat}}</div>
+          </div>
+        </td>
+        <td class="k">Deliverynote No<div class="v">{{basicdetails.[0].inv_no}}</div></td>
+        <td class="k">PO<div class="v">{{basicdetails.[0].order_no}}</div></td>
+        <td class="k">Supply Date<div class="v">{{basicdetails.[0].sup_date}}</div></td>
+      </tr>
+    </table>
+
+    <!-- ITEMS -->
+    <div class="fill">
+      <table class="items">
+        <colgroup>
+          <col style="width:7.6%">
+          <col>
+          <col style="width:9.4%">
+          <col style="width:8.4%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th style="text-align:left;">Description</th>
+            <th>Quantity</th>
+            <th>UOM</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each itemdetails}}
+          <tr>
+            <td class="c">{{addOne @index}}</td>
+            <td class="l">{{item_name}}{{#if name_lang2}} <span class="desc-ar">{{name_lang2}}</span>{{/if}}{{#if description}} {{description}}{{/if}}</td>
+            <td class="c">{{quantity}}</td>
+            <td class="c">{{unit}}</td>
+          </tr>
+          {{/each}}
+          <tr class="filler"><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SEAL + SIGNATURES -->
+    <table class="foot{{#ifFlag datasettings "d146"}}{{#if Seal}} has-seal{{/if}}{{/ifFlag}}">
+      <colgroup>
+        <col style="width:33%">
+        <col style="width:34%">
+        <col style="width:33%">
+      </colgroup>
+      <tr>
+        <td class="seal-cell" style="text-align:center; vertical-align:bottom;">
+          {{#ifFlag datasettings "d679"}}{{#if Seal}}<img src="{{Seal}}" alt="Seal" style="width:{{default datasettings.d458 '120'}}px;" onerror="this.style.display='none'"/>{{/if}}{{/ifFlag}}
+          <span class="rule"></span>
+          <div class="lbl">Prepared By</div>
+        </td>
+        <td style="vertical-align:bottom;">
+          <span class="rule"></span>
+          <div class="lbl">Delivered By</div>
+        </td>
+        <td style="vertical-align:bottom;">
+          <span class="rule"></span>
+          <div class="lbl">Received By</div>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+
+</body>
+</html>
