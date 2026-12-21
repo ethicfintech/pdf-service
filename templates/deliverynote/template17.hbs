@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delivery Note - {{basicdetails.[0].inv_no}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: ibmplexsansarabic;
+      font-size: 11px;
+      color: #000;
+      background: #fff;
+      margin: 0 5mm;
+    }
+
+    {{#if UseBGWatermark}}
+    {{#if WatermarkCss}}
+    /* WATERMARK — fixed, so it repeats on every printed page */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('{{{WatermarkCss}}}');
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-size: 100% auto;
+      background-origin: border-box;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: -1;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    {{/if}}
+    {{/if}}
+
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+
+    /* ── Title ─────────────────────────────────────────── */
+    .title {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 7px 0 19px;
+    }
+    .title .en { color: #b72031; }
+    .title .ar { color: #606261; direction: rtl; unicode-bidi: isolate; }
+
+    /* ── Header boxes: customer (left) + document (right) ── */
+    .hdr-wrap > tbody > tr > td { border: none; padding: 0; vertical-align: top; }
+
+    .info td {
+      border: 1px solid #bfbfbf;
+      padding: 1px 6px;
+      line-height: 18.3px;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+    .info .val-c { text-align: center; }
+
+    /* ── Items ─────────────────────────────────────────── */
+    .items { margin-top: 9px; height: 100%; }   /* fills the space left on the page between the header boxes and the foot; grows with more items */
+    .page-flex { display: flex; flex-direction: column; min-height: calc(100vh - 4px); }
+    .items-fill { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .items-fill > .items { flex: 1 1 auto; }
+    .items th {
+      border: 1px solid #bfbfbf;
+      padding: 1.5px 4px;
+      font-weight: 400;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 14px;
+    }
+    .items th .ar { display: block; text-align: center;vertical-align: middle; direction: rtl; unicode-bidi: isolate; line-height: 15.6px; }
+    .items th .en { display: block; line-height: 12.4px; }
+    .items td {
+      border: 1px solid #bfbfbf;
+      padding: 4px 5px;
+      vertical-align: top;
+      line-height: 12px;
+    }
+    /* no rule between item rows — the column rules run to the foot of the grid */
+    .items tbody td { border-top: none; border-bottom: none; }
+    .items .sn  { text-align: center; }
+    .items .qty { text-align: center; padding-right: 9px; }
+    .items .uom { text-align: center; padding-right: 9px; }
+    .items .rt { text-align: right; }
+    .items .desc-ar { direction: rtl; unicode-bidi: isolate; }
+
+    /* empty row that runs the column lines down to the foot */
+    .items tbody tr { height: 1px; }
+    .items tr.filler { height: auto; }
+    .items tr.filler td { border-bottom: 1px solid #bfbfbf; }   /* closes the grid just above DELIVERED / RECEIVED BY */
+
+    /* ── Foot ──────────────────────────────────────────── */
+    .foot td {
+      border: none;
+      padding: 1px 6px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="page-flex">
+
+  <!-- TITLE -->
+  <div class="title">
+    <span class="en">Delivery Note /</span> <span class="ar">مذكرة تسليم</span>
+  </div>
+
+  <!-- HEADER BOXES -->
+  <table class="hdr-wrap">
+    <colgroup>
+      <col style="width:57.8%">
+      <col style="width:2.4%">
+      <col style="width:39.6%">
+    </colgroup>
+    <tr>
+      <td>
+        <table class="info">
+          <colgroup>
+            <col style="width:30%">
+            <col style="width:70%">
+          </colgroup>
+          <tr>
+            <td>Customer Name</td>
+            <td>{{billing_address.[0].name}}</td>
+          </tr>
+          <tr>
+            <td>Contact Name</td>
+            <td>{{basicdetails.[0].contactname}}</td>
+          </tr>
+          <tr>
+            <td>Contact Number</td>
+            <td>{{basicdetails.[0].contactno}}</td>
+          </tr>
+          <tr>
+            <td>Date</td>
+            <td>{{basicdetails.[0].inv_date}}</td>
+          </tr>
+        </table>
+      </td>
+      <td></td>
+      <td>
+        <table class="info">
+          <colgroup>
+            <col style="width:30%">
+            <col style="width:70%">
+          </colgroup>
+          <tr>
+            <td>DN Number</td>
+            <td class="val-c">{{basicdetails.[0].inv_no}}</td>
+          </tr>
+          <tr>
+            <td>Reference No</td>
+            <td class="val-c">{{basicdetails.[0].reference_no}}</td>
+          </tr>
+          <tr>
+            <td>PO No</td>
+            <td class="val-c">{{basicdetails.[0].order_no}}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ITEMS -->
+  <div class="items-fill">
+  <table class="items">
+    <colgroup>
+      <col style="width:5%">
+      <col style="width:26%">
+      <col style="width:7%">
+      <col style="width:7%">
+      <col style="width:13%">
+      <col style="width:10%">
+      <col style="width:12%">
+      <col style="width:12%">
+      <col style="width:8%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th><span class="ar">م</span><span class="en">S.N</span></th>
+        <th><span class="ar">الوصف</span><span class="en">Description</span></th>
+        <th><span class="ar">معدل</span><span class="en">Rate</span></th>
+        <th><span class="ar">كمية</span><span class="en">QTY</span></th>
+        <th><span class="ar">المبلغ الخاضع للضريبة</span><span class="en">Taxable Amount</span></th>
+        <th><span class="ar">معدل الضريبة</span><span class="en">Tax Rate</span></th>
+        <th><span class="ar">مبلغ الضريبة</span><span class="en">Tax Amount</span></th>
+        <th><span class="ar">المجموع الفرعي للعنصر</span><span class="en">Item Subtotal</span></th>
+        <th><span class="ar">عُم</span><span class="en">UOM</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td class="sn">{{addOne @index}}</td>
+        <td>{{item_name}}
+          {{!-- {{#if name_lang2}}<span class="desc-ar">{{name_lang2}}</span>{{/if}}{{#if description}}<span class="desc-ar">{{description}}</span>{{/if}} --}}
+          </td>
+        <td class="rt">{{formatAmount price ../bcdp}}</td>
+        <td class="qty">{{quantity}}</td>
+        <td class="rt">{{formatAmount taxable ../bcdp}}</td>
+        <td class="qty">{{vat_perc}}</td>
+        <td class="rt">{{formatAmount vat_amt ../bcdp}}</td>
+        <td class="rt">{{formatAmount amount ../bcdp}}</td>
+        <td class="uom">{{unit}}</td>
+      </tr>
+      {{/each}}
+      <tr class="filler">
+        <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- FOOT -->
+  <table class="foot">
+    <colgroup>
+      <col style="width:50%">
+      <col style="width:50%">
+    </colgroup>
+    <tr>
+      <td>DELIVERED</td>
+      <td>RECEIVED BY</td>
+    </tr>
+  </table>
+
+</div>
+</body>
+</html>
