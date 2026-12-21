@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delivery Note - {{basicdetails.[0].inv_no}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: ibmplexsansarabic, Arial, Helvetica, sans-serif;
+      font-size: 9px;
+      color: #000;
+      background: #fff;
+      margin: 0 5mm;
+    }
+
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+    td, th { border: 1px solid #000; vertical-align: middle; word-wrap: break-word; }
+
+    {{#if UseBGWatermark}}
+    {{#if WatermarkCss}}
+    /* WATERMARK - fixed, so it repeats on every printed page */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('{{{WatermarkCss}}}');
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-size: 100% auto;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: -1;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    {{/if}}
+    {{/if}}
+
+    /* page fills the sheet: the item grid takes whatever height is left */
+    .page-flex { display: flex; flex-direction: column; min-height: calc(100vh - 4px); }
+    .items-fill { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .items-fill > .items { flex: 1 1 auto; height: 100%; }
+
+    /* ── Title ─────────────────────────────────────────── */
+    .title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: underline;
+      line-height: 22px;
+      padding: 0 0 2px;
+    }
+
+    /* ── Info block ────────────────────────────────────── */
+    .info td { padding: 2px 3px; height: 21px; line-height: 12px; }
+    .info .k { font-weight: 800; font-size: 10px; }
+    .info .v { font-size: 8.5px; }
+    .info + .gap-tbl { margin-top: 0; }
+    .gap-tbl td { height: 9px; padding: 0; border-top: none; }
+
+    /* ── Items ─────────────────────────────────────────── */
+    .items { margin-top: 7px; }
+    .items th { font-weight: 800; font-size: 9.5px; height: 20px; padding: 2px 3px; text-align: center; }
+    .items td { padding: 2px 3px; font-size: 8.5px; text-align: center; height: 19px; }
+    .items td.l { text-align: left; }
+    .items tbody td { border-top: none; border-bottom: none; }
+    .items tbody tr.row td { border-bottom: 1px solid #000; }
+    .items tbody tr.row:first-child td { border-top: 1px solid #000; }
+    .items tr.filler { height: auto; }
+    .items tr.filler td { height: auto; }
+    .items tr.total td { border: 1px solid #000; height: 24px; font-weight: 800; font-size: 8.5px; }
+
+    /* ── Signatures ────────────────────────────────────── */
+    .sign { margin-top: 18px; break-inside: avoid; page-break-inside: avoid; }
+    .sign th { font-weight: 800; font-size: 9.5px; height: 22px; padding: 2px 5px; }
+    .sign th.l { text-align: left; }
+    .sign td { height: 126px; padding: 4px; vertical-align: middle; text-align: center; }
+    .sign td img { max-width: 100%; max-height: 110px; object-fit: contain; }
+  </style>
+</head>
+<body>
+<div class="page-flex">
+
+  <!-- TITLE -->
+  <div class="title">DELIVERY NOTE&nbsp;</div>
+
+  <!-- INFO -->
+  <table class="info">
+    <colgroup>
+      <col style="width:8.3%">
+      <col style="width:39.4%">
+      <col style="width:14%">
+      <col style="width:38.3%">
+    </colgroup>
+    <tr>
+      <td class="k">Client</td>
+      <td class="v">{{billing_address.[0].name}}</td>
+      <td class="k">Delivery Note Ref</td>
+      <td class="v">{{basicdetails.[0].inv_no}}</td>
+    </tr>
+    <tr>
+      <td class="k">Address</td>
+      <td class="v">{{joinAddress billing_address.[0] ", "}}</td>
+      <td class="k">Client PO Ref</td>
+      <td class="v">{{basicdetails.[0].reference_no}}</td>
+    </tr>
+    <tr>
+      <td class="k">Delivery</td>
+      <td class="v">{{basicdetails.[0].destination}}</td>
+      <td class="k">Project</td>
+      <td class="v">{{basicdetails.[0].project_name}}</td>
+    </tr>
+    <tr>
+      <td class="k">Contact</td>
+      <td class="v"></td>
+      <td class="k">Date</td>
+      <td class="v">{{basicdetails.[0].inv_date}}</td>
+    </tr>
+  </table>
+  <table class="gap-tbl"><tr><td></td></tr></table>
+
+  <!-- ITEMS -->
+  <div class="items-fill">
+  <table class="items">
+    <colgroup>
+      <col style="width:8.3%">
+      <col style="width:38.5%">
+      <col style="width:7.8%">
+      <col style="width:7.8%">
+      <col style="width:20.3%">
+      <col style="width:17.3%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Line Item</th>
+        <th>Meterial Description</th>
+        <th>UoM</th>
+        <th>Qty</th>
+        <th>Heat</th>
+        <th>Make</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr class="row">
+        <td>{{addOne @index}}</td>
+        <td class="l">{{item_name}}{{#if description}} {{description}}{{/if}}</td>
+        <td>{{unit}}</td>
+        <td>{{quantity}}</td>
+        <td>{{txtf2}}</td>
+        <td>{{txtf3}}</td>
+      </tr>
+      {{/each}}
+      <tr class="filler"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr class="total">
+        <td></td>
+        <td class="l">Total</td>
+        <td></td>
+        <td>{{sumProperty itemdetails "quantity"}}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- SIGNATURES -->
+  <table class="sign">
+    <colgroup>
+      <col style="width:47%">
+      <col style="width:16%">
+      <col style="width:37%">
+    </colgroup>
+    <tr>
+      <th class="l">Receiver Company Stamp &amp; Signature</th>
+      <th>Checked By</th>
+      <th>For {{compprof.name}}</th>
+    </tr>
+    <tr>
+      <td></td>
+      <td>{{#ifFlag datasettings "d679"}}<img src="{{Signature}}" alt="Signature" onerror="this.style.display='none'"/>{{/ifFlag}}</td>
+      <td></td>
+    </tr>
+  </table>
+
+</div>
+</body>
+</html>
