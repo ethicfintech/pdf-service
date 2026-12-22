@@ -22,9 +22,8 @@
     /* ── Title ──────────────────────────────────── */
     .title {
       text-align: center;
-      font-size: 22px;
+      font-size: 18px;
       font-weight: bold;
-      {{!-- text-decoration: underline; --}}
       margin-bottom: 4px;
       letter-spacing: 1px;
     }
@@ -162,7 +161,7 @@
 <div class="page">
 
   {{!-- ══ TITLE ══ --}}
-  <div class="title" style="color:#719fef;">ORDER CONFIRMATION</div>
+  <div class="title" style="color:#5D96F9;">ORDER CONFIRMATION</div>
   <hr class="title-line"/>
 
   {{!-- ══ HEADER ══ --}}
@@ -207,7 +206,7 @@
       <div class="field-row">
         <span class="field-lbl">CUSTOMER RFQ</span>
         <span class="field-colon">:</span>
-        <span class="field-val">{{#if basicdetails.[0].customer_rfq}}{{basicdetails.[0].customer_rfq}}{{/if}}</span>
+        <span class="field-val"></span>
       </div>
       <div class="field-row">
         <span class="field-lbl">VESSEL NAME</span>
@@ -222,22 +221,22 @@
       <div class="field-row">
         <span class="field-lbl">PERSON</span>
         <span class="field-colon">:</span>
-        <span class="field-val">{{#if basicdetails.[0].salesman_name}}{{basicdetails.[0].salesman_name}}{{/if}}</span>
+        <span class="field-val"></span>
       </div>
       <div class="field-row">
         <span class="field-lbl">CONTACT</span>
         <span class="field-colon">:</span>
-        <span class="field-val">{{#if basicdetails.[0].salesman_no}}{{basicdetails.[0].salesman_no}}{{/if}}</span>
+        <span class="field-val"></span>
       </div>
       <div class="field-row">
         <span class="field-lbl">EMAIL</span>
         <span class="field-colon">:</span>
-        <span class="field-val"></span>
+        <span class="field-val">{{customer_details.[0].email}}</span>
       </div>
       <div class="field-row">
         <span class="field-lbl">PORT</span>
         <span class="field-colon">:</span>
-        <span class="field-val">{{#if basicdetails.[0].port_of_loading}}{{basicdetails.[0].port_of_loading}}{{/if}}</span>
+        <span class="field-val"></span>
       </div>
     </div>
 
@@ -273,28 +272,28 @@
         </td>
         <td class="td-center">{{unit}}</td>
         <td class="td-center">{{formatAmount quantity ../bcdp}}</td>
-        <td class="td-right"><span style="font-size:12px;">{{{currencySymbol isocode}}}</span>{{formatAmount price ../bcdp}}</td>
+        <td class="td-right">{{formatAmount price ../bcdp}}</td>
         {{!-- VAT COLUMN --}}
         {{#hasVat ../itemdetails}}
-        <td class="td-right"><span style="font-size:12px;">{{{currencySymbol isocode}}}</span>{{formatAmount vat_amt ../bcdp}}</td>
+        <td class="td-right">{{formatAmount vat_amt ../bcdp}}</td>
         {{/hasVat}}
-        <td class="td-right"><span style="font-size:12px;">{{{currencySymbol isocode}}}</span>{{#if disc_amt}}{{formatAmount disc_amt ../bcdp}}{{/if}}</td>
-        <td class="td-right"><span style="font-size:12px;">{{{currencySymbol isocode}}}</span>{{formatAmount amount ../bcdp}}</td>
+        <td class="td-right">{{#if disc_amt}}{{formatAmount disc_amt ../bcdp}}{{/if}}</td>
+        <td class="td-right">{{formatAmount amount ../bcdp}}</td>
       </tr>
       {{/each}}
 
       {{!-- Discount Amount row --}}
       {{#if basicdetails.[0].discount}}
       <tr class="summary-row">
-        <td colspan="{{#hasVat itemdetails}}7{{else}}6{{/hasVat}}" style="text-align:right; border-left:none; border-bottom:none;color:#719fef;">DISCOUNT AMOUNT</td>
-        <td class="td-right" style="color:#719fef;"><span style="font-size:14px;">{{{currencySymbol isocode}}}</span>{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
+        <td colspan="{{#hasVat itemdetails}}7{{else}}6{{/hasVat}}" style="text-align:right; border-left:none; border-bottom:none;color:#5D96F9;">DISCOUNT AMOUNT</td>
+        <td class="td-right" style="color:#5D96F9;">{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
       </tr>
       {{/if}}
 
       {{!-- Total Price row --}}
       <tr class="summary-row">
-        <td colspan="{{#hasVat itemdetails}}7{{else}}6{{/hasVat}}" style="text-align:right; border-left:none;color:#719fef;">TOTAL PRICE IN {{basicdetails.[0].isocode}}</td>
-        <td class="td-right" style="color:#719fef;"><span style="font-size:13px;">{{{currencySymbol isocode}}}</span>{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+        <td colspan="{{#hasVat itemdetails}}7{{else}}6{{/hasVat}}" style="text-align:right; border-left:none;color:#5D96F9;">TOTAL PRICE IN {{basicdetails.[0].isocode}}</td>
+        <td class="td-right" style="color:#5D96F9;">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
       </tr>
     </tbody>
   </table>
@@ -304,7 +303,7 @@
 
   {{!-- ══ BANK DETAILS ══ --}}
   {{!-- {{#if bankdetails}} --}}
-  <div class="bank-title" style="color:#719fef;">Bank Details:</div>
+  <div class="bank-title" style="color:#5D96F9;">Bank Details:</div>
   <table class="bank-table">
     {{!-- {{#if bankdetails.acc_name}} --}}
     <tr>

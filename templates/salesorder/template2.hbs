@@ -10,14 +10,14 @@
 
   body {
     background: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: ibmplexsansarabic;
     font-size: 11px;
     color: #222;
     line-height: 1.45;
-    margin: 0 8mm;
+    margin: 0 5mm;
   }
 
-  .page { width: 100%; margin: 0 auto; padding-top: 6px; }
+  .page { width: 100%; margin: 0 auto;}
 
   /* ── Title ─────────────────────────────────── */
   .main-title {
@@ -68,13 +68,13 @@
   }
   .items-table th,
   .items-table td {
-    border: 1px solid #bfbfbf;
-    padding: 6px 8px;
+    border: 1px solid #eeeeee;
+    padding: 6px 6px;
     font-size: 10px;
     vertical-align: middle;
   }
   .items-table thead th {
-    background: #bababa;
+    background: #719fef;
     border:1px solid #eeeeee;
     text-align: center;
     font-weight: bold;
@@ -87,10 +87,10 @@
 
   /* ── Totals ───────────────────────────────── */
   .totals-table {
-    width: 50%;
+    width: 40%;
     border-collapse: collapse;
     table-layout: fixed;
-    margin-left: 50%;
+    margin-left: 60%;
     margin-top: 8px;
   }
   .totals-table td {
@@ -160,8 +160,8 @@
           </table>
         </div>
       </td>
-      <td style="width:2%;"></td>
-      <td style="width:45%;">
+      <td style="width:1%;"></td>
+      <td style="width:46%;">
         <div class="ti-box">
           <table class="ti-row">
             <tr>
@@ -258,7 +258,7 @@
     <tr>
       <td class="t-lbl"><span class="en">Total Amount</span> / <span class="ar">المبلغ الإجمالي</span></td>
       <td class="t-sep">:</td>
-      <td class="t-val">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+      <td class="t-val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
     </tr>
     <tr>
       <td class="t-lbl"><span class="en">Discount</span> / <span class="ar">الخصم</span></td>
@@ -268,7 +268,7 @@
     <tr>
       <td class="t-lbl"><span class="en">After Discount</span> / <span class="ar">بعد الخصم</span></td>
       <td class="t-sep">:</td>
-      <td class="t-val">{{formatAmount (subtract (divide basicdetails.[0].subtotal ccrate) (divide basicdetails.[0].discount ccrate)) bcdp}}</td>
+      <td class="t-val">{{formatAmount (divide (subtract basicdetails.[0].subtotal basicdetails.[0].discount) ccrate) bcdp}}</td>
     </tr>
     <tr>
       <td class="t-lbl"><span class="en">VAT {{#if itemdetails.[0].vat_perc}}({{itemdetails.[0].vat_perc}}%){{/if}}</span> / <span class="ar">ضريبة القيمة المضافة</span></td>
@@ -277,7 +277,7 @@
     </tr>
     <tr class="grand-row">
       <td class="t-lbl"><span class="en">Grand Total</span> / <span class="ar">المبلغ الإجمالي</span></td>
-      <td class="t-sep"></td>
+      <td class="t-sep">:</td>
       <td class="t-val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
     </tr>
   </table>

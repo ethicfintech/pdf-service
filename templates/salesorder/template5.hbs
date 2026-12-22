@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Order - {{basicdetails.[0].inv_no}}</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    color: #000;
+    line-height: 1.45;
+    margin: 0 5mm;
+  }
+
+  .page { width: 100%; margin: 0 auto; }
+
+  /* ── Title ─────────────────────────────────── */
+  .main-title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 0 0 8px;
+  }
+
+  /* ── Top info blocks ───────────────────────── */
+  .top-info-wrap {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 10px;
+  }
+  .top-info-wrap > tbody > tr > td { vertical-align: top; padding: 0; }
+  .ti-box {
+    background: #b9b9b9;
+    padding: 28px 12px 12px;
+    height: 144px;
+  }
+  .ti-box.right-box { height: 139px; padding-top: 20px; }
+  .ti-row { width: 100%; border-collapse: collapse; }
+  .ti-row td { padding: 2px 0; font-size: 12px; vertical-align: middle; }
+  .ti-row .ti-lbl { width: 38%; }
+  .ti-row .ti-sep { width: 3%; text-align: center; }
+  .ti-row .ti-val { width: 59%; }
+  .ti-row tr.gap td { height: 24px; }
+
+  /* ── Items table ──────────────────────────── */
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid #ddd;
+  }
+  .items-table th,
+  .items-table td {
+    border: 1px solid #ddd;
+    padding: 4px 6px;
+    font-size: 11px;
+    vertical-align: middle;
+  }
+  .items-table thead th {
+    background: #b9b9b9;
+    border: 1px solid #f2f2f2;
+    text-align: center;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .items-table .head-ar { display: block; }
+  .items-table .head-en { display: block; }
+  .items-table .center { text-align: center; }
+  .items-table .right  { text-align: right; }
+  .items-table .left   { text-align: left; }
+
+  /* ── Totals ───────────────────────────────── */
+  .totals-table {
+    width: 50%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-left: 50%;
+    margin-top: 22px;
+  }
+  .totals-table td { padding: 2px 6px; font-size: 12px; vertical-align: middle; }
+  .totals-table .t-lbl { width: 66%; text-align: left; }
+  .totals-table .t-sep { width: 5%; text-align: center; }
+  .totals-table .t-val { width: 29%; text-align: right; }
+  .totals-table .grand-row td {
+    background: #b9b9b9;
+    font-weight: bold;
+    padding: 5px 6px;
+  }
+
+  /* ── Amount in words ──────────────────────── */
+  .words-row {
+    width: calc(100% - 8px);
+    margin: 18px 0 0 8px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #b9b9b9;
+  }
+  .words-row td { padding: 8px 20px; font-size: 12px; vertical-align: middle; }
+  .words-row .w-en { text-align: left; }
+  .words-row .w-ar { text-align: right; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Title -->
+  <div class="main-title">Sales Order / طلب المبيعات</div>
+
+  <!-- Top Info Blocks -->
+  <table class="top-info-wrap">
+    <colgroup>
+      <col style="width:57.5%">
+      <col style="width:1.2%">
+      <col style="width:41.3%">
+    </colgroup>
+    <tr>
+      <td>
+        <div class="ti-box">
+          <table class="ti-row">
+            <tr>
+              <td class="ti-lbl">Customer Name / اسم</td>
+              <td class="ti-sep">:</td>
+              <td class="ti-val">{{billing_address.[0].name}}</td>
+            </tr>
+            <tr>
+              <td class="ti-lbl">Address / عنوان</td>
+              <td class="ti-sep">:</td>
+              <td class="ti-val">{{joinAddress billing_address.[0] ", "}}</td>
+            </tr>
+            <tr class="gap"><td colspan="3"></td></tr>
+            <tr>
+              <td class="ti-lbl">VAT / ضريبة الشراء</td>
+              <td class="ti-sep">:</td>
+              <td class="ti-val">{{billing_address.[0].vat}}</td>
+            </tr>
+          </table>
+        </div>
+      </td>
+      <td></td>
+      <td>
+        <div class="ti-box right-box">
+          <table class="ti-row">
+            <tr>
+              <td class="ti-lbl" style="width:40%;">Order No / رقم الطلب</td>
+              <td class="ti-sep">:</td>
+              <td class="ti-val" style="width:57%;">{{basicdetails.[0].inv_no}}</td>
+            </tr>
+            <tr>
+              <td class="ti-lbl" style="width:40%;">Date / تاريخ</td>
+              <td class="ti-sep">:</td>
+              <td class="ti-val" style="width:57%;">{{basicdetails.[0].inv_date}}</td>
+            </tr>
+            <tr>
+              <td class="ti-lbl" style="width:40%;">Created By / أنشأ من قبل</td>
+              <td class="ti-sep">:</td>
+              <td class="ti-val" style="width:57%;">{{basicdetails.[0].salesman_name}}</td>
+            </tr>
+          </table>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Items Table -->
+  <table class="items-table">
+    <colgroup>
+      <col style="width:6%">
+      <col style="width:38%">
+      <col style="width:9%">
+      <col style="width:8%">
+      <col style="width:11%">
+      <col style="width:16%">
+      <col style="width:12%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th><span class="head-ar">رقم</span><span class="head-en">Sl No</span></th>
+        <th><span class="head-ar">وصف الخدمة</span><span class="head-en">Service Description</span></th>
+        <th><span class="head-ar">الكمية</span><span class="head-en">Qty</span></th>
+        <th><span class="head-ar">وحدة</span><span class="head-en">Unit</span></th>
+        <th><span class="head-ar">سعر الوحدة</span><span class="head-en">Unit Rate</span></th>
+        <th><span class="head-ar">كمية</span><span class="head-en">Amount</span></th>
+        <th><span class="head-ar">المجموع</span><span class="head-en">Total</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td class="center">{{addOne @index}}</td>
+        <td class="left">
+          {{item_name}}
+          {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
+          {{#if description}}<div>{{description}}</div>{{/if}}
+        </td>
+        <td class="center">{{formatAmount quantity 0}}</td>
+        <td class="center">{{unit}}</td>
+        <td class="right">{{formatAmount price ../bcdp}}</td>
+        <td class="right">{{formatAmount taxable ../bcdp}}</td>
+        <td class="right">{{formatAmount amount ../bcdp}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <!-- Totals -->
+  <table class="totals-table">
+    <tr>
+      <td class="t-lbl">Total Amount / المبلغ الإجمالي</td>
+      <td class="t-sep">:</td>
+      <td class="t-val">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+    </tr>
+    <tr>
+      <td class="t-lbl">Discount / الخصم</td>
+      <td class="t-sep">:</td>
+      <td class="t-val">{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
+    </tr>
+    <tr>
+      <td class="t-lbl">After Discount / بعد الخصم</td>
+      <td class="t-sep">:</td>
+      <td class="t-val">{{formatAmount (subtract (divide basicdetails.[0].subtotal ccrate) (divide basicdetails.[0].discount ccrate)) bcdp}}</td>
+    </tr>
+    <tr class="grand-row">
+      <td class="t-lbl">Grand Total / المبلغ الإجمالي</td>
+      <td class="t-sep">:</td>
+      <td class="t-val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+    </tr>
+  </table>
+
+  <!-- Amount in words -->
+  <table class="words-row">
+    <tr>
+      <td class="w-en" style="width:50%;">{{bcamountinwords}}</td>
+      <td class="w-ar" style="width:50%;">{{bcamountinwordsar}}</td>
+    </tr>
+  </table>
+
+</div>
+
+</body>
+</html>
