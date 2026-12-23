@@ -266,7 +266,7 @@
               <th>UOM</th>
               <th>UNIT PRICE</th>
               <th>{{#if (eq basicdetails.[0].isocode "SAR")}}SUBTOTAL{{else}}TAXABLE{{/if}}</th>
-              <th>{{#if (eq basicdetails.[0].isocode "SAR")}}VAT 15%{{else if (eq basicdetails.[0].isocode "AED")}}VAT 5%{{else if (eq basicdetails.[0].isocode "BHD")}}VAT 10%{{else}}TAX{{/if}}</th>
+              <th>{{#if (eq basicdetails.[0].isocode "SAR")}}VAT 15%{{else if (eq basicdetails.[0].isocode "AED")}}VAT 5%{{else if (eq basicdetails.[0].isocode "OMR")}}VAT 5%{{else if (eq basicdetails.[0].isocode "BHD")}}VAT 10%{{else}}TAX{{/if}}</th>
               <th>TOTAL</th>
             </tr>
           </thead>
@@ -357,7 +357,7 @@
                 </tr>
                 {{#if_gt basicdetails.[0].vatamt 0}}
                 <tr>
-                  <td class="t-lbl">{{#if (eq basicdetails.[0].isocode "SAR")}}VAT 15%{{else if (eq basicdetails.[0].isocode "AED")}}VAT 5%{{else if (eq basicdetails.[0].isocode "BHD")}}VAT 10%{{else}}TAX{{/if}}</td>
+                  <td class="t-lbl">{{#if (eq basicdetails.[0].isocode "SAR")}}VAT 15%{{else if (eq basicdetails.[0].isocode "AED")}}VAT 5%{{else if (eq basicdetails.[0].isocode "OMR")}}VAT 5%{{else if (eq basicdetails.[0].isocode "BHD")}}VAT 10%{{else}}TAX{{/if}}</td>
                   <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
                 </tr>
                 {{/if_gt}}
