@@ -341,8 +341,8 @@
                 {{#if zatcadiscount.[0]}}
                 {{#each zatcadiscount}}
                 <tr>
-                  <td class="t-lbl">{{#if reason_name}}{{reason_name}}{{else}}Discount{{/if}}</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide dld @root.ccrate) @root.bcdp}}</td>
+                  <td class="t-lbl">{{#if reason_name}}{{reason_name}}{{/if}}</td>
+                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount dld @root.bcdp}}</td>
                 </tr>
                 {{/each}}
                 {{else}}
@@ -353,7 +353,7 @@
                 {{/if}}
                 <tr>
                   <td class="t-lbl">After Discount</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{#if zatcadiscount.[0]}}{{formatAmount (divide (subtract basicdetails.[0].subtotal zatcadiscount.[0].dld) ccrate) bcdp}}{{else}}{{formatAmount (divide (subtract basicdetails.[0].subtotal basicdetails.[0].dld) ccrate) bcdp}}{{/if}}</td>
+                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{#if zatcadiscount.[0]}}{{formatAmount (subtract basicdetails.[0].subtotal zatcadiscount.[0].dld) bcdp}}{{else}}{{formatAmount (subtract basicdetails.[0].subtotal (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate)) bcdp}}{{/if}}</td>
                 </tr>
                 {{#if_gt basicdetails.[0].vatamt 0}}
                 <tr>
