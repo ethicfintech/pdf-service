@@ -332,6 +332,11 @@ class TemplateService {
     Handlebars.registerHelper("nl2br", (text) =>
       text ? new Handlebars.SafeString(text.replace(/\n/g, "<br/>")) : "",
     );
+    // Splits text into an array of lines, for {{#each (splitLines text)}} — lets a long
+    // description be rendered as separate table rows that can break across pages.
+    Handlebars.registerHelper("splitLines", (text) =>
+      text ? String(text).split(/\r\n|\n|\r/) : [],
+    );
     //Handlebars.registerHelper('nl2br', (text) => { if (!text) return ''; new Handlebars.SafeString(text.replace(/\r\n|\n|\r/g, '<br/>'));});
 
     // ── Comparison helpers ─────────────────────────────────
