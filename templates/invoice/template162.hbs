@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Invoice - {{basicdetails.[0].inv_no}}</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; font-size: 10px; color: #000; background: #fff; }
+  .page { width: 100%; display: flex; flex-direction: column;  padding: 8mm 8mm 6mm; }
+
+  .main-title { text-align: center; font-size: 19px; font-weight: bold; padding: 2px 0 6px; }
+
+  /* ── Top details ── */
+  .top-table { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid #000; }
+  .top-table th {
+    background: #d9d9d9; border: 1px solid #000; padding: 4px 6px;
+    font-size: 11px; font-weight: bold; text-align: center;
+  }
+  .top-table td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; font-size: 10px; }
+  .top-table td.col-info { border-top: none; border-bottom: 1px solid #000; }
+  .line { line-height: 1.8; }
+  .kv { display: flex; line-height: 1.8; }
+  .kv .k { width: 34%; }
+  .kv .s { width: 6%; }
+  .kv .v { flex: 1; word-break: break-word; }
+  .kv2 .k { width: 22%; }
+  .kv2 .s { width: 6%; }
+
+  /* ── Items ── */
+  .items-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 2px; }
+  .items-table th {
+    border: 1px solid #000; padding: 3px 4px; font-size: 10px; font-weight: bold;
+    text-align: center; background: #fff;
+  }
+  .items-table td {
+    border-left: 1px solid #000; border-right: 1px solid #000;
+    border-bottom: 1px solid #ccc;
+    padding: 3px 5px; font-size: 10px; vertical-align: middle;text-align: center;
+  }
+  .items-table td.left { text-align: left; }
+  .items-table td.right { text-align: right; }
+  .items-table tr { page-break-inside: avoid; }
+
+  .filler { flex: 1 0 auto; min-height: 60px; border-left: 1px solid #000; border-right: 1px solid #000; }
+
+  /* ── Bottom ── */
+  .bottom-table { width: 100%; border-collapse: collapse; table-layout: fixed; page-break-inside: avoid; }
+  .bottom-table > tbody > tr > td { border: 1px solid #000; padding: 0; vertical-align: top; }
+  .bank-title { text-align: center; font-weight: bold; font-size: 11px; padding: 2px; border-bottom: 1px solid #000; background: #d9d9d9; }
+  .bank-row { display: flex; padding: 1px 6px; line-height: 1.6; font-size: 10px; }
+  .bank-row .bk { width: 24%; }
+  .bank-row .bs { width: 4%; }
+  .bank-row .bv { flex: 1; }
+  .sum-table { width: 100%; border-collapse: collapse; }
+  .sum-table td { border: 1px solid #000; padding: 1px 6px; font-size: 10px; text-align: right; line-height: 1.6; }
+  .sum-table tr:first-child td { border-top: none; }
+  .sum-table td:first-child { border-left: none; width: 45%; }
+  .sum-table td:last-child { border-right: none; }
+
+  .words { border: 1px solid #000; border-top: none; padding: 3px 6px; font-size: 10px; page-break-inside: avoid; }
+
+  .sig-table { width: 100%; border-collapse: collapse; table-layout: fixed; page-break-inside: avoid; }
+  .sig-table td { border: 1px solid #000; border-top: none; text-align: center; padding: 3px 6px; height: 70px; vertical-align: top; }
+  .sig-table img { max-height: 50px; display: block; margin: 4px auto 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="main-title">Invoice</div>
+
+  {{!-- ══ COMPANY / CUSTOMER / INVOICE DETAILS ══ --}}
+  <table class="top-table">
+    <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+    <tr>
+      <th>Company Details</th>
+      <th>Customer Details</th>
+      <th style="background:#d9d9d9;"></th>
+    </tr>
+    <tr>
+      <td class="col-info">
+        <div class="line">{{#if compprof.name}}{{compprof.name}}{{else}}{{branch.[0].name}}{{/if}}</div>
+        <div class="line">{{branch.[0].address_line1}}</div>
+        <div class="line">{{branch.[0].address_line2}}</div>
+        <div class="line">{{branch.[0].address_line3}}</div>
+        {{!-- {{#if branch.[0].vat}}<div class="line">VAT : {{branch.[0].vat}}</div>{{/if}} --}}
+        <div class="kv kv2" style="margin-top:6px;"><span class="k">Name</span><span class="s">:</span><span class="v">{{#if compprof.name}}{{compprof.name}}{{else}}{{branch.[0].name}}{{/if}}</span></div>
+        <div class="kv kv2"><span class="k">Contact</span><span class="s">:</span><span class="v">{{compprof.phone}}</span></div>
+        <div class="kv kv2"><span class="k">Email</span><span class="s">:</span><span class="v">{{compprof.email}}</span></div>
+      </td>
+      <td class="col-info">
+        <div class="line">{{billing_address.[0].name}}</div>
+        <div class="line">{{billing_address.[0].address_line1}}</div>
+        <div class="line">{{billing_address.[0].address_line2}}</div>
+        <div class="line">{{billing_address.[0].address_line3}}</div>
+        {{!-- {{#if billing_address.[0].vat}}<div class="line">VAT : {{billing_address.[0].vat}}</div>{{/if}} --}}
+        <div class="kv kv2" style="margin-top:6px;"><span class="k">Name</span><span class="s">:</span><span class="v">{{basicdetails.[0].contact_name}}</span></div>
+        <div class="kv kv2"><span class="k">Contact</span><span class="s">:</span><span class="v">{{customer_details.[0].contact_no1}}</span></div>
+        <div class="kv kv2"><span class="k">Email</span><span class="s">:</span><span class="v">{{customer_details.[0].email}}</span></div>
+      </td>
+      <td class="col-info">
+        <div class="kv"><span class="k">DN No</span><span class="s">:</span><span class="v">{{basicdetails.[0].dn_no}}</span></div>
+        <div class="kv" style="margin-top:12px;"><span class="k">Invoice No</span><span class="s">:</span><span class="v">{{basicdetails.[0].inv_no}}</span></div>
+        <div class="kv"><span class="k">Invoice Date</span><span class="s">:</span><span class="v">{{basicdetails.[0].inv_date}}</span></div>
+        <div class="kv"><span class="k">Due Date</span><span class="s">:</span><span class="v">{{basicdetails.[0].due_date}}</span></div>
+        <div class="kv"><span class="k">Prepared by</span><span class="s">:</span><span class="v">{{basicdetails.[0].salesman_name}}</span></div>
+        <div class="kv" style="margin-top:6px;"><span class="k">Contact</span><span class="s">:</span><span class="v">{{basicdetails.[0].salesman_no}}</span></div>
+        <div class="kv"><span class="k">Email</span><span class="s">:</span><span class="v">{{basicdetails.[0].salesman_email}}</span></div>
+      </td>
+    </tr>
+  </table>
+
+  {{!-- ══ ITEMS ══ --}}
+  <table class="items-table">
+    <colgroup>
+      <col style="width:5%">
+      <col style="width:48%">
+      <col style="width:10%">
+      <col style="width:13%">
+      <col style="width:11%">
+      <col style="width:13%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>S.N</th>
+        <th>Item Description</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Discount</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each itemdetails}}
+      <tr>
+        <td>{{addOne @index}}</td>
+        <td class="left">{{item_name}}{{#if description}}<br>{{{nl2br description}}}{{/if}}</td>
+        <td>{{formatAmount quantity 0}}</td>
+        <td class="right">{{formatAmount price ../bcdp}}</td>
+        <td class="right">{{formatAmount disc_amt ../bcdp}}</td>
+        <td class="right">{{formatAmount amount ../bcdp}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <div class="filler"></div>
+
+  {{!-- ══ BANK + TOTALS ══ --}}
+  <table class="bottom-table">
+    <colgroup><col style="width:54%"><col style="width:46%"></colgroup>
+    <tr>
+      <td>
+        <div class="bank-title">Bank Details</div>
+        <div class="bank-row"><span class="bk">Bank Name</span><span class="bs">:</span><span class="bv">{{bankdetails.name}}</span></div>
+        <div class="bank-row"><span class="bk">A/C Name</span><span class="bs">:</span><span class="bv">{{bankdetails.acc_name}}</span></div>
+        <div class="bank-row"><span class="bk">Account No</span><span class="bs">:</span><span class="bv">{{bankdetails.acc_no}}</span></div>
+        <div class="bank-row"><span class="bk">IBAN No</span><span class="bs">:</span><span class="bv">{{bankdetails.iban_no}}</span></div>
+        <div class="bank-row"><span class="bk">SWIFT No</span><span class="bs">:</span><span class="bv">{{bankdetails.swift_no}}</span></div>
+      </td>
+      <td>
+        <table class="sum-table">
+          <tr><td>Gross Total</td><td>{{formatAmount basicdetails.[0].subtotal bcdp}}</td></tr>
+          <tr><td>Discount</td><td>{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td></tr>
+          <tr><td>Grand Total</td><td>{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td></tr>
+          <tr><td>Paid</td><td>{{formatAmount (divide basicdetails.[0].received ccrate) bcdp}}</td></tr>
+          <tr><td>Balance</td><td>{{formatAmount (divide basicdetails.[0].balance ccrate) bcdp}}</td></tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <div class="words">Amount Chargeable in words : {{bcamountinwords}}</div>
+
+  <table class="sig-table">
+    <tr>
+      <td>Customer's signature</td>
+      <td>
+        For {{#if compprof.name}}{{compprof.name}}{{else}}{{branch.[0].name}}{{/if}}
+        {{#if Signature}}<img src="{{Signature}}" alt="Signature" onerror="this.style.display='none'"/>{{/if}}
+      </td>
+    </tr>
+  </table>
+
+</div>
+</body>
+</html>
