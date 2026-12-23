@@ -110,6 +110,10 @@
     border: 1px solid #1f3a6b;
   }
   .items-table tbody td { height: 38px; }
+  /* item + its description lines look like one bordered block */
+  .items-table tbody tr.has-desc td { border-bottom: none; height: auto; padding-bottom: 0; }
+  .items-table tbody tr.item-cont td { border-top: none; border-bottom: none; height: auto; padding: 0 6px; }
+  .items-table tbody tr.item-cont.last td { border-bottom: 1px solid #ccc; padding-bottom: 8px; }
   /* bottom line already comes from the outer row cell — avoid a doubled border */
   .items-table tbody tr:last-child td { border-bottom: none; }
   .items-table .center { text-align: center; }
@@ -243,10 +247,10 @@
     </tr>
     {{/if}}
 
-    <!-- Items -->
-    <tr>
-      <td colspan="2" style="padding:0; border-top:1px solid #000;">
-        <table class="items-table">
+  </table>
+
+  <!-- Items (standalone table so long rows can split across pages) -->
+        <table class="items-table" style="border-left:2px solid #000; border-right:2px solid #000; border-bottom:1px solid #000;">
           {{!-- PART NO column only when part_number has a value --}}
           <colgroup>
             <col style="width:5%">
@@ -268,13 +272,12 @@
           </thead>
           <tbody>
             {{#each itemdetails}}
-            <tr>
+            <tr class="{{#if description}}has-desc{{/if}}">
               <td class="center">{{addOne @index}}</td>
               {{#if (anyItemHas @root.itemdetails "part_number")}}<td class="center">{{part_number}}</td>{{/if}}
               <td class="left">
                 {{item_name}}
                 {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
-                {{#if description}}<div>{{nl2br description}}</div>{{/if}}
               </td>
               <td class="center">{{formatAmount quantity ../bcdp}}</td>
               <td class="center">{{unit}}</td>
@@ -283,12 +286,20 @@
               <td class="right"><span style="font-size:inherit;">{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount vat_amt ../bcdp}}</td>
               <td class="right"><span style="font-size:inherit;">{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount amount ../bcdp}}</td>
             </tr>
+            {{!-- description: one row per line so a long description can break across pages --}}
+            {{#each (splitLines description)}}
+            <tr class="item-cont{{#if @last}} last{{/if}}">
+              <td></td>
+              {{#if (anyItemHas @root.itemdetails "part_number")}}<td></td>{{/if}}
+              <td class="left">{{#if this}}{{{this}}}{{else}}&nbsp;{{/if}}</td>
+              <td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            {{/each}}
             {{/each}}
           </tbody>
         </table>
-      </td>
-    </tr>
 
+  <table class="doc-table" style="border-top:none;">
     <!-- Remark row -->
     <tr>
       <td colspan="2">
@@ -337,12 +348,12 @@
                 {{else}}
                 <tr>
                   <td class="t-lbl">Discount</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide (add basicdetails.[0].discount basicdetails.[0].discount) ccrate) bcdp}}</td>
+                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate) bcdp}}</td>
                 </tr>
                 {{/if}}
                 <tr>
                   <td class="t-lbl">After Discount</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{#if zatcadiscount.[0]}}{{formatAmount (divide (subtract basicdetails.[0].subtotal zatcadiscount.[0].dld) ccrate) bcdp}}{{else}}{{formatAmount (divide (subtract basicdetails.[0].subtotal (add basicdetails.[0].discount basicdetails.[0].discount)) ccrate) bcdp}}{{/if}}</td>
+                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{#if zatcadiscount.[0]}}{{formatAmount (divide (subtract basicdetails.[0].subtotal zatcadiscount.[0].dld) ccrate) bcdp}}{{else}}{{formatAmount (divide (subtract basicdetails.[0].subtotal (add basicdetails.[0].discount basicdetails.[0].dld)) ccrate) bcdp}}{{/if}}</td>
                 </tr>
                 {{#if_gt basicdetails.[0].vatamt 0}}
                 <tr>
