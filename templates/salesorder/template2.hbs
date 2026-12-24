@@ -53,9 +53,8 @@
     font-size: 11px;
     vertical-align: middle;
   }
-  .ti-row .ti-lbl { width: 56%; }
-  .ti-row .ti-sep { width: 4%; text-align: center; }
-  .ti-row .ti-val { width: 46%; }
+  
+  .ti-row .ti-sep {text-align: center; }
   .ti-lbl .en { display: inline; }
   .ti-lbl .ar { direction: rtl; display: inline; margin-left: 4px; }
 
@@ -74,7 +73,7 @@
     vertical-align: middle;
   }
   .items-table thead th {
-    background: #719fef;
+    background: #bababa;
     border:1px solid #eeeeee;
     text-align: center;
     font-weight: bold;
@@ -165,9 +164,9 @@
         <div class="ti-box">
           <table class="ti-row">
             <tr>
-              <td class="ti-lbl"><span class="en">Order No</span> / <span class="ar">رقم الطلب</span></td>
-              <td class="ti-sep">:</td>
-              <td class="ti-val">{{basicdetails.[0].inv_no}}</td>
+              <td class="ti-lbl" style="width: 48%;"><span class="en">Order No</span> / <span class="ar">رقم الطلب</span></td>
+              <td class="ti-sep" style="width: 2%;">:</td>
+              <td class="ti-val" style="width: 50%;">{{basicdetails.[0].inv_no}}</td>
             </tr>
             <tr>
               <td class="ti-lbl"><span class="en">Date</span> / <span class="ar">تاريخ</span></td>
