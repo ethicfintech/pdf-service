@@ -1,233 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Order Confirmation - {{basicdetails.[0].inv_no}}</title>
+  <meta charset="UTF-8"/>
+  <title>Sales Order - {{basicdetails.[0].inv_no}}</title>
+  <style>
+    {{!-- @page { size: A4; margin: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; } --}}
 
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      color: #000;
+      background: #fff;
+    }
 
-  body {
-    background: #ffffff;
-    font-family: Calibri, Carlito, ibmplexsansarabic, sans-serif;
-    font-size: 12px;
-    color: #000;
-    line-height: 1.55;
-    margin: 0 8mm;
-  }
+    .page {
+      margin: 0 auto;
+      padding: 20px 30px;
+    }
 
-  .page { width: 100%; margin: 0 auto; padding-top: 4px; }
+    /* ── Title ──────────────────────────────────── */
+    .title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
 
-  /* ── Title ─────────────────────────────────── */
-  .main-title {
-    text-align: center;
-    font-size: 20px;
-    font-weight: normal;
-    color: #5d96f9;
-    padding: 2px 0 8px;
-    border-bottom: 1px solid #e0e0e0;
-    margin-bottom: 14px;
-  }
+    .title-line {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin-bottom: 12px;
+    }
 
-  /* ── Header (left/right info) ──────────────── */
-  .header-wrap { display: flex; justify-content: space-between; margin-bottom: 12px; padding-left: 38px; }
-  .header-left  { flex: 0 0 50%; }
-  .header-right { flex: 0 0 48%; }
-  .field-row { display: flex; align-items: baseline; margin-bottom: 2px; font-size: 12.5px; line-height: 1.7; }
-  .field-lbl { min-width: 160px; flex-shrink: 0; text-transform: uppercase; font-weight: normal; }
-  .header-right .field-lbl { min-width: 100px; }
-  .field-colon { min-width: 15px; flex-shrink: 0; text-align: center; margin-right: 10px; }
+    /* ── Header info ───────────────────────────── */
+    .header-wrap {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
 
-  /* ── Items table ──────────────────────────── */
-  .items-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    border: 2px solid #000;
-    margin-top: 14px;
-  }
-  .items-table th,
-  .items-table td {
-    border: 1px solid #000;
-    padding: 6px 6px;
-    font-size: 12.5px;
-    vertical-align: middle;
-  }
-  .items-table thead th {
-    background: #719fef;
-    color: #000;
-    text-align: center;
-    font-weight: normal;
-    font-size: 15px;
-    line-height: 1.15;
-  }
-  .items-table .center { text-align: center; }
-  .items-table .right  { text-align: right; }
-  .items-table .left   { text-align: left; }
+    .header-left {
+      flex: 0 0 48%;
+    }
 
-  .totals-lbl {
-    text-align: right;
-    color: #1a73e8;
-    font-weight: normal;
-  }
-  .totals-val {
-    text-align: right;
-    color: #1a73e8;
-    font-weight: normal;
-  }
+    .header-right {
+      flex: 0 0 50%;
+    }
 
-  /* ── Budgetory line ────────────────────────── */
-  .budgetory-line {
-    color: #1a73e8;
-    margin: 14px 0 12px;
-    font-size: 11px;
-  }
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 2px;
+      font-size: 11px;
+      line-height: 1.7;
+    }
 
-  /* ── Bank Details ──────────────────────────── */
-  .bank-wrap { margin-top: 20px; }
-  .bank-title {
-    text-decoration: underline;
-    color: #1a73e8;
-    font-weight: normal;
-    margin-bottom: 10px;
-  }
-  .bank-table { border-collapse: collapse; }
-  .bank-table td {
-    padding: 3px 0;
-    font-size: 11px;
-    vertical-align: top;
-  }
-  .bank-table .bk-lbl { width: 130px; }
-  .bank-table .bk-sep { width: 14px; }
+    .field-lbl {
+      min-width: 100px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
 
-  /* ── Footer note ───────────────────────────── */
-  .footer-note {
-    margin-top: 24px;
-    font-size: 11px;
-    line-height: 1.55;
-    color: #1a73e8;
-  }
-</style>
+    .field-colon {
+      min-width: 10px;
+      text-align: center;
+    }
+
+    .field-val {
+      font-size: 11px;
+    }
+
+    /* ── Items table ───────────────────────────── */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .items-table th {
+      background: #719fef;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 6px 5px;
+      text-align: center;
+      border: 1px solid #000;
+    }
+
+    .items-table td {
+      padding: 3px 7px;
+      font-size: 11px;
+      border: 1px solid #000;
+      vertical-align: middle;
+    }
+
+    .items-table td.td-center { text-align: center; }
+    .items-table td.td-right { text-align: right; }
+    .items-table td.td-left { text-align: left; }
+
+    /* ── Summary rows ──────────────────────────── */
+    .summary-row {
+      border: 1px solid #000;
+    }
+
+    .summary-row td {
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    /* ── Amount in words ───────────────────────── */
+    .amount-words {
+      font-size: 11px;
+      color: #1a73e8;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* ── Bank details ──────────────────────────── */
+    .bank-title {
+      font-size: 10px;
+      font-weight: bold;
+      text-decoration: underline;
+      margin-bottom: 8px;
+    }
+
+    .bank-table {
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-bottom: 15px;
+    }
+
+    .bank-table td {
+      padding: 2px 0;
+    }
+
+    .bank-table .bk-lbl {
+      {{!-- font-weight: bold; --}}
+      min-width: 100px;
+    }
+
+    .bank-table .bk-colon {
+      min-width: 15px;
+      text-align: center;
+    }
+
+    /* ── Terms ──────────────────────────────────── */
+    .terms-text {
+      font-size: 11px;
+      color: #1a73e8;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+  </style>
 </head>
 <body>
-
 <div class="page">
 
-  <!-- Title -->
-  <div class="main-title">ORDER CONFIRMATION</div>
+  {{!-- ══ TITLE ══ --}}
+  <div class="title" style="color:#5D96F9;">ORDER CONFIRMATION</div>
+  <hr class="title-line"/>
 
-  <!-- Header: Order info (left) + Reference info (right) -->
+  {{!-- ══ HEADER ══ --}}
   <div class="header-wrap">
+
+    {{!-- LEFT — Order Confirmed To --}}
     <div class="header-left">
-      <div class="field-row"><span class="field-lbl">ORDER CONFIRMED TO</span><span class="field-colon">:</span><span class="field-val">{{billing_address.[0].name}}</span></div>
-      <div class="field-row"><span class="field-lbl">PERSON</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].contactname}}</span></div>
-      <div class="field-row"><span class="field-lbl">DESIGNATION</span><span class="field-colon">:</span><span class="field-val"></span></div>
-      <div class="field-row"><span class="field-lbl">EMAIL</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].contactemail}}</span></div>
-      <div class="field-row"><span class="field-lbl">CONTACT</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].contactno}}</span></div>
+      <div class="field-row">
+        <span class="field-lbl" style="font-weight:bold;">ORDER CONFIRMED TO</span>
+        <span class="field-colon"></span>
+        <span class="field-val"></span>
+      </div>
+      <div class="field-row">
+        <span class="field-val" style="font-weight:bold;">{{billing_address.[0].name}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">PERSON</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{basicdetails.[0].contact_name}}</span>
+      </div>
+      {{#if customer_details.[0].designation}}
+      <div class="field-row">
+        <span class="field-lbl">DESIGNATION</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{customer_details.[0].designation}}</span>
+      </div>
+      {{/if}}
+      <div class="field-row">
+        <span class="field-lbl">EMAIL</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{#if customer_details.[0].email}}{{customer_details.[0].email}}{{/if}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">CONTACT</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{#if customer_details.[0].contact_no1}}{{customer_details.[0].contact_no1}}{{/if}}</span>
+      </div>
     </div>
+
+    {{!-- RIGHT — Reference details --}}
     <div class="header-right">
-      <div class="field-row"><span class="field-lbl">OUR QUOTATION REFERENCE NO</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].inv_no}}</span></div>
-      <div class="field-row"><span class="field-lbl">CUSTOMER RFQ</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].rfq}}</span></div>
-      <div class="field-row"><span class="field-lbl">VESSEL NAME</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].vessel_name}}</span></div>
-      <div class="field-row"><span class="field-lbl">DATE</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].inv_date}}</span></div>
-      <div class="field-row"><span class="field-lbl">PERSON</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].salesman_name}}</span></div>
-      <div class="field-row"><span class="field-lbl">CONTACT</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].salesman_no}}</span></div>
-      <div class="field-row"><span class="field-lbl">EMAIL</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].salesman_email}}</span></div>
-      <div class="field-row"><span class="field-lbl">PORT</span><span class="field-colon">:</span><span class="field-val">{{basicdetails.[0].port_of_delivery}}</span></div>
+      <div class="field-row">
+        <span class="field-lbl">OUR QUOTATION REFERENCE NO</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{basicdetails.[0].inv_no}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">CUSTOMER RFQ</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{basicdetails.[0].reference_no}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">VESSEL NAME</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{#if basicdetails.[0].vessel_name}}{{basicdetails.[0].vessel_name}}{{/if}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">DATE</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{basicdetails.[0].inv_date}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">PERSON</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{basicdetails.[0].salesman_name}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">CONTACT</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{compprof.[0].contact_no1}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">EMAIL</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{compprof.email}}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-lbl">PORT</span>
+        <span class="field-colon">:</span>
+        <span class="field-val">{{#if basicdetails.[0].port_of_delivery}}{{basicdetails.[0].port_of_delivery}}{{else}}{{basicdetails.[0].port_of_loading}}{{/if}}</span>
+      </div>
     </div>
+
   </div>
 
-  <!-- Items Table -->
+  {{!-- ══ ITEMS TABLE ══ --}}
   <table class="items-table">
-    <colgroup>
-      <col style="width:7%">
-      <col style="width:{{#hasVat itemdetails}}40{{else}}47{{/hasVat}}%">
-      <col style="width:7%">
-      <col style="width:7%">
-      <col style="width:10%">
-      {{#hasVat itemdetails}}<col style="width:7%">{{/hasVat}}
-      <col style="width:12%">
-      <col style="width:10%">
-    </colgroup>
     <thead>
       <tr>
-        <th>S.No</th>
-        <th>DESCRIPTION</th>
-        <th>UNIT</th>
-        <th>QTY</th>
-        <th>UNIT PRICE</th>
-        {{#hasVat itemdetails}}<th>VAT</th>{{/hasVat}}
-        <th>DISCOUNT</th>
-        <th>TOTAL PRICE</th>
+        <th style="width:5%;">S.No</th>
+        {{#if_gt basicdetails.[0].vatamt 0}}
+        <th style="width:34%;">DESCRIPTION</th>
+        {{else}}
+        <th style="width:44%;">DESCRIPTION</th>
+        {{/if_gt}}
+        <th style="width:8%;">UNIT</th>
+        <th style="width:6%;">QTY</th>
+        <th style="width:12%;">UNIT PRICE</th>
+        {{#if_gt basicdetails.[0].vatamt 0}}
+        <th style="width:10%;">VAT</th>
+        {{/if_gt}}
+        <th style="width:10%;">DISCOUNT</th>
+        <th style="width:14%;">TOTAL PRICE</th>
       </tr>
     </thead>
     <tbody>
       {{#each itemdetails}}
       <tr>
-        <td class="center">{{addOne @index}}</td>
-        <td class="left">
-          {{item_name}}
-          {{#if name_lang2}}<div>{{name_lang2}}</div>{{/if}}
-          {{#if description}}<div>{{description}}</div>{{/if}}
+        <td class="td-center">{{addOne @index}}</td>
+        <td class="td-left">{{item_name}}
+            {{#if name_lang2}}<br><span style="font-size:10px;">{{name_lang2}}</span>{{/if}}
+            {{#if description}}<br><span style="font-size:10px; color:#555;">{{description}}</span>{{/if}}
         </td>
-        <td class="center">{{unit}}</td>
-        <td class="center">{{formatAmount quantity 0}}</td>
-        <td class="right">{{formatAmount price 3}}</td>
-        {{#hasVat ../itemdetails}}<td class="right">{{formatAmount vat_amt 3}}</td>{{/hasVat}}
-        <td class="right">{{#if disc_amt}}{{formatAmount disc_amt 3}}{{/if}}</td>
-        <td class="right">{{formatAmount amount 3}}</td>
+        <td class="td-center">{{unit}}</td>
+        <td class="td-center">{{formatAmount quantity ../bcdp}}</td>
+        <td class="td-right">{{formatAmount price ../bcdp}}</td>
+        {{!-- VAT COLUMN --}}
+        {{#if_gt ../basicdetails.[0].vatamt 0}}
+        <td class="td-right">{{formatAmount tax ../bcdp}}</td>
+        {{/if_gt}}
+        <td class="td-right">{{#if disc_amt}}{{formatAmount disc_amt ../bcdp}}{{/if}}</td>
+        <td class="td-right">{{formatAmount amount ../bcdp}}</td>
       </tr>
       {{/each}}
-      <tr>
-        <td colspan="{{#hasVat itemdetails}}7{{else}}6{{/hasVat}}" class="totals-lbl">DISCOUNT AMOUNT</td>
-        <td class="totals-val">{{formatAmount (divide basicdetails.[0].discount ccrate) 3}}</td>
+
+      {{!-- Discount Amount row --}}
+      {{!-- {{#if basicdetails.[0].discount}} --}}
+      <tr class="summary-row">
+        <td colspan="{{#if_gt basicdetails.[0].vatamt 0}}7{{else}}6{{/if_gt}}" style="text-align:right; border-left:none; border-bottom:none;color:#5D96F9;">DISCOUNT AMOUNT</td>
+        <td class="td-right" style="color:#5D96F9;">{{formatAmount basicdetails.[0].discount bcdp}}</td>
       </tr>
-      <tr>
-        <td colspan="{{#hasVat itemdetails}}7{{else}}6{{/hasVat}}" class="totals-lbl">TOTAL PRICE IN {{basicdetails.[0].isocode}}</td>
-        <td class="totals-val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) 3}}</td>
+      {{!-- {{/if}} --}}
+
+      {{!-- VAT row (only when VAT has a value) --}}
+      {{#if_gt basicdetails.[0].vatamt 0}}
+      <tr class="summary-row">
+        <td colspan="7" style="text-align:right; border-left:none; border-bottom:none;color:#5D96F9;">VAT AMOUNT</td>
+        <td class="td-right" style="color:#5D96F9;">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
+      </tr>
+      {{/if_gt}}
+
+      {{!-- Total Price row --}}
+      <tr class="summary-row">
+        <td colspan="{{#if_gt basicdetails.[0].vatamt 0}}7{{else}}6{{/if_gt}}" style="text-align:right; border-left:none;color:#5D96F9;">TOTAL PRICE IN {{basicdetails.[0].isocode}}</td>
+        <td class="td-right" style="color:#5D96F9;">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
       </tr>
     </tbody>
   </table>
 
-  <!-- Total Budgetory line -->
-  {{#if bcamountinwords}}
-  <div class="budgetory-line">TOTAL BUDGETORY QUOTATION: {{bcamountinwords}}</div>
-  {{/if}}
+  {{!-- ══ AMOUNT IN WORDS ══ --}}
+  <div class="amount-words">TOTAL BUDGETORY QUOTATION: {{bcamountinwords}}</div>
 
-  <!-- Bank Details -->
-  <div class="bank-wrap">
-    <div class="bank-title">Bank Details:</div>
-    <table class="bank-table">
-      <tr>
-        <td class="bk-lbl">A/C Name</td>
-        <td class="bk-sep">:</td>
-        <td>{{bankdetails.acc_name}}</td>
-      </tr>
-      <tr>
-        <td class="bk-lbl">A/C NO</td>
-        <td class="bk-sep">:</td>
-        <td>{{bankdetails.acc_no}}</td>
-      </tr>
-      <tr>
-        <td class="bk-lbl">IBAN</td>
-        <td class="bk-sep">:</td>
-        <td>{{bankdetails.iban_no}}</td>
-      </tr>
-      <tr>
-        <td class="bk-lbl">BIC/SWIFT</td>
-        <td class="bk-sep">:</td>
-        <td>{{bankdetails.swift_no}}</td>
-      </tr>
-    </table>
-  </div>
+  {{!-- ══ BANK DETAILS ══ --}}
+  {{!-- {{#if bankdetails}} --}}
+  <div class="bank-title" style="color:#5D96F9;">Bank Details:</div>
+  <table class="bank-table">
+    {{!-- {{#if bankdetails.acc_name}} --}}
+    <tr>
+      <td class="bk-lbl">A/C Name</td>
+      <td class="bk-colon">:</td>
+      <td>{{bankdetails.acc_name}}</td>
+    </tr>
+    {{!-- {{/if}}
+    {{#if bankdetails.acc_no}} --}}
+    <tr>
+      <td class="bk-lbl">A/C NO</td>
+      <td class="bk-colon">:</td>
+      <td>{{bankdetails.acc_no}}</td>
+    </tr>
+    {{!-- {{/if}}
+    {{#if bankdetails.iban_no}} --}}
+    <tr>
+      <td class="bk-lbl">IBAN</td>
+      <td class="bk-colon">:</td>
+      <td>{{bankdetails.iban_no}}</td>
+    </tr>
+    {{!-- {{/if}}
+    {{#if bankdetails.swift_no}} --}}
+    <tr>
+      <td class="bk-lbl">BIC/SWIFT</td>
+      <td class="bk-colon">:</td>
+      <td>{{bankdetails.swift_no}}</td>
+    </tr>
+    {{!-- {{/if}} --}}
+  </table>
+  {{!-- {{/if}} --}}
 
-  <!-- Footer note -->
-  <div class="footer-note">
-    Should you require any additional information, please do not hesitate to contact our Operational Unit. We require a Purchase Order to start the following project, and mobilization time of 24 hours needs to be provided.
-  </div>
-
+  {{!-- ══ TERMS ══ --}}
+  <div class="terms-text">Should you require any additional information, please do not hesitate to contact our Operational Unit. We require a Purchase Order to start the following project, and mobilization time of 24 hours needs to be provided.</div>
 </div>
-
 </body>
 </html>

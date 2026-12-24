@@ -55,7 +55,7 @@
 .order-info-table td,
 .order-info-table-full td {
     border:1px solid #bfbfbf;
-    padding:4px 8px;
+    padding:4px 4px;
     font-size:10px;
 }
 
@@ -193,10 +193,10 @@
           <td class="oi-val">{{basicdetails.[0].inv_date}}</td>
         </tr>
 
-        {{#if basicdetails.[0].rfq}}
+        {{#if basicdetails.[0].reference_no}}
         <tr>
           <td class="oi-lbl">RFQ<br><span class="ar-lbl">طلب عرض الأسعار</span></td>
-          <td class="oi-val">{{basicdetails.[0].rfq}}</td>
+          <td class="oi-val">{{basicdetails.[0].reference_no}}</td>
         </tr>
         {{/if}}
 
@@ -243,13 +243,13 @@
     <td class="oi-val">{{basicdetails.[0].inv_date}}</td>
   </tr>
 
-  {{#if basicdetails.[0].rfq}}
+  {{#if basicdetails.[0].reference_no}}
   <tr>
     <td class="oi-lbl">
       RFQ<br>
       <span class="ar-lbl">طلب عرض الأسعار</span>
     </td>
-    <td class="oi-val">{{basicdetails.[0].rfq}}</td>
+    <td class="oi-val">{{basicdetails.[0].reference_no}}</td>
   </tr>
   {{/if}}
 
@@ -315,7 +315,7 @@
     </tr>
     <tr>
       <td class="sb-lbl">Country</td>
-      <td class="sb-val">{{basicdetails.[0].base_country_name}}</td>
+      <td class="sb-val"></td>
       <td class="sb-ar">الدولة</td>
       <td class="sb-spacer"></td>
       <td class="sb-lbl">Country</td>
@@ -392,10 +392,10 @@
         </th>
         <th>
           <span class="head-en">
-            {{#if (eq basicdetails.[0].base_country_isocode "AED")}}
+            {{#if (eq basicdetails.[0].isocode "AED")}}
             Vat Amt
             {{else}}
-            {{#if (eq basicdetails.[0].base_country_isocode "SAR")}}
+            {{#if (eq basicdetails.[0].isocode "SAR")}}
               Vat Amt
             {{else}}
               Tax Amt
@@ -419,16 +419,16 @@
         </td>
         <td class="center">{{formatAmount quantity ../bcdp}}</td>
         <td class="center">{{unit}}</td>
-        <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].base_country_isocode}}</span>{{formatAmount price ../bcdp}}</td>
+        <td class="right"><span style="font-size:inherit;">{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount price ../bcdp}}</td>
         {{#if ../has_discount}}
-          <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].base_country_isocode}}</span>{{formatAmount disc_amt ../bcdp}}</td>
+          <td class="right"><span style="font-size:inherit;">{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount disc_amt ../bcdp}}</td>
         {{/if}}
-        <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].base_country_isocode}}</span>{{formatAmount taxable ../bcdp}}</td>
+        <td class="right"><span style="font-size:inherit;">{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount taxable ../bcdp}}</td>
         <td class="vat-cell">
-          <div><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].base_country_isocode}}</span>{{formatAmount tax ../bcdp}}</div>
+          <div><span style="font-size:inherit;">{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount tax ../bcdp}}</div>
           <div class="vat-perc">{{vat_perc}}%</div>
         </td>
-        <td class="right"><span style="font-size:14px;">{{currencySymbol ../basicdetails.[0].base_country_isocode}}</span>{{formatAmount amount ../bcdp}}</td>
+        <td class="right"><span style="font-size:inherit;">{{currencySymbol ../basicdetails.[0].isocode}}</span> {{formatAmount amount ../bcdp}}</td>
       </tr>
       {{/each}}
     </tbody>
@@ -445,47 +445,47 @@
           <tr>
             <td class="t-en">Subtotal</td>
             <td class="t-ar">المجموع الفرعي</td>
-            <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+            <td class="t-val"><span style="font-size:13px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount basicdetails.[0].subtotal bcdp}}</td>
           </tr>
           {{#if (gt basicdetails.[0].discount 0)}}
             <tr>
             <td class="t-en">Total Discount</td>
             <td class="t-ar">مجموع الخصومات</td>
-            <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
+            <td class="t-val"><span style="font-size:13px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</td>
           </tr>
           {{/if}}
           <tr>
             <td class="t-en">Total Taxable Amount</td>
             <td class="t-ar">إجمالي المبلغ الخاضع للضريبة</td>
-            <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+            <td class="t-val"><span style="font-size:13px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide (subtract basicdetails.[0].subtotal basicdetails.[0].discount) ccrate) bcdp}}</td>
           </tr>
           <tr>
             <td class="t-en">
-              {{#if (eq basicdetails.[0].base_country_isocode "AED")}}Total VAT
-              {{else}}{{#if (eq basicdetails.[0].base_country_isocode "SAR")}}Total VAT
+              {{#if (eq basicdetails.[0].isocode "AED")}}Total VAT
+              {{else}}{{#if (eq basicdetails.[0].isocode "SAR")}}Total VAT
               {{else}}Total TAX{{/if}}{{/if}}
             </td>
             <td class="t-ar">  
-              {{#if (eq basicdetails.[0].base_country_isocode "AED")}}ضريبة القيمة المضافة
-              {{else}}{{#if (eq basicdetails.[0].base_country_isocode "SAR")}}ضريبة القيمة المضافة
+              {{#if (eq basicdetails.[0].isocode "AED")}}ضريبة القيمة المضافة
+              {{else}}{{#if (eq basicdetails.[0].isocode "SAR")}}ضريبة القيمة المضافة
               {{else}}قيمة الضريبة{{/if}}{{/if}}
             </td>
-            <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
+            <td class="t-val"><span style="font-size:13px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
           </tr>
           <tr>
             <td class="t-en">Total Amount</td>
             <td class="t-ar">إجمالي المبلغ</td>
-            <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+            <td class="t-val"><span style="font-size:13px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
           </tr>
           <tr>
             <td class="t-en">Paid</td>
             <td class="t-ar">مدفوع</td>
-            <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].received ccrate) bcdp}}</td>
+            <td class="t-val"><span style="font-size:13px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].received ccrate) bcdp}}</td>
           </tr>
           <tr>
             <td class="t-en">Balance</td>
             <td class="t-ar">الرصيد</td>
-            <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].base_country_isocode}}</span>{{formatAmount (divide basicdetails.[0].balance ccrate) bcdp}}</td>
+            <td class="t-val"><span style="font-size:13px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].balance ccrate) bcdp}}</td>
           </tr>
         </table>
       </td>
