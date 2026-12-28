@@ -14,7 +14,7 @@
     }
 
     body {
-      font-family: "IBM Plex Sans Arabic", Arial, sans-serif;
+      font-family: ibmplexsansarabic;
       font-size: 9.5px;
       line-height: 1.4;
       color: #000;
@@ -70,9 +70,8 @@
     }
 
     .party-body {
-      padding: 5px 8px;
+      padding: 4px 4px;
       line-height: 1.6;
-      min-height: 64px;
     }
     .party-body .ar {
       direction: rtl;
@@ -82,7 +81,7 @@
       border-collapse: collapse;
     }
     .inforight td {
-      padding: 4px 6px;
+      padding: 4px 4px;
       font-size: 9px;
       vertical-align: middle;
     }
@@ -91,7 +90,7 @@
     }
     .inforight td.ilbl {
       font-weight: 700;
-      width: 60%;
+      width: 62%;
     }
     .inforight td.ilbl .ar {
       direction: rtl;
@@ -163,7 +162,7 @@
       width: 50%;
     }
     .bottom-wrap .tt-lbl {
-      width: 32%;
+      width: 40%;
       text-align: right;
       direction: rtl;
       font-weight: 700;
@@ -175,7 +174,7 @@
       text-align: right;
     }
     .bottom-wrap .tt-val {
-      width: 18%;
+      width: 15.5%;
       text-align: right;
       font-weight: 700;
       vertical-align: middle;
@@ -240,23 +239,27 @@
   <!-- TOP 3-COLUMN : CUSTOMER | DELIVERY | INFO -->
   <table class="top3">
     <tr>
-      <td style="width:30%">
+      <td style="width:32%">
         <div class="party-head"><span>CUSTOMER / </span><span class="ar">العميل</span></div>
         <div class="party-body">
           {{billing_address.[0].name}}<br/>
-          <span class="ar">{{billing_address_lang2.[0].name}}</span><br/>
-          {{billing_address.[0].address_line1}} , {{billing_address.[0].address_line2}} , {{billing_address.[0].address_line3}} , {{billing_address.[0].address_line4}} , {{billing_address.[0].address_line5}} , {{billing_address.[0].address_code}} , VAT: {{billing_address.[0].vat}}
+            {{#if billing_address_lang2.[0].name}}
+              <span class="ar">{{billing_address_lang2.[0].name}}</span><br/>
+            {{/if}}
+          {{joinAddress billing_address.[0] ", "}}{{#if billing_address.[0].vat}}, VAT: {{billing_address.[0].vat}}{{/if}}
         </div>
       </td>
-      <td style="width:30%">
+      <td style="width:32%">
         <div class="party-head"><span>DELIVERY ADDRESS / </span><span class="ar">عنوان التسليم</span></div>
         <div class="party-body">
           {{shipping_address.[0].name}}<br/>
+          {{#if shipping_address_lang2.[0].name}}
           <span class="ar">{{shipping_address_lang2.[0].name}}</span><br/>
-          {{shipping_address.[0].address_line1}} , {{shipping_address.[0].address_line2}} , {{shipping_address.[0].address_line3}} , {{shipping_address.[0].address_line4}} , {{shipping_address.[0].address_line5}} , {{shipping_address.[0].address_code}} , VAT: {{shipping_address.[0].vat}}
+          {{/if}}
+          {{joinAddress shipping_address.[0] ", "}}{{#if shipping_address.[0].vat}}, VAT: {{shipping_address.[0].vat}}{{/if}}
         </div>
       </td>
-      <td style="width:40%">
+      <td style="width:36%">
         <table class="inforight">
           <tr>
             <td class="ilbl">INVOICE NO / <span class="ar">رقم الفاتورة</span></td>
@@ -288,11 +291,11 @@
     <thead>
       <tr>
         <th style="width:12%"><span class="ar">السعر الصافي</span><span class="en">NET PRICE</span></th>
-        <th style="width:12%"><span class="ar">الحسم</span><span class="en">DISCOUNT</span></th>
+        <th style="width:11%"><span class="ar">الحسم</span><span class="en">DISCOUNT</span></th>
         <th style="width:12%"><span class="ar">سعر الوحدة</span><span class="en">UNIT PRICE</span></th>
         <th style="width:12%"><span class="ar">الكمية</span><span class="en">QUANTITY</span></th>
         <th style="width:38%"><span class="ar">الوصف</span><span class="en">DESCRIPTION</span></th>
-        <th style="width:14%"><span class="ar">رمز الصنف</span><span class="en">ITEM CODE</span></th>
+        <th style="width:15%"><span class="ar">رمز الصنف</span><span class="en">ITEM CODE</span></th>
       </tr>
     </thead>
     <tbody>
@@ -314,7 +317,7 @@
     <tr>
       <td class="pay-cell" style="border-bottom:none;"><b>Payment Terms</b></td>
       <td class="tt-lbl"><span class="ar">الإجمالي قبل ضريبة</span><span class="en">TOTAL AMOUNT BEFORE VAT</span></td>
-      <td class="tt-val"><b>{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</b></td>
+      <td class="tt-val"><b>{{formatAmount basicdetails.[0].subtotal bcdp}}</b></td>
     </tr>
     <tr>
       <td class="pay-cell" style="border-top: none;">{{basicdetails.[0].payment_terms}}</td>
@@ -322,7 +325,7 @@
       <td class="tt-val"><b>{{formatAmount (divide basicdetails.[0].discount ccrate) bcdp}}</b></td>
     </tr>
     <tr>
-      <td class="pay-cell" style="border-bottom:none;text-align:center;">{{basicdetails.[0].base_country_isocode}}({{bcamountinwords}})</td>
+      <td class="pay-cell" style="border-bottom:none;text-align:center;">{{basicdetails.[0].currency_isocode}}({{bcamountinwords}})</td>
       <td class="tt-lbl"><span class="ar">مبلغ الضريبة</span><span class="en">{{datasettingstextvalue.d828}}</span></td>
       <td class="tt-val"><b>{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</b></td>
     </tr>
@@ -336,7 +339,7 @@
   <!-- FOOTER : BANK | NOTE -->
   <table class="footer">
     <tr>
-      <td style="width:42%">
+      <td style="width:50%">
         <div class="bank-head"><u>Bank Details:-</u></div>
         <table class="bank-lines">
           <tr><td class="bl">Name</td><td class="bc">:</td><td>{{bankdetails.name}}</td></tr>
@@ -347,7 +350,7 @@
           <tr><td class="">ZATCA Clearance Status</td><td class=""></td><td></td></tr>
         </table>
       </td>
-      <td class="note-cell" style="width:58%">
+      <td class="note-cell" style="width:50%">
         <div class="note-ar">تنويه: هذا السند لا يحتاج إلى توقيع</div>
         Please note that this is a system generated receipt and does not require a signature Any cash payment must obtain official receipt voucher
       </td>
