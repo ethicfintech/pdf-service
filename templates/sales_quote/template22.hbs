@@ -42,16 +42,15 @@
   }
   .info-table td {
     border: 1px solid #bfbfbf;
-    padding: 8px 10px;
+    padding: 8px 8px;
     vertical-align: middle;
     font-size: 11px;
   }
   .info-table .lbl {
     background: #ececec;
     font-weight: bold;
-    width: 14%;
   }
-  .info-table .val { width: 36%; }
+  {{!-- .info-table .val { width: 36%; } --}}
 
   /* ── Items table ───────────────────────────── */
   .items-table {
@@ -59,7 +58,7 @@
     border-collapse: collapse;
     table-layout: fixed;
     border: 1px solid #000;
-    margin-top: 18px;
+    margin-top: 10px;
   }
   .items-table th,
   .items-table td {
@@ -143,6 +142,12 @@
 
   <!-- Header Info Table -->
   <table class="info-table">
+     <colgroup>
+      <col style="width:14%">
+      <col style="width:47%">
+      <col style="width:14%">
+      <col style="width:25%">
+    </colgroup>
     <tr>
       <td class="lbl">COMPANY</td>
       <td class="val"><b>{{billing_address.[0].name}}</b></td>
@@ -168,13 +173,13 @@
   <!-- Items Table -->
   <table class="items-table">
     <colgroup>
+      <col style="width:4%">
+      <col style="width:47%">
       <col style="width:6%">
-      <col style="width:36%">
-      <col style="width:9%">
       <col style="width:8%">
+      <col style="width:11%">
+      <col style="width:11%">
       <col style="width:13%">
-      <col style="width:13%">
-      <col style="width:15%">
     </colgroup>
     <thead>
       <tr>
