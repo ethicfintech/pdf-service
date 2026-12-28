@@ -254,8 +254,8 @@
           {{!-- PART NO column only when part_number has a value --}}
           <colgroup>
             <col style="width:5%">
-            {{#if (anyItemHas itemdetails "part_number")}}<col style="width:12%"><col style="width:19%">{{else}}<col style="width:31%">{{/if}}
-            <col style="width:10%"><col style="width:10%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%">
+            {{#if (anyItemHas itemdetails "part_number")}}<col style="width:12%"><col style="width:17%">{{else}}<col style="width:29%">{{/if}}
+            <col style="width:10%"><col style="width:8%"><col style="width:11%"><col style="width:13%"><col style="width:11%"><col style="width:13%">
           </colgroup>
           <thead>
             <tr>
@@ -336,34 +336,34 @@
                 <colgroup><col style="width:65%"><col style="width:35%"></colgroup>
                 <tr>
                   <td class="t-lbl">{{#if (eq basicdetails.[0].isocode "SAR")}}Subtotal{{else}}Total Taxable Amount{{/if}}</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount basicdetails.[0].subtotal bcdp}}</td>
+                  <td class="t-val"><span style="font-size:inherit;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount basicdetails.[0].subtotal bcdp}}</td>
                 </tr>
                 {{#if zatcadiscount.[0]}}
                 {{#each zatcadiscount}}
                 <tr>
                   <td class="t-lbl">{{#if reason_name}}{{reason_name}}{{/if}}</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount dld @root.bcdp}}</td>
+                  <td class="t-val"><span style="font-size:inherit;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount dld @root.bcdp}}</td>
                 </tr>
                 {{/each}}
                 {{else}}
                 <tr>
                   <td class="t-lbl">Discount</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate) bcdp}}</td>
+                  <td class="t-val"><span style="font-size:inherit;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate) bcdp}}</td>
                 </tr>
                 {{/if}}
                 <tr>
                   <td class="t-lbl">After Discount</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{#if zatcadiscount.[0]}}{{formatAmount (subtract basicdetails.[0].subtotal zatcadiscount.[0].dld) bcdp}}{{else}}{{formatAmount (subtract basicdetails.[0].subtotal (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate)) bcdp}}{{/if}}</td>
+                  <td class="t-val"><span style="font-size:inherit;">{{currencySymbol basicdetails.[0].isocode}}</span> {{#if zatcadiscount.[0]}}{{formatAmount (subtract basicdetails.[0].subtotal zatcadiscount.[0].dld) bcdp}}{{else}}{{formatAmount (subtract basicdetails.[0].subtotal (divide (add basicdetails.[0].discount basicdetails.[0].dld) ccrate)) bcdp}}{{/if}}</td>
                 </tr>
                 {{#if_gt basicdetails.[0].vatamt 0}}
                 <tr>
                   <td class="t-lbl">{{#if (eq basicdetails.[0].isocode "SAR")}}VAT 15%{{else if (eq basicdetails.[0].isocode "AED")}}VAT 5%{{else if (eq basicdetails.[0].isocode "OMR")}}VAT 5%{{else if (eq basicdetails.[0].isocode "BHD")}}VAT 10%{{else}}TAX{{/if}}</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
+                  <td class="t-val"><span style="font-size:inherit;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
                 </tr>
                 {{/if_gt}}
                 <tr>
                   <td class="t-lbl">Total Amount</td>
-                  <td class="t-val"><span style="font-size:14px;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
+                  <td class="t-val"><span style="font-size:inherit;">{{currencySymbol basicdetails.[0].isocode}}</span> {{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
                 </tr>
               </table>
               <div class="signoff-cell">
