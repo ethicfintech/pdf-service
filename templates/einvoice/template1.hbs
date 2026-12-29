@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{title}} {{number}}</title>
+<style>
+  {{font_css}}
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Plex Arabic", Arial, sans-serif; font-size: 8.6pt; line-height: 1.45; color: #1f2937;
+    padding: 0 15mm; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .ar { direction: rtl; unicode-bidi: isolate; }
+  .muted { color: #6b7280; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; }
+
+  /* Top: who sends it, and what it is */
+  .top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 5mm; border-bottom: 2px solid {{brand}}; }
+  .top .logo { max-height: 20mm; max-width: 62mm; display: block; }
+  .top .who { font-size: 13pt; font-weight: 700; color: #111827; max-width: 95mm; }
+  .top .what { text-align: right; }
+  .top .what .en { font-size: 17pt; font-weight: 700; color: {{brand}}; line-height: 1.15; }
+  .top .what .ar { font-size: 12pt; font-weight: 700; color: #374151; }
+  .top .what .no { margin-top: 1.5mm; font-size: 10pt; color: #111827; }
+
+  /* Seller, buyer, facts */
+  .parties { display: flex; gap: 6mm; margin-top: 6mm; }
+  .parties > div { flex: 1 1 0; min-width: 0; }
+  .parties .facts { flex: 0 0 58mm; }
+  .head { display: flex; justify-content: space-between; font-size: 7pt; letter-spacing: .04em; color: #6b7280; text-transform: uppercase; border-bottom: 1px solid #e5e7eb; padding-bottom: 1mm; margin-bottom: 1.5mm; }
+  .head .ar { letter-spacing: 0; font-size: 7.5pt; }
+  .name { font-size: 10pt; font-weight: 700; color: #111827; overflow-wrap: anywhere; }
+  .party div { overflow-wrap: anywhere; }
+  .facts td { padding: .7mm 0; vertical-align: top; }
+  .facts td:first-child { color: #6b7280; padding-right: 2mm; }
+  .facts td:last-child { text-align: right; font-weight: 600; color: #111827; overflow-wrap: anywhere; }
+
+  /* Lines */
+  .lines { margin-top: 7mm; }
+  .lines thead th { background: {{brand}}; color: #fff; font-size: 7.3pt; font-weight: 600; padding: 2mm 2mm; text-align: left; vertical-align: bottom; }
+  .lines thead th .ar { display: block; font-weight: 400; font-size: 7.3pt; opacity: .9; }
+  .lines thead th.num { text-align: right; }
+  .lines tbody td { padding: 2mm 2mm; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  .lines tbody tr { break-inside: avoid; }
+  .lines .small { font-size: 7pt; color: #6b7280; }
+  .lines .desc { overflow-wrap: anywhere; }
+
+  /* VAT summary and totals */
+  .sums { display: flex; gap: 8mm; margin-top: 6mm; break-inside: avoid; }
+  .sums .vat { flex: 1 1 0; font-size: 7.8pt; }
+  .sums .vat th { text-align: left; font-weight: 400; color: #6b7280; padding: 1mm 0; border-bottom: 1px solid #e5e7eb; }
+  .sums .vat th.num { text-align: right; }
+  .sums .vat td { padding: 1.2mm 0; vertical-align: top; }
+  .sums .totals { flex: 0 0 78mm; }
+  .sums .totals td { padding: 1.1mm 0; }
+  .sums .totals td:first-child { color: #4b5563; }
+  .sums .totals .ar { color: #9ca3af; font-size: 7.5pt; margin-left: 1.5mm; }
+  .sums .totals tr.due td { border-top: 2px solid {{brand}}; padding-top: 2mm; font-size: 11pt; font-weight: 700; color: #111827; }
+  .sums .totals tr.due .ar { font-size: 8.5pt; font-weight: 400; }
+
+  /* Everything below */
+  .block { margin-top: 5mm; break-inside: avoid; }
+  .block .head { margin-bottom: 1mm; }
+  .block p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .copy { margin-top: 7mm; font-size: 7pt; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    {{#if logo}}<img class="logo" src="{{logo}}" alt="">{{else}}<div class="who">{{seller.name}}</div>{{/if}}
+  </div>
+  <div class="what">
+    <div class="en">{{title}}</div>
+    {{#if title_ar}}<div class="ar">{{title_ar}}</div>{{/if}}
+    <div class="no">{{number}}</div>
+  </div>
+</div>
+
+<div class="parties">
+  <div class="party">
+    <div class="head"><span>{{L.seller.en}}</span><span class="ar">{{L.seller.ar}}</span></div>
+    <div class="name">{{seller.name}}</div>
+    {{#each seller.address}}<div>{{this}}</div>{{/each}}
+    {{#if seller.trn}}<div>{{L.trn.en}}: <b>{{seller.trn}}</b></div>{{/if}}
+    {{#if seller.license}}<div>{{L.license.en}}: {{seller.license}}</div>{{/if}}
+    {{#if seller.peppol_id}}<div>{{L.peppol.en}}: {{seller.peppol_id}}</div>{{/if}}
+    {{#if seller.contact}}<div class="muted">{{seller.contact}}</div>{{/if}}
+  </div>
+  <div class="party">
+    <div class="head"><span>{{L.buyer.en}}</span><span class="ar">{{L.buyer.ar}}</span></div>
+    <div class="name">{{buyer.name}}</div>
+    {{#each buyer.address}}<div>{{this}}</div>{{/each}}
+    {{#if buyer.trn}}<div>{{L.trn.en}}: <b>{{buyer.trn}}</b></div>{{/if}}
+    {{#if buyer.license}}<div>{{L.license.en}}: {{buyer.license}}</div>{{/if}}
+    {{#if buyer.peppol_id}}<div>{{L.peppol.en}}: {{buyer.peppol_id}}</div>{{/if}}
+    {{#if buyer.contact}}<div class="muted">{{buyer.contact}}</div>{{/if}}
+  </div>
+  <div class="facts">
+    <table>
+      {{#each facts}}
+      <tr><td>{{label.en}}<span class="ar muted" style="font-size:7pt;margin-left:1.5mm;">{{label.ar}}</span></td><td>{{value}}</td></tr>
+      {{/each}}
+    </table>
+  </div>
+</div>
+
+<table class="lines">
+  <thead>
+    <tr>
+      <th style="width:6%">#</th>
+      <th style="width:32%">{{L.description.en}}<span class="ar">{{L.description.ar}}</span></th>
+      <th class="num" style="width:11%">{{L.quantity.en}}<span class="ar">{{L.quantity.ar}}</span></th>
+      <th class="num" style="width:13%">{{L.price.en}} {{currency}}<span class="ar">{{L.price.ar}}</span></th>
+      <th class="num" style="width:13%">{{L.net.en}} {{currency}}<span class="ar">{{L.net.ar}}</span></th>
+      <th class="num" style="width:11%">{{L.vat.en}} {{line_currency}}<span class="ar">{{L.vat.ar}}</span></th>
+      <th class="num" style="width:14%">{{L.total.en}} {{line_currency}}<span class="ar">{{L.total.ar}}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each lines}}
+    <tr>
+      <td class="muted">{{id}}</td>
+      <td class="desc">{{name}}{{#if description}}<div class="small" style="white-space:pre-line">{{description}}</div>{{/if}}</td>
+      <td class="num">{{quantity}}{{#if unit}}<div class="small">{{unit}}</div>{{/if}}</td>
+      <td class="num">{{price}}{{#if per}}<div class="small">per {{per}}</div>{{/if}}</td>
+      <td class="num">{{net}}</td>
+      <td class="num">{{vat_amount}}{{#if vat_note}}<div class="small" style="white-space:normal">{{vat_note}}</div>{{/if}}</td>
+      <td class="num">{{total}}</td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<div class="sums">
+  <div class="vat">
+    <table>
+      <tr>
+        <th>{{L.vatSummary.en}} <span class="ar">{{L.vatSummary.ar}}</span></th>
+        <th class="num">{{L.taxable.en}}</th>
+        <th class="num">{{L.vat.en}}</th>
+      </tr>
+      {{#each vat}}
+      <tr>
+        <td>{{label}}{{#if reason}}<div class="muted">{{reason}}</div>{{/if}}</td>
+        <td class="num">{{taxable}}</td>
+        <td class="num">{{amount}}</td>
+      </tr>
+      {{/each}}
+    </table>
+  </div>
+  <div class="totals">
+    <table>
+      {{#each totals}}
+      <tr><td>{{label.en}}{{#if label.ar}}<span class="ar">{{label.ar}}</span>{{/if}}</td><td class="num">{{value}}</td></tr>
+      {{/each}}
+      <tr class="due"><td>{{payable_label.en}}<span class="ar">{{payable_label.ar}}</span></td><td class="num">{{currency}} {{payable}}</td></tr>
+    </table>
+  </div>
+</div>
+
+{{#if exchange_rate}}
+<div class="block"><p>Exchange rate: 1 {{currency}} = {{exchange_rate}} AED</p></div>
+{{/if}}
+{{#if reverse_charge}}
+<div class="block"><p>Reverse charge: the buyer accounts for the VAT on the lines marked "Reverse charge".</p></div>
+{{/if}}
+{{#if reason}}
+<div class="block"><div class="head"><span>{{L.reason.en}}</span><span class="ar">{{L.reason.ar}}</span></div><p>{{reason}}</p></div>
+{{/if}}
+{{#each payment}}
+<div class="block">
+  <div class="head"><span>{{../L.payment.en}}</span><span class="ar">{{../L.payment.ar}}</span></div>
+  {{#if account}}<div>Account / IBAN: <b>{{account}}</b></div>{{/if}}
+  {{#if name}}<div>Account name: {{name}}</div>{{/if}}
+  {{#if bank}}<div>Bank: {{bank}}</div>{{/if}}
+  {{#if reference}}<div>Payment reference: {{reference}}</div>{{/if}}
+</div>
+{{/each}}
+{{#if terms}}
+<div class="block"><div class="head"><span>{{L.terms.en}}</span><span class="ar">{{L.terms.ar}}</span></div>{{#each terms}}<p>{{this}}</p>{{/each}}</div>
+{{/if}}
+{{#if notes}}
+<div class="block"><div class="head"><span>{{L.notes.en}}</span><span class="ar">{{L.notes.ar}}</span></div>{{#each notes}}<p>{{this}}</p>{{/each}}</div>
+{{/if}}
+
+<div class="copy">This PDF is a readable copy of the electronic invoice (XML).{{#if uuid}} Document ID: {{uuid}}{{/if}}</div>
+
+</body>
+</html>

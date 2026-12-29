@@ -7,6 +7,7 @@ const Handlebars = require('handlebars');
 const pdfController = require('./controllers/pdfController');
 const reportController = require('./controllers/reportController');
 const timesheetController = require('./controllers/timesheetController');
+const einvoiceController = require('./controllers/einvoiceController');
 
 const app = express();
 
@@ -75,6 +76,10 @@ app.post('/api/report/generate-pdf', (req, res) => reportController.generateRepo
 // ── Timesheet routes ───────────────────────────────────────
 app.get('/api/timesheet/test', (req, res) => timesheetController.test(req, res));
 app.post('/api/timesheet/generate-pdf', (req, res) => timesheetController.generateTimesheetPdf(req, res));
+// ── E-invoice routes (Ethicfin e-invoicing portal) ────────
+app.get('/api/einvoice/test', (req, res) => einvoiceController.test(req, res));
+app.post('/api/einvoice/generate-pdf', (req, res) => einvoiceController.generatePdf(req, res));
+
 // ============================================
 // ERROR HANDLING
 // ============================================
@@ -93,6 +98,8 @@ app.use((req, res) => {
       'POST /api/report/generate-pdf',
       'GET /api/timesheet/test',
       'POST /api/timesheet/generate-pdf',
+      'GET /api/einvoice/test',
+      'POST /api/einvoice/generate-pdf',
     ]
   });
 });
