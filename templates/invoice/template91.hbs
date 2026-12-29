@@ -33,7 +33,7 @@
       /* ── TITLE ────────────────────────────────────── */
       .doc-title {
         text-align: center;
-        font-size: 10px;
+        font-size: 18px;
         font-weight: 800;
         margin-bottom: 6px;
       }
@@ -43,6 +43,11 @@
         vertical-align: top;
         border: none;
         padding: 0 3px;
+        height: 1px; /* lets customer + info tables stretch equally */
+      }
+      .top-wrap > tbody > tr > td > table.cust,
+      .top-wrap > tbody > tr > td > table.info {
+        height: 100%;
       }
       .cust {
         border: 1px solid #000;
@@ -75,8 +80,8 @@
         vertical-align: middle;
       }
       .qr-cell img {
-        width: 95px;
-        height: 95px;
+        width: 115px !important;
+        height: 115px !important;
         object-fit: contain;
       }
 
@@ -92,6 +97,7 @@
         text-align: center;
         vertical-align: middle;
         line-height: 1.2;
+        overflow-wrap: anywhere;
       }
       .ship thead th {
         background: #ececec;
@@ -134,6 +140,10 @@
         vertical-align: top;
         border: none;
         padding: 0;
+        height: 1px; /* lets the inner tables stretch to the taller one */
+      }
+      .bt-wrap > tbody > tr > td > table {
+        height: 100%;
       }
       .bank th,
       .bank td {
@@ -159,7 +169,7 @@
       }
       .totals td.lbl {
         font-weight: 600;
-        width: 30%;
+        width: 35%;
       }
       .totals td.arl {
         text-align: right;
@@ -168,7 +178,7 @@
       }
       .totals td.val {
         text-align: right;
-        width: 25%;
+        width: 20%;
       }
       .totals .due td {
         font-weight: 700;
@@ -191,6 +201,7 @@
       .terms .thead .ar {
         direction: rtl;
       }
+      
       .sign-table td {
         font-size: 9px;
         border: 1px solid #000;
@@ -221,7 +232,7 @@
   <body>
 
     <!-- TITLE -->
-    <div class="doc-title"><span class="ar">فاتورة ضريبية</span> / TAX INVOICE</div>
+    <div class="doc-title">TAX INVOICE / <span class="ar">فاتورة ضريبية</span></div>
 
     <!-- TOP : CUSTOMER | INFO | QR -->
     <table class="top-wrap">
@@ -242,12 +253,12 @@
           <table class="info">
             <tr><td class="lbl">Invoice No</td><td>: {{basicdetails.[0].inv_no}}</td></tr>
             <tr><td class="lbl">Invoice Date</td><td>: {{basicdetails.[0].inv_date}}</td></tr>
-            <tr><td class="lbl">Invoice Due Date</td><td>: {{basicdetails.[0].due_date}}</td></tr>
+            {{#ifFlag datasettings "d61"}}<tr><td class="lbl">Invoice Due Date</td><td>: {{basicdetails.[0].due_date}}</td></tr>{{/ifFlag}}
             <tr><td class="lbl">Reference No</td><td>: {{basicdetails.[0].reference_no}}</td></tr>
             <tr><td class="lbl">PO No</td><td>: {{basicdetails.[0].order_no}}</td></tr>
           </table>
         </td>
-        <td class="qr-cell" style="width:22%">{{{qrDataUri qrCodeBase64}}}</td>
+        <td class="qr-cell" style="width:22%">{{#ifFlag datasettings "d53"}}{{{qrDataUri qrCodeBase64}}}{{/ifFlag}}</td>
       </tr>
     </table>
 
@@ -256,25 +267,25 @@
       <thead>
         <tr>
           <th style="width:11%">Job No</th>
-          <th style="width:9%">POL</th>
-          <th style="width:9%">POD</th>
+          {{#ifFlag datasettings "d228"}}<th style="width:9%">POL</th>{{/ifFlag}}
+          {{#ifFlag datasettings "d229"}}<th style="width:9%">POD</th>{{/ifFlag}}
           <th style="width:12%">HBL / HAWB</th>
           <th style="width:12%">MBL / MAWB</th>
-          <th style="width:11%">ETA</th>
-          <th style="width:11%">ETD</th>
+          {{#ifFlag datasettings "d230"}}<th style="width:11%">ETA</th>{{/ifFlag}}
+          {{#ifFlag datasettings "d231"}}<th style="width:11%">ETD</th>{{/ifFlag}}
           <th style="width:13%">Chargeable Weight</th>
-          <th style="width:12%">Volume/Measurement</th>
+          <th style="width:12%">Volume / Measurement</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>{{basicdetails.[0].logisticsjobno}}</td>
-          <td>{{basicdetails.[0].port_of_loading}}</td>
-          <td>{{basicdetails.[0].port_of_delivery}}</td>
+          {{#ifFlag datasettings "d228"}}<td>{{basicdetails.[0].port_of_loading}}</td>{{/ifFlag}}
+          {{#ifFlag datasettings "d229"}}<td>{{basicdetails.[0].port_of_delivery}}</td>{{/ifFlag}}
           <td>{{basicdetails.[0].hbl_no}}</td>
           <td>{{basicdetails.[0].mbl_no}}</td>
-          <td>{{basicdetails.[0].eta_date}}</td>
-          <td>{{basicdetails.[0].etd_date}}</td>
+          {{#ifFlag datasettings "d230"}}<td>{{basicdetails.[0].eta_date}}</td>{{/ifFlag}}
+          {{#ifFlag datasettings "d231"}}<td>{{basicdetails.[0].etd_date}}</td>{{/ifFlag}}
           <td>{{basicdetails.[0].chargeable_weight}}</td>
           <td>{{basicdetails.[0].diamension}}</td>
         </tr>
@@ -285,24 +296,24 @@
     <table class="ship" style="border-top:none;">
       <thead>
         <tr>
-          <th style="width:16%">Consignee Name</th>
+          {{#ifFlag datasettings "d257"}}<th style="width:16%">Consignee Name</th>{{/ifFlag}}
           <th style="width:18%">Shipper/ Supplier/ Exporter Name</th>
-          <th style="width:13%">Container Size</th>
-          <th style="width:14%">Shipment Term</th>
-          <th style="width:15%">Shipment/ Service Type</th>
-          <th style="width:12%">No of pieces</th>
-          <th style="width:12%">Gross Weight</th>
+          {{#ifFlag datasettings "d239"}}<th style="width:13%">Container Size</th>{{/ifFlag}}
+          {{#ifFlag datasettings "d240"}}<th style="width:14%">Shipment Term</th>{{/ifFlag}}
+          {{#ifFlag datasettings "d241"}}<th style="width:15%">Shipment/ Service Type</th>{{/ifFlag}}
+          {{#ifFlag datasettings "d242"}}<th style="width:12%">No of pieces</th>{{/ifFlag}}
+          {{#ifFlag datasettings "d243"}}<th style="width:12%">Gross Weight</th>{{/ifFlag}}
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>{{basicdetails.[0].consignee_name}}</td>
+          {{#ifFlag datasettings "d257"}}<td>{{basicdetails.[0].consignee_name}}</td>{{/ifFlag}}
           <td>{{basicdetails.[0].shipper_name}}</td>
-          <td>{{basicdetails.[0].container_size}}</td>
-          <td>{{basicdetails.[0].shipment_term}}</td>
-          <td>{{default basicdetails.[0].service_type "OTHER SERVICES"}}</td>
-          <td>{{basicdetails.[0].no_pcs}}</td>
-          <td>{{basicdetails.[0].gross_weight}}</td>
+          {{#ifFlag datasettings "d239"}}<td>{{basicdetails.[0].container_size}}</td>{{/ifFlag}}
+          {{#ifFlag datasettings "d240"}}<td>{{basicdetails.[0].shipment_term}}</td>{{/ifFlag}}
+          {{#ifFlag datasettings "d241"}}<td>{{default basicdetails.[0].service_type "OTHER SERVICES"}}</td>{{/ifFlag}}
+          {{#ifFlag datasettings "d242"}}<td>{{basicdetails.[0].no_pcs}}</td>{{/ifFlag}}
+          {{#ifFlag datasettings "d243"}}<td>{{basicdetails.[0].gross_weight}}</td>{{/ifFlag}}
         </tr>
       </tbody>
     </table>
@@ -336,7 +347,7 @@
     <!-- BANK + TOTALS -->
     <table class="bt-wrap">
       <tr>
-        <td style="width:48%">
+        <td style="width:42%">
           <table class="bank">
             <tr><td class="bhead" colspan="2">BANK DETAILS</td></tr>
             <tr><td class="lbl">Bank Name</td><td>{{bankdetails.name}}</td></tr>
@@ -347,8 +358,8 @@
             <tr><td class="lbl">IBAN No</td><td>{{bankdetails.iban_no}}</td></tr>
           </table>
         </td>
-        <td style="width:4%"></td>
-        <td style="width:48%">
+        <td style="width:2%"></td>
+        <td style="width:56%">
           <table class="totals">
             <tr>
               <td class="lbl">Sub Total</td>
@@ -388,26 +399,33 @@
     </table>
 
     <!-- TERMS -->
-    <div class="terms">
+    <div class="terms"{{#unless (gt (add (add datasettings.d146 datasettings.d263) (add datasettings.d165 datasettings.d264)) 0)}} style="border-bottom:1px solid #000;"{{/unless}}>
       <div class="thead">Terms And Conditions / <span class="ar">الأحكام والشروط</span></div>
       <div>{{invterms}}</div>
     </div>
 
     <!-- SIGNATURES -->
+    {{#if (gt (add (add datasettings.d146 datasettings.d263) (add datasettings.d165 datasettings.d264)) 0)}}
     <table class="sign-table">
       <tr>
-        <td class="s-head">Company Stamp<span class="ar">ختم الشركة</span></td>
-        <td class="s-head">Prepared By<span class="ar">أعدت بواسطة</span></td>
-        <td class="s-head">Authorized Signature<span class="ar">توقيع معتمد</span></td>
-        <td class="s-head">Received By<span class="ar">استلمت من قبل</span></td>
+        {{#ifFlag datasettings "d146"}}<td class="s-head">Company Stamp<span class="ar">ختم الشركة</span></td>{{/ifFlag}}
+        {{#ifFlag datasettings "d263"}}<td class="s-head">Prepared By<span class="ar">أعدت بواسطة</span></td>{{/ifFlag}}
+        {{#ifFlag datasettings "d165"}}<td class="s-head">Authorized Signature<span class="ar">توقيع معتمد</span></td>{{/ifFlag}}
+        {{#ifFlag datasettings "d264"}}<td class="s-head">Received By<span class="ar">استلمت من قبل</span></td>{{/ifFlag}}
       </tr>
       <tr>
-        <td class="s-body">{{#if Seal}}<img src="{{Seal}}" alt="" onerror="this.style.display='none'"/>{{/if}}</td>
-        <td class="s-body">{{basicdetails.[0].created_user}}</td>
-        <td class="s-body">{{#if Signature}}<img src="{{Signature}}" alt="" onerror="this.style.display='none'"/>{{/if}}</td>
-        <td class="s-body"></td>
+        {{#ifFlag datasettings "d146"}}<td class="s-body">{{#if Seal}}<img src="{{Seal}}" alt="" onerror="this.style.display='none'"/>{{/if}}</td>{{/ifFlag}}
+        {{#ifFlag datasettings "d263"}}<td class="s-body">{{basicdetails.[0].created_user}}</td>{{/ifFlag}}
+        {{#ifFlag datasettings "d165"}}<td class="s-body">{{#if Signature}}<img src="{{Signature}}" alt="" onerror="this.style.display='none'"/>{{/if}}</td>{{/ifFlag}}
+        {{#ifFlag datasettings "d264"}}<td class="s-body"></td>{{/ifFlag}}
       </tr>
     </table>
+    {{/if}}
+
+    {{!-- Footer note (setting d265 text) --}}
+    {{#if datasettingstextvalue.d265}}
+    <div style="text-align:center; font-size:9px; margin-top:6px; padding:4px 0;">{{datasettingstextvalue.d265}}</div>
+    {{/if}}
 
   </body>
 </html>
