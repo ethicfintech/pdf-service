@@ -236,8 +236,8 @@ function fonts() {
   return new hbs.SafeString(fontCss);
 }
 
-function template(no) {
-  const file = path.join(TEMPLATES, `template${no}.hbs`);
+function template(name) {
+  const file = path.join(TEMPLATES, `${String(name).replace(/[^A-Za-z0-9_]/g, '')}.hbs`);
   if (process.env.NODE_ENV !== 'development' && compiled.has(file)) return compiled.get(file);
   if (!fs.existsSync(file)) return null;
   const fn = hbs.compile(fs.readFileSync(file, 'utf-8'));
@@ -245,9 +245,8 @@ function template(no) {
   return fn;
 }
 
-function footer(view) {
-  const esc = hbs.escapeExpression;
-  const left = esc(`${view.title} ${view.number}`) + (view.footer_note ? ` · ${esc(view.footer_note)}` : '');
+function footer(parts) {
+  const left = parts.map(text).filter(Boolean).map(hbs.escapeExpression).join(' · ');
   return '<div style="width:100%;font-family:Arial,sans-serif;font-size:7px;color:#6b7280;padding:0 15mm;display:flex;justify-content:space-between;">'
     + `<span>${left}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`;
 }
@@ -261,6 +260,43 @@ function allowed(req) {
   return given.length === want.length && crypto.timingSafeEqual(given, want);
 }
 
+/** A table of a report, as the portal sends it: the texts are ready, only the layout is made here. */
+function table(t) {
+  t = t || {};
+  const columns = (Array.isArray(t.columns) ? t.columns : []).map((c) => ({
+    title: text(c.title),
+    width: isNumber(c.width) ? `${Number(c.width)}%` : 'auto',
+    right: text(c.align).toLowerCase() === 'right',
+  }));
+  const cells = (row) => columns.map((c, i) => ({ value: text((row.cells || [])[i]), right: c.right }));
+  return {
+    title: text(t.title),
+    columns,
+    rows: (Array.isArray(t.rows) ? t.rows : []).map((row) => ({
+      cells: cells(row), total: !!row.total, indent: !!row.indent, note: text(row.note),
+    })),
+    span: Math.max(1, columns.length - 1),
+    empty: text(t.empty),
+  };
+}
+
+function reportView(body) {
+  const company = body.company || {};
+  return {
+    brand: colour(body.brand_color),
+    logo: logo(body.logo),
+    font_css: fonts(),
+    company: { name: text(company.name) || '—', trn: text(company.trn) },
+    title: text(body.title) || 'Report',
+    title_ar: text(body.title_ar),
+    period: text(body.period),
+    intro: text(body.intro),
+    tables: (Array.isArray(body.tables) ? body.tables : []).map(table),
+    note: text(body.note),
+    landscape: !!body.landscape,
+  };
+}
+
 class EinvoiceController {
   // ── GET /api/einvoice/test ───────────────────────────────
   async test(req, res) {
@@ -269,49 +305,91 @@ class EinvoiceController {
 
   // ── POST /api/einvoice/generate-pdf ──────────────────────
   async generatePdf(req, res) {
-    const startTime = Date.now();
-
-    if (!allowed(req)) {
-      return res.status(401).json({ error: 'Unauthorized' });
-    }
-
     const body = req.body || {};
     if (!body.invoice || typeof body.invoice !== 'object' || text(body.invoice.number) === '') {
-      return res.status(400).json({ error: 'invoice with its number is required' });
+      return this.refuse(req, res) || res.status(400).json({ error: 'invoice with its number is required' });
     }
 
-    try {
-      const render = template(parseInt(body.template_no, 10) || 1) || template(1);
+    return this.send(req, res, () => {
       const view = viewModel(body);
-      const html = render(view);
+      return {
+        template: `template${parseInt(body.template_no, 10) || 1}`,
+        view,
+        name: `${view.title} ${view.number}`,
+        author: view.seller.name,
+        footer: [`${view.title} ${view.number}`, view.footer_note],
+        filename: `invoice-${view.number}`,
+      };
+    });
+  }
+
+  // ── POST /api/einvoice/report-pdf ────────────────────────
+  // VAT summary, sales register, purchase register: a heading and one or more tables
+  async reportPdf(req, res) {
+    const body = req.body || {};
+    if (!Array.isArray(body.tables) || text(body.title) === '') {
+      return this.refuse(req, res) || res.status(400).json({ error: 'title and tables are required' });
+    }
+
+    return this.send(req, res, () => {
+      const view = reportView(body);
+      return {
+        template: 'report1',
+        view,
+        name: [view.title, view.period].filter(Boolean).join(' '),
+        author: view.company.name,
+        footer: [view.company.name, view.title, view.period],
+        filename: text(body.filename) || view.title,
+        landscape: view.landscape,
+      };
+    });
+  }
+
+  /** Answers 401 and returns true when the caller may not use this service. */
+  refuse(req, res) {
+    if (allowed(req)) return false;
+    res.status(401).json({ error: 'Unauthorized' });
+    return true;
+  }
+
+  /** Makes the PDF that `build` describes and sends it. */
+  async send(req, res, build) {
+    const startTime = Date.now();
+    if (this.refuse(req, res)) return undefined;
+
+    try {
+      const doc = build();
+      const render = template(doc.template) || template('template1');
+      const html = render(doc.view);
 
       let pdf = await generatePdf(html, {
         format: 'A4',
+        landscape: !!doc.landscape,
         printBackground: true,
         preferCSSPageSize: false,
         displayHeaderFooter: true,
         headerTemplate: '<div></div>',
-        footerTemplate: footer(view),
+        footerTemplate: footer(doc.footer),
         margin: { top: '14mm', bottom: '16mm', left: '0mm', right: '0mm' },
       });
 
       try {
-        const doc = await PDFDocument.load(pdf);
-        doc.setTitle(`${view.title} ${view.number}`);
-        doc.setAuthor(view.seller.name);
-        doc.setSubject(view.title);
-        doc.setCreator('Ethicfin');
-        doc.setProducer('Ethicfin e-Invoicing');
-        pdf = Buffer.from(await doc.save());
+        const file = await PDFDocument.load(pdf);
+        file.setTitle(doc.name);
+        file.setAuthor(doc.author);
+        file.setSubject(doc.name);
+        file.setCreator('Ethicfin');
+        file.setProducer('Ethicfin e-Invoicing');
+        pdf = Buffer.from(await file.save());
       } catch (err) {
         console.error('einvoice: PDF details not written:', err.message);
       }
 
-      // The invoice itself is not written to the log: number and size are enough to find a request
-      console.log(`einvoice: ${view.title} ${view.number} → ${pdf.length} bytes in ${Date.now() - startTime}ms`);
+      // The content is not written to the log: name and size are enough to find a request
+      console.log(`einvoice: ${doc.name} → ${pdf.length} bytes in ${Date.now() - startTime}ms`);
 
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `attachment; filename="invoice-${view.number.replace(/[^A-Za-z0-9\-_]/g, '_')}.pdf"`);
+      res.setHeader('Content-Disposition', `attachment; filename="${doc.filename.replace(/[^A-Za-z0-9\-_]/g, '_')}.pdf"`);
       res.setHeader('Cache-Control', 'no-store');
       return res.send(pdf);
     } catch (err) {

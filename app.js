@@ -79,6 +79,7 @@ app.post('/api/timesheet/generate-pdf', (req, res) => timesheetController.genera
 // ── E-invoice routes (Ethicfin e-invoicing portal) ────────
 app.get('/api/einvoice/test', (req, res) => einvoiceController.test(req, res));
 app.post('/api/einvoice/generate-pdf', (req, res) => einvoiceController.generatePdf(req, res));
+app.post('/api/einvoice/report-pdf', (req, res) => einvoiceController.reportPdf(req, res));
 
 // ============================================
 // ERROR HANDLING
@@ -100,6 +101,7 @@ app.use((req, res) => {
       'POST /api/timesheet/generate-pdf',
       'GET /api/einvoice/test',
       'POST /api/einvoice/generate-pdf',
+      'POST /api/einvoice/report-pdf',
     ]
   });
 });

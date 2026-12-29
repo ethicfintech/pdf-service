@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<style>
+  {{font_css}}
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Plex Arabic", Arial, sans-serif; font-size: 8.4pt; line-height: 1.4; color: #1f2937;
+    padding: 0 15mm; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .ar { direction: rtl; unicode-bidi: isolate; }
+  .muted { color: #6b7280; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+
+  .top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 4mm; border-bottom: 2px solid {{brand}}; }
+  .top .logo { max-height: 16mm; max-width: 55mm; display: block; margin-bottom: 1.5mm; }
+  .top .who { font-size: 12pt; font-weight: 700; color: #111827; }
+  .top .what { text-align: right; }
+  .top .what .en { font-size: 15pt; font-weight: 700; color: {{brand}}; line-height: 1.15; }
+  .top .what .ar { font-size: 11pt; font-weight: 700; color: #374151; }
+  .intro { margin: 4mm 0 3mm; color: #6b7280; }
+
+  h2 { font-size: 9.5pt; margin: 6mm 0 1.5mm; color: #111827; break-after: avoid; }
+  thead { display: table-header-group; }
+  th { background: {{brand}}; color: #fff; font-size: 7.6pt; font-weight: 600; text-align: left; padding: 1.8mm 2mm; }
+  td { padding: 1.6mm 2mm; border-bottom: 1px solid #e5e7eb; vertical-align: top; overflow-wrap: anywhere; }
+  tr { break-inside: avoid; }
+  .right { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.total td { background: #eef1f5; font-weight: 700; border-bottom: 0; }
+  tr.indent td:nth-child(2) { padding-left: 7mm; color: #4b5563; }
+  tr.note td { border-bottom: 1px solid #e5e7eb; padding-top: 0; color: #96500a; font-size: 7.6pt; }
+  tr.has-note td { border-bottom: 0; }
+  .empty { text-align: center; padding: 6mm 0; color: #6b7280; }
+  .foot { margin-top: 6mm; font-size: 7pt; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    {{#if logo}}<img class="logo" src="{{logo}}" alt="">{{/if}}
+    <div class="who">{{company.name}}</div>
+    {{#if company.trn}}<div>TRN: <b>{{company.trn}}</b></div>{{/if}}
+  </div>
+  <div class="what">
+    <div class="en">{{title}}</div>
+    {{#if title_ar}}<div class="ar">{{title_ar}}</div>{{/if}}
+    {{#if period}}<div>{{period}}</div>{{/if}}
+  </div>
+</div>
+
+{{#if intro}}<p class="intro">{{intro}}</p>{{/if}}
+
+{{#each tables}}
+{{#if title}}<h2>{{title}}</h2>{{/if}}
+<table>
+  <colgroup>{{#each columns}}<col style="width:{{width}}">{{/each}}</colgroup>
+  <thead>
+    <tr>{{#each columns}}<th{{#if right}} class="right"{{/if}}>{{title}}</th>{{/each}}</tr>
+  </thead>
+  <tbody>
+    {{#each rows}}
+    <tr class="{{#if total}}total{{/if}}{{#if indent}} indent{{/if}}{{#if note}} has-note{{/if}}">{{#each cells}}<td{{#if right}} class="right"{{/if}}>{{value}}</td>{{/each}}</tr>
+    {{#if note}}<tr class="note"><td></td><td colspan="{{../span}}">{{note}}</td></tr>{{/if}}
+    {{/each}}
+  </tbody>
+</table>
+{{#unless rows}}{{#if empty}}<div class="empty">{{empty}}</div>{{/if}}{{/unless}}
+{{/each}}
+
+{{#if note}}<div class="foot">{{note}}</div>{{/if}}
+
+</body>
+</html>
