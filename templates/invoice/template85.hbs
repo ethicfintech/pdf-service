@@ -44,9 +44,9 @@
 
   /* ── Items ── */
   .items { margin-top: 24px; table-layout: fixed; border: 1px solid #000; }
-  .items th, .items td { border: 1px solid #000; padding: 1px 3px; font-size: 12px; line-height: 19px; }
-  .items th { font-weight: normal; text-align: center; vertical-align: middle; }
-  .items td { vertical-align: middle; overflow-wrap: anywhere; word-break: break-word; }
+  .items th, .items td { border: 1px solid #000; padding: 2px 3px;  }
+  .items th { font-weight: normal; font-size: 11.5px; text-align: center; vertical-align: middle; }
+  .items td { vertical-align: middle; font-size: 11px; overflow-wrap: anywhere; word-break: break-word; }
   .items thead { display: table-header-group; }
   .items tbody tr { page-break-inside: avoid; break-inside: avoid; }
   .items tr.sum td { border-left: 1px solid #000; }
@@ -147,7 +147,7 @@
         <th>UNIT</th>
         <th>UNIT PRICE</th>
         <th>VAT (%)</th>
-        <th>DISCOUNT (%)</th>
+        <th>DISCOUNT</th>
         <th>TOTAL PRICE</th>
       </tr>
     </thead>
@@ -161,7 +161,7 @@
         <td class="center">{{unit}}</td>
         <td class="right">{{formatAmount price @root.bcdp}}</td>
         <td class="center">{{#if vat_perc}}{{vat_perc}}{{else}}0{{/if}}</td>
-        <td class="center">{{#if disc_perc}}{{disc_perc}}{{else}}0{{/if}}</td>
+        <td class="center">{{formatAmount disc_amt @root.bcdp}}</td>
         <td class="right">{{formatAmount amount @root.bcdp}}</td>
       </tr>
       {{/each}}
