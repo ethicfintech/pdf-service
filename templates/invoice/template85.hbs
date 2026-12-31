@@ -158,7 +158,7 @@
         <td>{{#if hsn}}{{hsn}}{{else}}{{hscode}}{{/if}}</td>
         <td>{{item_name}}{{#if name_lang2}} {{name_lang2}}{{/if}}{{#if description}} {{description}}{{/if}}</td>
         <td class="center">{{formatAmount quantity 0}}</td>
-        <td class="center">{{unit}}</td>
+        <td class="center">{{#if txtf1}}{{txtf1}}{{else}}{{unit}}{{/if}}</td>
         <td class="right">{{formatAmount price @root.bcdp}}</td>
         <td class="center">{{#if vat_perc}}{{vat_perc}}{{else}}0{{/if}}</td>
         <td class="center">{{formatAmount disc_amt @root.bcdp}}</td>
