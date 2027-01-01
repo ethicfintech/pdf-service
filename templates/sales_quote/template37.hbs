@@ -82,11 +82,11 @@
     border-collapse: collapse;
     table-layout: fixed;
     border: 1px solid #000;
-    margin-top: 14px;
+    margin-top: 10px;
   }
   .items-table th, .items-table td {
     border: 1px solid #000;
-    padding: 6px 6px;
+    padding: 4px 4px;
     font-size: 11px;
     vertical-align: top;
   }
@@ -105,7 +105,7 @@
     width: 100%;
     display: flex;
     justify-content: flex-end;
-    margin-top: 16px;
+    margin-top: 10px;
   }
   .ta-table {
     border-collapse: collapse;
@@ -176,6 +176,7 @@
     white-space: normal;
     padding-right: 8px;
   }
+  .bank-list .s { width: 10px; text-align: center; padding-right: 6px; }
   .bank-list .v { color: #002060; }
 </style>
 </head>
@@ -189,29 +190,33 @@
   <!-- Header -->
   <table class="header-row">
     <colgroup>
-      <col style="width:55%">
-      <col style="width:45%">
+      <col style="width:65%">
+      <col style="width:35%">
     </colgroup>
     <tr>
       <td>
         <table class="to-list">
           <tr>
-            <td class="k">To:</td>
+            <td class="k">To</td>
+            <td class="s">:</td>
             <td class="v">{{billing_address.[0].name}}</td>
           </tr>
           <tr>
-            <td class="k">Place:</td>
+            <td class="k">Place</td>
+            <td class="s">:</td>
             <td>
               {{billing_address.[0].address_line1}}{{#if billing_address.[0].address_line2}} {{billing_address.[0].address_line2}}{{/if}}
-              {{#if billing_address.[0].address_line3}}<div>{{billing_address.[0].address_line3}}{{#if billing_address.[0].address_line4}} {{billing_address.[0].address_line4}}{{/if}}</div>{{/if}}
+              {{#if billing_address.[0].address_line3}}<div>{{billing_address.[0].address_line3}}{{#if billing_address.[0].address_line4}} {{billing_address.[0].address_line4}}{{/if}}{{#if billing_address.[0].address_line5}} {{billing_address.[0].address_line5}}{{/if}}</div>{{/if}}
             </td>
           </tr>
           <tr>
-            <td class="k">Tel:</td>
+            <td class="k">Tel</td>
+            <td class="s">:</td>
             <td>{{customer_details.[0].contact_no1}}</td>
           </tr>
           <tr>
-            <td class="k">Attn:</td>
+            <td class="k">Attn</td>
+            <td class="s">:</td>
             <td>{{basicdetails.[0].attention}}</td>
           </tr>
         </table>
@@ -219,15 +224,18 @@
       <td>
         <table class="ref-table">
           <tr>
-            <td class="k">Date:</td>
+            <td class="k">Date</td>
+        <td class="s">:</td>
             <td>{{basicdetails.[0].inv_date}}</td>
           </tr>
           <tr>
-            <td class="k">Client Ref:</td>
+            <td class="k">Client Ref</td>
+        <td class="s">:</td>
             <td>{{basicdetails.[0].reference_no}}</td>
           </tr>
           <tr>
-            <td class="k">Our Ref:</td>
+            <td class="k">Our Ref</td>
+        <td class="s">:</td>
             <td>{{basicdetails.[0].inv_no}}</td>
           </tr>
         </table>
@@ -238,12 +246,12 @@
   <!-- Items Table -->
   <table class="items-table">
     <colgroup>
-      <col style="width:7%">
-      <col style="width:11%">
-      <col style="width:38%">
+      <col style="width:6%">
+      <col style="width:12%">
+      <col style="width:45%">
       <col style="width:8%">
-      <col style="width:18%">
-      <col style="width:18%">
+      <col style="width:14%">
+      <col style="width:15%">
     </colgroup>
     <thead>
       <tr>
@@ -277,15 +285,15 @@
   <div class="ta-wrap">
     <table class="ta-table">
       <tr>
-        <td class="t-lbl">Total Price in {{basicdetails.[0].base_country_isocode}}=========&gt;</td>
-        <td class="t-val">{{formatAmount (divide basicdetails.[0].subtotal ccrate) bcdp}}</td>
+        <td class="t-lbl">Total Price in {{basicdetails.[0].isocode}}=========&gt;</td>
+        <td class="t-val">{{formatAmount basicdetails.[0].subtotal bcdp}}</td>
       </tr>
       <tr>
         <td class="t-lbl">VAT @15%</td>
         <td class="t-val">{{formatAmount (divide basicdetails.[0].vatamt ccrate) bcdp}}</td>
       </tr>
       <tr>
-        <td class="t-lbl">Order Amount ({{basicdetails.[0].base_country_isocode}} )</td>
+        <td class="t-lbl">Order Amount ({{basicdetails.[0].isocode}} )</td>
         <td class="t-val">{{formatAmount (divide basicdetails.[0].grand_total ccrate) bcdp}}</td>
       </tr>
     </table>
@@ -305,19 +313,23 @@
     <div class="bank-title">Bank Details</div>
     <table class="bank-list">
       <tr>
-        <td class="k">VAT:</td>
+        <td class="k">VAT</td>
+        <td class="s">:</td>
         <td class="v">{{compprof.vat}}</td>
       </tr>
       <tr>
-        <td class="k">Bank Name:</td>
+        <td class="k">Bank Name</td>
+        <td class="s">:</td>
         <td class="v">{{bankdetails.bank_name}}</td>
       </tr>
       <tr>
-        <td class="k">IBAN:</td>
+        <td class="k">IBAN</td>
+        <td class="s">:</td>
         <td class="v">{{bankdetails.iban_no}}</td>
       </tr>
       <tr>
-        <td class="k">Account No:</td>
+        <td class="k">Account No</td>
+        <td class="s">:</td>
         <td class="v">{{bankdetails.account_no}}</td>
       </tr>
     </table>
